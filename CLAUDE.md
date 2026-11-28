@@ -1,0 +1,126 @@
+# CLAUDE.md — guia operacional do repositório
+
+Pipeline diário que publica o P/L do **S&P 500** e do **Ibovespa** desde 2010, a
+partir de fonte primária e gratuita. Este arquivo cobre o que quebra se alguém
+mexer sem saber. O que ele deliberadamente não repete:
+
+| onde | o que está lá |
+|---|---|
+| `README.md` | o produto, o público e a restrição que define o projeto |
+| `METODOLOGIA.md` | como cada número é construído, conta a conta |
+| `LIMITACOES.md` | o que o dado não permite afirmar |
+| `ESTADO.md` | o que está feito, o que falta, e por quê |
+| `REFERENCIAS.md` | as fontes, com endereço |
+
+## A restrição que governa tudo
+
+Para o S&P 500 existe LPA do índice publicado pela própria administradora
+(S&P DJI), então o P/L em nível é preço sobre LPA 12m e vale como número de
+mercado. Para o Ibovespa não existe equivalente gratuito, e o painel constrói o
+múltiplo agregando lucro companhia a companhia (CVM) contra a carteira vigente
+(B3), ponderado pela quantidade teórica.
+
+São duas construções diferentes, com propriedades diferentes. Qualquer mudança
+que as trate como a mesma coisa — um gráfico só, um eixo só, uma frase que
+compare os níveis sem ressalva — rompe a premissa do repositório. `README.md`
+explica por quê.
+
+## Fluxo (uma linha por etapa)
+
+`update.yml` → `pytest` → `python -m src.build` (coleta por estágios
+independentes; grava `data/processed/*.csv` e `status.json`) →
+`tools/reparar_validade.py` (aplica o teto de validade ao que já está em disco)
+→ `python -m src.render` (gera `docs/index.html` lendo só o que existe) →
+`tools/digest.py` (resumo do dia, compara com `digest_estado.json`) →
+`tools/summary.py` → commit de `data/processed` e `docs` → e-mail →
+`tools/gate.py`.
+
+Fontes, uma por módulo em `src/sources/`: `spdji` (LPA do S&P), `shiller`
+(CAPE e LPA mensal), `prices` (Stooq), `cvm` (DFP e ITR), `b3` (carteira e
+cadastro), `ativos`, `juros` (FRED). Cálculo puro em `src/metrics.py`,
+conciliação em `src/reconcile.py`, P/L em nível em `src/ibov_nivel.py`.
+
+## Invariantes (não negociáveis)
+
+1. **Falha parcial é estado legítimo; falha total, não.** Um estágio que cai
+   não derruba os demais: ele é registrado em `status.json` e aparece no painel
+   de diagnóstico. `tools/gate.py` só reprova a execução quando **nenhuma**
+   fonte respondeu — aí o silêncio enganaria.
+2. **Nenhum número sem fonte.** `src/sources/http.py` levanta exceção quando a
+   fonte não responde. Não há default, média, interpolação de lucro nem último
+   valor conhecido travado. Gráfico vazio com a razão escrita é resultado
+   aceitável.
+3. **Série com lastro insuficiente é suprimida, não publicada com ressalva.**
+   `COBERTURA_MINIMA_IBOV = 0.80`, medida em **peso** da carteira e não em
+   contagem de companhias, e verificada data a data. Uma companhia de 0,06% não
+   pode ter o mesmo poder de veto de uma de 8,5%.
+4. **Toda fonte tem teto de validade.** O `ffill` de uma série-degrau a
+   estenderia para sempre; os `MAX_STALE_DAYS_*` em `src/config.py` cortam o
+   trecho sem lastro. Cada teto tem, no comentário ao lado, o motivo do número.
+5. **Cálculo em `src/metrics.py`, sem I/O e sem rede.** O `render` lê e formata.
+6. **A conciliação B3↔CVM é por CNPJ.** Casar por razão social acertou 47,9% do
+   peso do índice, e o portão de cobertura suprimiu a série — corretamente.
+7. **Nenhum teste toca a rede**, e as fixtures vêm do que as fontes de fato
+   devolvem (`tests/test_layout_real.py`).
+
+## Comandos
+
+```bash
+pip install -r requirements.txt
+pytest tests -q                    # mesmo gate do workflow
+python -m src.build                # coleta (rede; demora, a CVM é o estágio longo)
+python tools/reparar_validade.py   # idempotente
+python -m src.render               # gera docs/index.html
+python tools/digest.py             # resumo do dia
+python tools/diagnostico.py        # o que cada fonte devolve agora; não corrige nada
+```
+
+`tools/diagnostico.py` existe para que a correção seguinte seja informada, e
+não chutada. Rode-o antes de mexer num parser.
+
+## Workflows
+
+| arquivo | o que faz | quando roda | escreve no repo |
+|---|---|---|---|
+| `update.yml` | pipeline inteiro, commit e e-mail | `0 12 * * 2-6` (09h BRT, terça a sábado); push em `src/`, `tools/`, `requirements.txt` ou nele mesmo; manual | **sim** |
+
+Terça a sábado, e não todo dia: cada execução fecha o pregão **anterior**.
+Rodar na segunda produziria um segundo e-mail sobre a mesma sexta.
+
+O `workflow_dispatch` aceita três entradas: `motivo`, `diagnostico` (roda
+`tools/diagnostico.py`) e `enviar_email`, que é opt-in — testar o pipeline às
+15h não deve disparar e-mail de fechamento.
+
+O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
+`data/processed` e `docs`, e nenhum dos dois está na lista.
+
+## Armadilhas
+
+- **O espelho congelado da planilha Shiller.** O endereço antigo continua
+  respondendo 200 e continua entregando um XLS — parado em 2024. O defeito
+  ficou dois anos no ar com todas as fontes marcadas "ok". Por isso a escolha
+  em `src/sources/shiller.py:escolher_espelho()` é *o espelho com a observação
+  mais recente*, e nunca *o primeiro que responder*. Não simplifique isso.
+- **`secrets` não existe em `if:` de step, só `env`.** Sem a ponte
+  `env: MAIL_USERNAME`, a condição do passo de e-mail seria sempre falsa e o
+  envio nunca aconteceria, em silêncio.
+- **Quantidade de ações vem em unidades ou em milhares, conforme a companhia.**
+  O Itaú informa 5.617.743 ON — são milhares. A detecção está em
+  `src/ibov_nivel.py` e tem teste nomeado.
+- **Lucro da controladora e lucro consolidado são contas distintas.** Banco do
+  Brasil, DFP 2025: 16,8 bi consolidado contra 13,7 bi da controladora. A
+  subconta zerada ou ausente fica com a conta mãe (Klabin, BB Seguridade).
+- **A CVM zera código à esquerda e o mapa de pesos não.** Há teste de regressão.
+- **PETR3 e PETR4 são a mesma companhia**: o peso dela é a soma dos dois papéis.
+- **Crescimento sobre lucro negativo não tem leitura.** A função devolve `NaN`,
+  e não −300%.
+- O cadastro da B3 é paginado e chega a 2.500 companhias. O teto antigo de 20
+  páginas parava em 2.000, e o laço precisa parar no total que a B3 informa.
+
+## Convenções
+
+- Português; comentário e identificador sem acento, texto de tela com acento.
+- Constante de regra de negócio em maiúscula, no topo do módulo, com o
+  comentário do porquê daquele número.
+- Mudança entra por pull request com CI verde.
+- `data/processed/` é saída do pipeline: não editar à mão.
