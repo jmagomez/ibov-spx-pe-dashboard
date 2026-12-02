@@ -1,10 +1,10 @@
 {
-  "referencia_iso": "2026-11-27",
+  "referencia_iso": "2026-12-01",
   "estagios": {
     "precos_spx": true,
     "eps_spx": true,
     "cape_shiller": true,
-    "juros_fred": true,
+    "juros_fred": false,
     "historia_longa_shiller": true,
     "precos_ibov": true,
     "composicao_ibov_b3": true,
@@ -17,7 +17,10 @@
   "vencidas": [],
   "faixa_spx": "intermediaria",
   "faixa_ibov": "intermediaria",
-  "sinal_premio_cape": "negativo",
-  "series_vazias": [],
-  "escrito_em_utc": "2026-11-28T19:33:06+00:00"
+  "sinal_premio_cape": "sem_dado",
+  "series_vazias": [
+    "spx_cape_real",
+    "spx_ey_real"
+  ],
+  "escrito_em_utc": "2026-12-02T10:05:25+00:00"
 }
