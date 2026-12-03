@@ -1,5 +1,5 @@
 {
-  "referencia_iso": "2026-12-01",
+  "referencia_iso": "2026-12-03",
   "estagios": {
     "precos_spx": true,
     "eps_spx": true,
@@ -22,5 +22,5 @@
     "spx_cape_real",
     "spx_ey_real"
   ],
-  "escrito_em_utc": "2026-12-02T10:05:25+00:00"
+  "escrito_em_utc": "2026-12-03T14:27:47+00:00"
 }

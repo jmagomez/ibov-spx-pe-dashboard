@@ -1,19 +1,19 @@
 {
-  "gerado_em_utc": "2026-12-02T10:02:29+00:00",
+  "gerado_em_utc": "2026-12-03T14:24:52+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 16.9 anos (4254 pregoes)",
-      "obs": 4254,
+      "detalhe": "provedor: yfinance; horizonte: 16.9 anos (4255 pregoes)",
+      "obs": 4255,
       "inicio": "2010-01-04",
-      "fim": "2026-12-01"
+      "fim": "2026-12-02"
     },
     {
       "nome": "eps_spx",
       "ok": true,
       "detalhe": "fonte: planilha Shiller (coluna E, LPA 12m mensal) -- S&P DJI indisponivel; espelho: ...3/downloads/70fec4f5-727f-4e53-b5f1-179af109c5fa/ie_data.xls; dado ate 2026-06-01",
-      "obs": 4254,
+      "obs": 4255,
       "inicio": "",
       "fim": ""
     },
@@ -44,10 +44,10 @@
     {
       "nome": "precos_ibov",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 16.9 anos (4193 pregoes)",
-      "obs": 4193,
+      "detalhe": "provedor: yfinance; horizonte: 16.9 anos (4195 pregoes)",
+      "obs": 4195,
       "inicio": "2010-01-04",
-      "fim": "2026-12-01"
+      "fim": "2026-12-03"
     },
     {
       "nome": "composicao_ibov_b3",
@@ -69,7 +69,7 @@
       "nome": "cadastro_b3",
       "ok": true,
       "detalhe": "ponte codigo de negociacao -> CNPJ",
-      "obs": 3555,
+      "obs": 3558,
       "inicio": "",
       "fim": ""
     },
@@ -84,16 +84,16 @@
     {
       "nome": "pe_ibov",
       "ok": true,
-      "detalhe": "cobertura da carteira 100.0%; 4072 linhas de lucro de 74 companhias; exigido >= 80% do PESO em cada data (coberto: min 85.6%, mediana 96.0%); indicador normalizado (base 100), NAO e P/E em nivel -- ver METODOLOGIA.md secao 4",
-      "obs": 3884,
+      "detalhe": "cobertura da carteira 100.0%; 4072 linhas de lucro de 74 companhias; exigido >= 80% do PESO em cada data (coberto: min 85.5%, mediana 96.0%); indicador normalizado (base 100), NAO e P/E em nivel -- ver METODOLOGIA.md secao 4",
+      "obs": 3886,
       "inicio": "",
       "fim": ""
     },
     {
       "nome": "pl_ibov_nivel",
       "ok": true,
-      "detalhe": "P/L 12m 10.64x em 2026-12-01 (indice x redutor; cobertura 98.5% do peso); serie por papel 2011-04-04..2026-12-01, ultimo 10.64x; numerador por papel x B3: +0.02%",
-      "obs": 3707,
+      "detalhe": "P/L 12m 10.52x em 2026-12-02 (indice x redutor; cobertura 98.5% do peso); serie por papel 2011-04-04..2026-12-03, ultimo 10.50x; numerador por papel x B3: +0.00%",
+      "obs": 3709,
       "inicio": "",
       "fim": ""
     }
@@ -106,14 +106,14 @@
       "fonte": "eps_spx",
       "ultima_observacao": "2026-06-01",
       "vigente_ate": "2026-12-28",
-      "defasagem_dias": 183,
+      "defasagem_dias": 184,
       "vencida": false
     },
     {
       "fonte": "cape_shiller",
       "ultima_observacao": "2026-09-01",
       "vigente_ate": "2026-12-30",
-      "defasagem_dias": 91,
+      "defasagem_dias": 92,
       "vencida": false
     }
   ],
@@ -166,7 +166,7 @@
   "dfp_ausentes": [],
   "historico_longo": {
     "pe": {
-      "atual": 25.07,
+      "atual": 25.06,
       "percentil": 92.3,
       "mediana": 15.08,
       "media": 16.22,
@@ -178,7 +178,7 @@
       "fim": "2026-06-01",
       "n": 1866,
       "acima_do_atual": 143,
-      "data_atual": "2026-12-01"
+      "data_atual": "2026-12-02"
     },
     "cape": {
       "atual": 40.58,
@@ -193,24 +193,24 @@
       "fim": "2026-09-01",
       "n": 1749,
       "acima_do_atual": 20,
-      "data_atual": "2026-12-01"
+      "data_atual": "2026-12-02"
     }
   },
   "pl_ibov": {
-    "pl": 10.6407,
-    "valor_carteira": 2438487046596.6826,
-    "valor_coberto": 2402616902141.246,
+    "pl": 10.5171,
+    "valor_carteira": 2410475954548.461,
+    "valor_coberto": 2374704491382.962,
     "lucro_coberto": 225794670006.0549,
-    "cobertura_pct": 98.529,
-    "data": "2026-12-01",
-    "data_carteira": "2026-12-02",
-    "indice": 174631.0,
+    "cobertura_pct": 98.516,
+    "data": "2026-12-02",
+    "data_carteira": "2026-12-03",
+    "indice": 172625.0,
     "redutor": 13963655.05893388,
     "serie_inicio": "2011-04-04",
-    "serie_fim": "2026-12-01",
-    "serie_ultimo": 10.643,
+    "serie_fim": "2026-12-03",
+    "serie_ultimo": 10.499,
     "papeis_sem_preco": [],
-    "checagem_numerador_pct": 0.02,
+    "checagem_numerador_pct": 0.0,
     "excluidas": [],
     "peso_excluido_pct": 0.0
   },
