@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-12-04T20:15:47+00:00",
+  "gerado_em_utc": "2026-12-05T19:50:36+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
@@ -69,7 +69,7 @@
       "nome": "cadastro_b3",
       "ok": true,
       "detalhe": "ponte codigo de negociacao -> CNPJ",
-      "obs": 3560,
+      "obs": 3562,
       "inicio": "",
       "fim": ""
     },
@@ -92,7 +92,7 @@
     {
       "nome": "pl_ibov_nivel",
       "ok": true,
-      "detalhe": "P/L 12m 10.40x em 2026-12-03 (indice x redutor; cobertura 98.5% do peso); serie por papel 2011-04-04..2026-12-04, ultimo 10.39x; numerador por papel x B3: +0.02%",
+      "detalhe": "P/L 12m 10.38x em 2026-12-04 (indice x redutor; cobertura 98.5% do peso); serie por papel 2011-04-04..2026-12-04, ultimo 10.38x; numerador por papel x B3: -0.00%",
       "obs": 3710,
       "inicio": "",
       "fim": ""
@@ -180,7 +180,7 @@
   "dfp_ausentes": [],
   "historico_longo": {
     "pe": {
-      "atual": 24.66,
+      "atual": 24.7,
       "percentil": 91.9,
       "mediana": 15.08,
       "media": 16.22,
@@ -226,20 +226,20 @@
     }
   },
   "pl_ibov": {
-    "pl": 10.3976,
-    "valor_carteira": 2383283674310.9756,
-    "valor_coberto": 2347725081890.2554,
+    "pl": 10.3752,
+    "valor_carteira": 2377447733666.3354,
+    "valor_coberto": 2342665673322.797,
     "lucro_coberto": 225794670006.0549,
-    "cobertura_pct": 98.508,
-    "data": "2026-12-03",
-    "data_carteira": "2026-12-04",
-    "indice": 170703.0,
+    "cobertura_pct": 98.537,
+    "data": "2026-12-04",
+    "data_carteira": "2026-12-07",
+    "indice": 170285.0,
     "redutor": 13961580.48956946,
     "serie_inicio": "2011-04-04",
     "serie_fim": "2026-12-04",
-    "serie_ultimo": 10.389,
+    "serie_ultimo": 10.375,
     "papeis_sem_preco": [],
-    "checagem_numerador_pct": 0.02,
+    "checagem_numerador_pct": -0.0,
     "excluidas": [],
     "peso_excluido_pct": 0.0
   },
