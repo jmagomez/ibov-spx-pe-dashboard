@@ -305,8 +305,8 @@ code{background:var(--tint);padding:1px 5px;border-radius:3px;font-size:12.5px}
      do lucro e o juro <i>real</i> (TIPS), e nao o nominal. Quando 1/CAPE - o rendimento do lucro
      medio de 10 anos - fica abaixo do TIPS, o investidor recebe menos de lucro normalizado por
      dolar aplicado em acoes do que recebe, sem risco de credito e protegido da inflacao, em
-     titulo do Tesouro. Fonte dos juros: FRED (DGS10 e DFII10) ou, se ele nao responder, o CSV
-     diario do proprio Tesouro dos EUA. Se nenhum dos dois responder, o painel usa as
+     titulo do Tesouro. Fonte dos juros: o CSV diario do Tesouro dos EUA (a fonte primaria) ou,
+     se ele nao responder, o FRED (DGS10 e DFII10, que republicam a mesma curva). Se nenhum dos dois responder, o painel usa as
      observacoes da ultima coleta (cache) por no maximo 10 dias corridos e marca o estagio
      como <i>degradado</i> -- o diagnostico diz qual foi usado.</p>
   <div id="w-juros"><canvas id="c-juros"></canvas></div>

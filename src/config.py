@@ -166,9 +166,10 @@ MAX_STALE_DAYS_JUROS = 10
 # ja foi observado. Mesmo padrao do cache da CVM (CVM_CACHE).
 JUROS_CACHE = PROCESSED / "juros_cache.csv"
 JUROS_CACHE_META = PROCESSED / "juros_cache_meta.json"
-# Com cache, a coleta pede so a janela recente. O FRED devolve ~30 linhas em vez
-# de 17 anos (o pedido grande e o que estoura o ReadTimeout de 30 s no runner) e
-# o Tesouro, 1 ou 2 CSVs anuais em vez de 17 por serie. 45 dias cobrem revisao
+# Com cache, a coleta pede so a janela recente: 1 ou 2 CSVs anuais do Tesouro em
+# vez de 17 por serie (0,3 s medido no runner em 06/12/2026). Encurtar o pedido
+# NAO resolveu o FRED: ele deu ReadTimeout tambem com a janela de 45 dias -- ver
+# o disjuntor em src/sources/juros.py. 45 dias cobrem revisao
 # de observacao recente e a virada de ano; revisao mais antiga que isso nao e
 # capturada -- o FRED e o Tesouro nao revisam essas series na pratica, e o
 # `tools/diagnostico.py` permite conferir.
