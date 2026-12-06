@@ -231,3 +231,41 @@ def test_coleta_bem_sucedida_atualiza_o_cache_em_disco(cache_tmp):
     assert set(meta) == {"tips10", "ust10"} and "erro" not in meta["tips10"]
     assert status.estagios[-1]["degradado"] is False
     json.dumps(status.estagios[-1])  # status.json continua serializavel
+
+
+# ---------------------------------------------------------------------------
+# Ordem das fontes e disjuntor do FRED (medido no runner em 06/12/2026)
+# ---------------------------------------------------------------------------
+
+CSV_TESOURO = b'Date,"10 YR"\n12/03/2026,2.95\n12/02/2026,2.91\n'
+
+
+def test_tesouro_e_a_primeira_fonte_e_o_fred_nem_e_chamado():
+    """FRED: ReadTimeout de 63 s por serie no runner. Com o Tesouro respondendo,
+    nao ha por que esperar por ele."""
+    urls = []
+
+    def falso_get(url, **kw):
+        urls.append(url)
+        return CSV_TESOURO
+
+    with mock.patch.object(juros, "get", side_effect=falso_get):
+        s = juros.fetch_serie("tips10", pd.Timestamp("2026-11-01"))
+    assert "Tesouro" in s.attrs["fonte"]
+    assert not any("fred" in u for u in urls)
+
+
+def test_disjuntor_a_segunda_serie_nao_repete_a_espera_do_fred():
+    chamadas_fred = []
+
+    def falso_get(url, **kw):
+        if "fred" in url:
+            chamadas_fred.append(url)
+            raise SourceUnavailable("timeout", causa="ReadTimeout")
+        raise SourceUnavailable("fora", causa="HTTPError", http_status=404)
+
+    with mock.patch.object(juros, "get", side_effect=falso_get):
+        for nome in ("ust10", "tips10"):
+            with pytest.raises(SourceUnavailable):
+                juros.fetch_serie(nome, pd.Timestamp("2026-11-01"))
+    assert len(chamadas_fred) == 1, "a segunda serie nao tenta o FRED de novo"

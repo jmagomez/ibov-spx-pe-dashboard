@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import pytest
 
-from src.sources import shiller
+from src.sources import juros, shiller
 
 
 @pytest.fixture(autouse=True)
@@ -19,3 +19,11 @@ def _limpar_cache_shiller():
     shiller._BYTES.clear()
     yield
     shiller._BYTES.clear()
+
+
+@pytest.fixture(autouse=True)
+def _rearmar_disjuntor_do_fred():
+    """O disjuntor do FRED vale por execucao do pipeline -- aqui, por teste."""
+    juros._FRED_FORA_NESTA_EXECUCAO = False
+    yield
+    juros._FRED_FORA_NESTA_EXECUCAO = False
