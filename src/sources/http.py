@@ -43,7 +43,25 @@ forcar_ipv4()
 
 
 class SourceUnavailable(RuntimeError):
-    """A fonte nao respondeu ou respondeu em formato inesperado."""
+    """A fonte nao respondeu ou respondeu em formato inesperado.
+
+    `causa` e `http_status` existem para quem precisa RESUMIR a falha. Antes,
+    quem agregava erros cortava a mensagem em N caracteres -- e a mensagem
+    comecava pela URL, entao o corte deixava so a URL. Em 02/12/2026 o status.json
+    registrou "2010: https://home.treasury.gov/resource-center/..." dezessete
+    vezes, sem dizer que era HTTP 404.
+    """
+
+    def __init__(self, msg: str, *, causa: str = "", http_status: Optional[int] = None):
+        super().__init__(msg)
+        self.causa = causa
+        self.http_status = http_status
+
+    def resumo(self) -> str:
+        """'HTTPError 404', 'ReadTimeout', ... -- curto e sem URL."""
+        if self.causa:
+            return f"{self.causa} {self.http_status}" if self.http_status else self.causa
+        return str(self)[:120]
 
 
 def diagnosticar(url: str, *, connect_timeout: int = 10) -> dict:
@@ -139,6 +157,8 @@ def get(url: str, *, timeout: int = 60, retries: int = 3,
                         type(exc).__name__, str(exc)[:300])
             if attempt < retries:
                 time.sleep(backoff * attempt)
+    status = getattr(getattr(last, "response", None), "status_code", None)
     raise SourceUnavailable(
         f"{url} indisponivel apos {retries} tentativas: "
-        f"{type(last).__name__}: {last}")
+        f"{type(last).__name__}: {last}",
+        causa=type(last).__name__, http_status=status)
