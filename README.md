@@ -56,7 +56,7 @@ Detalhamento completo em [`LIMITACOES.md`](LIMITACOES.md).
 | Z-score e percentil | ambos | Janela móvel de 10 anos contra a própria distribuição (no Ibovespa, sobre L/P: ver `METODOLOGIA.md` §6) |
 | Percentil na história longa | S&P 500 | P/E e CAPE contra toda a planilha de Shiller (desde 1871) |
 | LPA 12m, variação a/a | S&P 500 | Sinaliza crescimento atípico do lucro (itens não recorrentes) |
-| Rendimento do lucro − juro real | S&P 500 | `earnings yield − TIPS 10a` e `1/CAPE − TIPS 10a`, em p.p. (FRED) |
+| Rendimento do lucro − juro real | S&P 500 | `earnings yield − TIPS 10a` e `1/CAPE − TIPS 10a`, em p.p. (FRED; Tesouro dos EUA de reserva; cache da última coleta por até 10 dias) |
 | P/L 12m em nível (carteira vigente) | Ibovespa | Σ(q × preço) ÷ Σ(fração no índice × lucro 12m da controladora); hoje também por índice × redutor da B3 |
 | P/L implícito por companhia | Ibovespa | 20 maiores posições, em `ibov_pl_empresas.csv` |
 | Índice de valuation (base 100) | Ibovespa | Série anterior, mantida para comparação: preço ÷ lucro total das componentes |
@@ -82,6 +82,15 @@ Isso é aplicado em três camadas:
   trimestres completos; `pe_ratio` devolve `NaN` quando o lucro agregado é ≤ 0);
 - `src/build.py` aplica o portão de cobertura e suprime a série do Ibovespa abaixo do limite.
 
+**Cache não é exceção a essa regra — e por isso tem duas condições.** Para a CVM e para os
+juros, o pipeline guarda em `data/processed/` as observações **reais** da última coleta que
+funcionou. Quando a fonte não responde, ele usa esse cache e **anuncia**: o estágio aparece como
+*degradado (cache)* no painel e no e-mail, com a data da coleta e o erro da fonte. As condições:
+o cache só contém número que veio da fonte (nada de `ffill` gravado), e ele **não estende a
+validade** — os juros servidos do cache passam pelo mesmo teto de 10 dias corridos e somem do
+painel se a fonte ficar fora mais que isso. "Último valor travado" seria repetir o número sem
+prazo e sem aviso; o cache tem prazo e aviso.
+
 Além disso, a planilha da S&P DJI contém trimestres **futuros com estimativa de consenso**.
 O coletor os remove explicitamente: misturar projeção em série histórica é exatamente o tipo
 de contaminação que o projeto existe para evitar.
@@ -104,21 +113,27 @@ src/
     shiller.py         CAPE e LPA 12m (Robert Shiller, Yale) — escolhe o espelho
                        com o dado mais recente, não o primeiro que responder
     b3.py              composição vigente do Ibovespa (B3)
-    juros.py           Treasury e TIPS de 10 anos (FRED, com o Tesouro dos EUA de reserva)
+    juros.py           Treasury e TIPS de 10 anos (FRED, com o Tesouro dos EUA de reserva),
+                       coleta incremental e cache por série
     ativos.py          preco de cada papel da carteira do Ibovespa (yfinance)
     cvm.py             lucro consolidado das companhias (CVM — DFP e ITR)
 tools/
   summary.py           resumo da execução no Step Summary do Actions
   digest.py            resumo diário enviado por e-mail (HTML + texto)
   gate.py              falha a execução apenas se nenhuma fonte respondeu
-  diagnostico3.py      o que B3 e CVM publicam de fato (redutor, contas, ações) -- roda com
-                       diagnostico=sim no disparo manual
+  diagnostico.py       ponto de entrada do diagnóstico (diagnostico=sim no disparo manual):
+                       roda os dois abaixo
+  diagnostico_juros.py onde a conexão com FRED e Tesouro quebra, com os timeouts de produção,
+                       e o estado do cache de juros
+  diagnostico3.py      o que B3 e CVM publicam de fato (redutor, contas, ações)
 tests/
   test_metrics.py      funções de cálculo
   test_espelho_shiller.py  escolha de espelho da ie_data — trava o defeito de 2024
   test_digest.py       o resumo diário não publica número vencido como se fosse do dia
   test_ltm_trimestral.py  lucro de 12 meses do ITR com o 4T derivado da DFP
   test_leitura.py      crescimento do lucro, história longa, juros
+  test_juros_resiliente.py  queda das duas fontes de juros (02-03/12/2026): cache, coleta
+                       incremental, séries independentes, estágio degradado
   test_ibov_nivel.py   P/L do Ibovespa em nível com os números reais de 26/09/2026
 docs/index.html        dashboard estático
 data/processed/        séries publicadas + status.json com o diagnóstico
@@ -144,8 +159,9 @@ conteúdo por SMTP do Gmail.
 
 O e-mail tem duas partes, e a separação é deliberada:
 
-- **O que mudou desde a execução anterior** — estágio que passou a falhar ou voltou a
-  funcionar, fonte que venceu, série que ficou sem valor publicável, percentil que cruzou
+- **O que mudou desde a execução anterior** — estágio que passou a falhar, a operar
+  *degradado* (fonte fora, número vindo do cache da última coleta) ou voltou a funcionar,
+  fonte que venceu, série que ficou sem valor publicável, percentil que cruzou
   as faixas de 20 ou 80. Nada disso é sinal de compra ou venda; é mudança de estado do
   próprio pipeline ou da posição da série na sua distribuição.
 - **O estado corrente** — os números do dia, a variação contra a observação anterior da
@@ -180,8 +196,9 @@ O dashboard também sai como artefato de cada execução, em *Actions → dashbo
 
 ## Estado de validação
 
-Os coletores já foram exercitados contra os endpoints reais e os nove estágios respondem
-no runner. O detalhe por fonte, incluindo o que já quebrou e como, está em
+Os coletores já foram exercitados contra os endpoints reais e os doze estágios respondem
+no runner — às vezes por reserva ou cache: um estágio pode aparecer como *degradado* quando a
+fonte caiu e o número veio da última coleta, e isso é estado legítimo, não "ok". O detalhe por fonte, incluindo o que já quebrou e como, está em
 [`ESTADO.md`](ESTADO.md).
 
 Um caso vale destaque aqui porque muda como se lê o painel de diagnóstico: por cerca de
