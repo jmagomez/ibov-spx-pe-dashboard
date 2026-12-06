@@ -15,8 +15,12 @@ sao as quatro perguntas abertas, em diagnostico2.py:
 
 O arquivo diagnostico_cape_conciliacao.py fica no repositorio como registro de
 como as duas primeiras foram descobertas. As quatro de diagnostico2.py tambem
-foram respondidas. A pergunta aberta agora e a de diagnostico3.py: da para
-calcular o P/L do Ibovespa em NIVEL (redutor da B3, LPA por classe na CVM)?
+foram respondidas. A pergunta de diagnostico3.py (P/L do Ibovespa em NIVEL) tambem foi
+respondida e virou src/ibov_nivel.py; ele continua aqui como verificacao.
+
+Desde 12/2026 este ponto de entrada tambem roda diagnostico_juros.py: onde a
+conexao com o FRED e com o Tesouro quebra, com os timeouts de producao, e o
+estado do cache de juros.
 """
 from __future__ import annotations
 
@@ -26,6 +30,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import diagnostico3  # noqa: E402
+import diagnostico_juros  # noqa: E402
 
 if __name__ == "__main__":
+    # Juros primeiro: e rapido (segundos) e e a fonte com historico de queda
+    # intermitente (FRED com ReadTimeout desde 11/2026; Tesouro com 404 em
+    # 02-03/12/2026). O diagnostico3 baixa a CVM e demora.
+    diagnostico_juros.main()
     diagnostico3.main()

@@ -92,6 +92,26 @@ def ultimo(df: pd.DataFrame, col: str, referencia: pd.Timestamp | None) -> dict 
     }
 
 
+# Tres estados, nao dois. "degradado" = a fonte nao respondeu e o estagio
+# publicou a partir de cache de coleta real anterior, dentro do teto de
+# validade. Chamar isso de "ok" esconderia a falha; chamar de "falhou" diria que
+# o numero sumiu -- e foi exatamente para ele NAO sumir que o cache existe.
+OK, DEGRADADO, FALHA = "ok", "degradado", "falha"
+
+
+def estado_do_estagio(e: dict) -> str:
+    if not e.get("ok"):
+        return FALHA
+    return DEGRADADO if e.get("degradado") else OK
+
+
+def _normalizar_estado(v) -> str:
+    """digest_estado.json gravado antes de 12/2026 guardava bool (True/False)."""
+    if isinstance(v, bool):
+        return OK if v else FALHA
+    return v if v in (OK, DEGRADADO, FALHA) else FALHA
+
+
 def coletar(spx: pd.DataFrame, ibov: pd.DataFrame, status: dict) -> dict:
     referencia = max([d.index.max() for d in (spx, ibov) if not d.empty], default=None)
     metricas = {
@@ -112,7 +132,7 @@ def coletar(spx: pd.DataFrame, ibov: pd.DataFrame, status: dict) -> dict:
         "spx_cape_real": ("S&P 500 - 1/CAPE menos juro real 10a", " pp",
                           ultimo(spx, "cape_yield_menos_real", referencia)),
     }
-    estagios = {e["nome"]: bool(e.get("ok")) for e in status.get("estagios", [])}
+    estagios = {e["nome"]: estado_do_estagio(e) for e in status.get("estagios", [])}
     vencidas = sorted(v["fonte"] for v in status.get("vigencias", []) if v.get("vencida"))
     return {
         "referencia": referencia.strftime("%d/%m/%Y") if referencia is not None else "-",
@@ -178,10 +198,17 @@ def mudancas(atual: dict, anterior: dict | None) -> list[str]:
         return []
     out = []
 
-    ant_est, at_est = anterior.get("estagios", {}), atual.get("estagios", {})
-    for nome, ok in at_est.items():
-        if nome in ant_est and ant_est[nome] != ok:
-            out.append(f"Estagio '{nome}' passou a {'FUNCIONAR' if ok else 'FALHAR'}.")
+    ant_est = {k: _normalizar_estado(v) for k, v in anterior.get("estagios", {}).items()}
+    at_est = {k: _normalizar_estado(v) for k, v in atual.get("estagios", {}).items()}
+    for nome, estado in at_est.items():
+        if nome in ant_est and ant_est[nome] != estado:
+            if estado == FALHA:
+                out.append(f"Estagio '{nome}' passou a FALHAR.")
+            elif estado == DEGRADADO:
+                out.append(f"Estagio '{nome}' passou a operar DEGRADADO: a fonte nao "
+                           f"respondeu e os numeros vem do cache da ultima coleta (ver avisos).")
+            else:
+                out.append(f"Estagio '{nome}' passou a FUNCIONAR normalmente.")
     for nome in at_est.keys() - ant_est.keys():
         out.append(f"Estagio novo no pipeline: '{nome}'.")
 
@@ -295,10 +322,13 @@ def texto(d: dict, muds: list[str]) -> str:
         L.append(f"  {rotulo}: {_num(m['valor'])}{suf}  "
                  f"vs anterior {_linha_delta(m)}  (em {m['data']}){marca}")
     L += [""] + historia_longa_linhas(d)
-    falhos = [n for n, ok in d["estagios"].items() if not ok]
+    falhos = [n for n, e in d["estagios"].items() if _normalizar_estado(e) == FALHA]
+    degradados = [n for n, e in d["estagios"].items() if _normalizar_estado(e) == DEGRADADO]
     L += ["", f"COLETA: {len(d['estagios']) - len(falhos)}/{len(d['estagios'])} estagios ok"]
     if falhos:
         L.append("  falharam: " + ", ".join(falhos))
+    if degradados:
+        L.append("  degradados (servidos de cache, ver avisos): " + ", ".join(degradados))
     if d["avisos"]:
         L += ["", "AVISOS DO PIPELINE"]
         L += [f"  - {a}" for a in d["avisos"]]
@@ -347,10 +377,13 @@ def html(d: dict, muds: list[str]) -> str:
                  'Nada mudou de estado desde a execucao anterior: mesmas fontes vigentes, '
                  'mesmos estagios funcionando, percentis na mesma faixa.</p>')
 
-    falhos = [n for n, ok in d["estagios"].items() if not ok]
+    falhos = [n for n, e in d["estagios"].items() if _normalizar_estado(e) == FALHA]
+    degradados = [n for n, e in d["estagios"].items() if _normalizar_estado(e) == DEGRADADO]
     coleta = (f'{len(d["estagios"]) - len(falhos)}/{len(d["estagios"])} estagios ok'
               + (f' &middot; <b style="color:#B4442E">falharam: {", ".join(falhos)}</b>'
-                 if falhos else ""))
+                 if falhos else "")
+              + (f' &middot; <b style="color:#8A5A12">degradados (cache): {", ".join(degradados)}</b>'
+                 if degradados else ""))
     avisos = ""
     if d["avisos"]:
         avisos = ('<p style="font-size:13px;color:#11324A;margin:16px 0 4px"><b>'
