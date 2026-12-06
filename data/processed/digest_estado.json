@@ -1,23 +1,23 @@
 {
   "referencia_iso": "2026-12-04",
   "estagios": {
-    "precos_spx": true,
-    "eps_spx": true,
-    "cape_shiller": true,
-    "juros_fred": true,
-    "historia_longa_shiller": true,
-    "precos_ibov": true,
-    "composicao_ibov_b3": true,
-    "lucros_cvm": true,
-    "cadastro_b3": true,
-    "conciliacao_ibov": true,
-    "pe_ibov": true,
-    "pl_ibov_nivel": true
+    "precos_spx": "ok",
+    "eps_spx": "ok",
+    "cape_shiller": "ok",
+    "juros_fred": "ok",
+    "historia_longa_shiller": "ok",
+    "precos_ibov": "ok",
+    "composicao_ibov_b3": "ok",
+    "lucros_cvm": "ok",
+    "cadastro_b3": "ok",
+    "conciliacao_ibov": "ok",
+    "pe_ibov": "ok",
+    "pl_ibov_nivel": "ok"
   },
   "vencidas": [],
   "faixa_spx": "intermediaria",
   "faixa_ibov": "intermediaria",
   "sinal_premio_cape": "negativo",
   "series_vazias": [],
-  "escrito_em_utc": "2026-12-05T19:53:43+00:00"
+  "escrito_em_utc": "2026-12-06T12:44:04+00:00"
 }
