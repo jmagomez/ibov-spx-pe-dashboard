@@ -1,7 +1,10 @@
-"""Juros de 10 anos dos EUA, nominal e real, do FRED (St. Louis Fed).
+"""Juros de 10 anos dos EUA, nominal e real: Tesouro dos EUA, com o FRED de reserva.
 
-  DGS10  - Treasury de 10 anos, taxa nominal, % a.a., diaria.
-  DFII10 - TIPS de 10 anos, taxa REAL, % a.a., diaria (desde 2003).
+  ust10  - Treasury de 10 anos, taxa nominal, % a.a., diaria (FRED: DGS10).
+  tips10 - TIPS de 10 anos, taxa REAL, % a.a., diaria desde 2003 (FRED: DFII10).
+
+O estagio ainda se chama `juros_fred` no status.json: renomea-lo quebraria a
+comparacao com a execucao anterior no digest. A fonte de fato esta no detalhe.
 
 Por que isto entrou no dashboard. O painel dizia, na legenda do earnings
 yield, que ele "e a forma comparavel a juros -- e a unica em que a pergunta
@@ -121,30 +124,48 @@ def _via_fred(nome: str, desde: Optional[pd.Timestamp] = None) -> pd.Series:
     return s
 
 
+# Disjuntor do FRED dentro de uma execucao. Medido no runner em 06/12/2026
+# (tools/diagnostico_juros.py): DNS, TCP e TLS ok, e a resposta HTTP nao vem --
+# ReadTimeout de 63 s por serie, com o pedido de 45 dias tanto quanto com o de 17
+# anos. Nao e tamanho de resposta; o FRED segura conexao da faixa de IP dos
+# runners. Depois da primeira falha, a segunda serie nao repete a espera.
+_FRED_FORA_NESTA_EXECUCAO = False
+
+
 def fetch_serie(nome: str, desde: Optional[pd.Timestamp] = None) -> pd.Series:
     """Serie diaria em % a.a. Levanta SourceUnavailable se nada utilizavel vier.
 
-    FRED primeiro; o CSV do Tesouro, que e a fonte primaria do proprio FRED para
-    estas series, como reserva. O atributo `fonte` diz qual respondeu. Com
-    `desde`, pede so a janela a partir dessa data -- ver `coletar`.
+    TESOURO PRIMEIRO, FRED de reserva (ate 12/2026 era o contrario). O Tesouro e
+    a fonte primaria que o FRED republica -- DGS10 e DFII10 sao copia das curvas
+    diarias dele, e os valores conferem (DFII10 = 2,78 / 2,88 / 2,91 em 30/11,
+    01/12 e 02/12/2026 nos dois). A ordem antiga custava ~2 minutos por execucao
+    esperando o ReadTimeout do FRED, que desde 11/2026 nao responde ao runner.
+    O atributo `fonte` diz qual respondeu. Com `desde`, so a janela recente.
     """
+    global _FRED_FORA_NESTA_EXECUCAO
     series_id = SERIES[nome]
     try:
-        s = _via_fred(nome, desde)
+        s = _via_treasury(nome, desde)
     except Exception as exc:  # noqa: BLE001
         motivo = exc.resumo() if isinstance(exc, SourceUnavailable) else type(exc).__name__
-        log.warning("FRED %s indisponivel (%s); tentando o Tesouro", series_id, motivo)
+        if _FRED_FORA_NESTA_EXECUCAO:
+            raise SourceUnavailable(
+                f"{series_id}: Tesouro {motivo}; FRED nao tentado (falhou antes nesta execucao)"
+            ) from exc
+        log.warning("Tesouro %s indisponivel (%s); tentando o FRED", series_id, motivo)
         try:
-            s = _via_treasury(nome, desde)
-        except SourceUnavailable as exc2:
-            raise SourceUnavailable(f"{series_id}: FRED {motivo}; {exc2}") from exc2
+            s = _via_fred(nome, desde)
+        except Exception as exc2:  # noqa: BLE001
+            _FRED_FORA_NESTA_EXECUCAO = True
+            motivo2 = exc2.resumo() if isinstance(exc2, SourceUnavailable) else type(exc2).__name__
+            raise SourceUnavailable(f"{series_id}: Tesouro {exc}; FRED {motivo2}") from exc2
     if s.empty:
         raise SourceUnavailable(f"{series_id}: serie vazia")
     lo, hi = FAIXA_PLAUSIVEL
     fora = s[(s < lo) | (s > hi)]
     if len(fora) > 0.01 * len(s):
         raise SourceUnavailable(
-            f"FRED {series_id}: {len(fora)} observacoes fora de [{lo}, {hi}] -- "
+            f"{s.attrs.get('fonte', series_id)}: {len(fora)} observacoes fora de [{lo}, {hi}] -- "
             f"unidade ou coluna errada, recusado")
     fonte = s.attrs.get("fonte", "")
     s = s[(s >= lo) & (s <= hi)]
