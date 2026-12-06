@@ -82,7 +82,7 @@ python tools/reparar_validade.py   # idempotente
 python -m src.render               # gera docs/index.html
 python tools/digest.py             # resumo do dia
 python tools/diagnostico.py        # o que cada fonte devolve agora; não corrige nada
-python tools/diagnostico_juros.py  # só juros: onde FRED/Tesouro quebram, nos timeouts de produção
+python tools/diagnostico_juros.py  # só juros: onde Tesouro/FRED quebram, nos timeouts de produção
 ```
 
 `tools/diagnostico.py` existe para que a correção seguinte seja informada, e
@@ -112,8 +112,12 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   em `src/sources/shiller.py:escolher_espelho()` é *o espelho com a observação
   mais recente*, e nunca *o primeiro que responder*. Não simplifique isso.
 - **Juros: a reserva virou a fonte e ninguém viu.** O FRED dá ReadTimeout no
-  runner em toda execução desde 11/2026 (o pedido de 17 anos não cabe em 30 s);
-  o estágio aparecia "ok" porque o Tesouro respondia. Em 02-03/12/2026 o Tesouro
+  runner em toda execução desde 11/2026 — e não é tamanho de pedido: em
+  06/12/2026, com a janela de 45 dias, DNS, TCP e TLS ok e 63 s sem resposta
+  HTTP. O estágio aparecia "ok" porque o Tesouro respondia, e cada execução
+  queimava ~2 minutos esperando o FRED. Hoje o **Tesouro vem primeiro** (é a
+  fonte primária; o FRED republica a mesma curva) e o FRED tem disjuntor por
+  execução (`_FRED_FORA_NESTA_EXECUCAO`, rearmado por teste em `conftest.py`). Em 02-03/12/2026 o Tesouro
   devolveu HTTP 404 para todos os anos e o estágio caiu, levando `spx_ey_real` e
   `spx_cape_real`. Hoje: coleta **incremental** (`JUROS_JANELA_INCREMENTAL_DIAS`)
   quando há cache, cache por série em `data/processed/juros_cache.csv`, e cada

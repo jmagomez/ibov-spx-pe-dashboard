@@ -38,11 +38,22 @@ por causa ("17 ano(s): HTTPError 404 (2010-2026)"); `tools/diagnostico_juros.py`
 com os timeouts de producao. O teto de 10 dias continua valendo para o que vem do cache.
 `tests/test_juros_resiliente.py` reproduz o cenario de 02-03/12 sem rede.
 
-**O que ainda nao foi exercitado no runner.** O cache nasce vazio: a primeira execucao depois do
-merge faz a coleta completa (como antes) e grava o cache; so a partir da segunda a coleta e
-incremental. Nao se sabe ainda se o FRED responde ao pedido curto dentro de 30 s -- o
-`diagnostico_juros.py` (disparo manual com `diagnostico=sim`) responde isso. Se continuar
-estourando, o Tesouro segue como fonte de fato, agora com 1-2 requisicoes por serie.
+**Validacao no runner (execucao #99, branch `juros-resiliente`, 06/12/2026, com
+`diagnostico=sim`).** Estagio `juros_fred` ok, 4.232 observacoes de 2010-01-04 a 2026-12-03, fonte
+Tesouro; o cache foi criado nessa execucao a partir da coleta completa e confere com o FRED
+(2010-01-04: 3,85 / 1,47). O diagnostico respondeu a pergunta que faltava:
+
+| Endereco, a partir do runner | Resultado |
+|---|---|
+| FRED, janela de 45 dias | DNS, TCP e TLS ok; **ReadTimeout, 63 s** por serie |
+| FRED, historico desde 2010 | ReadTimeout, 63 s |
+| Tesouro, ano corrente (incremental) | **HTTP 200, 0,3 s**, 231 observacoes |
+
+Encurtar o pedido nao trouxe o FRED de volta: ele segura conexao da faixa de IP do runner. Por
+isso a ordem das fontes foi invertida -- Tesouro primeiro, FRED de reserva com disjuntor por
+execucao --, economizando ~2 minutos por execucao. Os valores das duas fontes conferem.
+Consequencia que fica: na pratica ha uma fonte de juros so, e o que segura a serie numa queda do
+Tesouro e o cache, com o teto de 10 dias.
 
 ## Conferência externa do P/L do Ibovespa e ITR desde 2011 (26/09/2026)
 
@@ -220,7 +231,7 @@ da ultima observacao dentro do arquivo.
 
 | Componente | Evidencia |
 |---|---|
-| Testes de calculo | 157 testes passam (`pytest tests -q`), inclusive com o pandas 2.2.3 do runner |
+| Testes de calculo | 159 testes passam (`pytest tests -q`), inclusive com o pandas 2.2.3 do runner |
 | Orquestracao e diagnostico | `status.json` gerado, com estagio, situacao e detalhe por fonte |
 | Renderizacao do dashboard | `docs/index.html` produzido mesmo com todas as fontes falhando |
 | Degradacao explicita | Graficos vazios com a causa escrita; nenhum numero inventado; estagio servido de cache marcado como *degradado* |

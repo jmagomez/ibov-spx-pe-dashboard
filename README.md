@@ -56,7 +56,7 @@ Detalhamento completo em [`LIMITACOES.md`](LIMITACOES.md).
 | Z-score e percentil | ambos | Janela móvel de 10 anos contra a própria distribuição (no Ibovespa, sobre L/P: ver `METODOLOGIA.md` §6) |
 | Percentil na história longa | S&P 500 | P/E e CAPE contra toda a planilha de Shiller (desde 1871) |
 | LPA 12m, variação a/a | S&P 500 | Sinaliza crescimento atípico do lucro (itens não recorrentes) |
-| Rendimento do lucro − juro real | S&P 500 | `earnings yield − TIPS 10a` e `1/CAPE − TIPS 10a`, em p.p. (FRED; Tesouro dos EUA de reserva; cache da última coleta por até 10 dias) |
+| Rendimento do lucro − juro real | S&P 500 | `earnings yield − TIPS 10a` e `1/CAPE − TIPS 10a`, em p.p. (Tesouro dos EUA; FRED de reserva; cache da última coleta por até 10 dias) |
 | P/L 12m em nível (carteira vigente) | Ibovespa | Σ(q × preço) ÷ Σ(fração no índice × lucro 12m da controladora); hoje também por índice × redutor da B3 |
 | P/L implícito por companhia | Ibovespa | 20 maiores posições, em `ibov_pl_empresas.csv` |
 | Índice de valuation (base 100) | Ibovespa | Série anterior, mantida para comparação: preço ÷ lucro total das componentes |
@@ -113,7 +113,7 @@ src/
     shiller.py         CAPE e LPA 12m (Robert Shiller, Yale) — escolhe o espelho
                        com o dado mais recente, não o primeiro que responder
     b3.py              composição vigente do Ibovespa (B3)
-    juros.py           Treasury e TIPS de 10 anos (FRED, com o Tesouro dos EUA de reserva),
+    juros.py           Treasury e TIPS de 10 anos (Tesouro dos EUA, com o FRED de reserva),
                        coleta incremental e cache por série
     ativos.py          preco de cada papel da carteira do Ibovespa (yfinance)
     cvm.py             lucro consolidado das companhias (CVM — DFP e ITR)
