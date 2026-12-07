@@ -132,7 +132,8 @@ Números do runner, com o código do PR #2, e não do ambiente de desenvolviment
 | Ibovespa — P/L 12m (Σ q × preço) | 11,26x | As duas medidas do numerador diferem 0,04% |
 | Ibovespa — percentil do P/L | 40 (10 anos) | Mediana desde 2011: 15,4x (faixa p10-p90: 7,1x a 21,8x); z = −0,5. **Superado** pela seção acima: com ITR desde 2011 e estatísticas sobre L/P, percentil 43 e z −0,08 |
 
-O que o diagnóstico (`tools/diagnostico3.py`) mediu antes de o código ser escrito: o cabeçalho da
+O que o diagnóstico (`tools/diagnostico3.py`, removido em 12/2026 depois que as respostas viraram
+código com teste; está no histórico do git, commit 8253bcc) mediu antes de o código ser escrito: o cabeçalho da
 carteira do dia da B3 traz o redutor; 432 de 438 companhias publicam a subconta do lucro da
 controladora no DFP 2025; a composição do capital vem no mesmo zip da DFP/ITR, **sem escala** —
 Petrobras em unidades, Itaú, Vale, Santander, Taesa e Itaúsa em milhares.

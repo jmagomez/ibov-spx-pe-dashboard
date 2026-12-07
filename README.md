@@ -121,11 +121,9 @@ tools/
   summary.py           resumo da execução no Step Summary do Actions
   digest.py            resumo diário enviado por e-mail (HTML + texto)
   gate.py              falha a execução apenas se nenhuma fonte respondeu
-  diagnostico.py       ponto de entrada do diagnóstico (diagnostico=sim no disparo manual):
-                       roda os dois abaixo
-  diagnostico_juros.py onde a conexão com FRED e Tesouro quebra, com os timeouts de produção,
+  diagnostico.py       ponto de entrada do diagnóstico (diagnostico=sim no disparo manual)
+  diagnostico_juros.py onde a conexão com Tesouro e FRED quebra, com os timeouts de produção,
                        e o estado do cache de juros
-  diagnostico3.py      o que B3 e CVM publicam de fato (redutor, contas, ações)
 tests/
   test_metrics.py      funções de cálculo
   test_espelho_shiller.py  escolha de espelho da ie_data — trava o defeito de 2024

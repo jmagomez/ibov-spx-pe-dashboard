@@ -81,12 +81,17 @@ python -m src.build                # coleta (rede; demora, a CVM é o estágio l
 python tools/reparar_validade.py   # idempotente
 python -m src.render               # gera docs/index.html
 python tools/digest.py             # resumo do dia
-python tools/diagnostico.py        # o que cada fonte devolve agora; não corrige nada
-python tools/diagnostico_juros.py  # só juros: onde Tesouro/FRED quebram, nos timeouts de produção
+python tools/diagnostico.py        # ponto de entrada; hoje roda o de juros. Não corrige nada
+python tools/diagnostico_juros.py  # onde Tesouro/FRED quebram, nos timeouts de produção
 ```
 
 `tools/diagnostico.py` existe para que a correção seguinte seja informada, e
-não chutada. Rode-o antes de mexer num parser.
+não chutada. Rode-o antes de mexer num parser. Diagnóstico é descartável:
+quando a pergunta dele vira código com teste, ele sai (foi o caso de
+`diagnostico2.py` e `diagnostico3.py`, removidos em 12/2026; ficam no
+histórico do git). Pergunta nova sobre uma fonte ganha um
+`diagnostico_<fonte>.py` que só lê e imprime — não grava em `data/processed`,
+onde viraria artefato órfão commitado a cada execução.
 
 ## Workflows
 
