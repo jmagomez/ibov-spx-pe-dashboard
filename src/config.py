@@ -151,6 +151,30 @@ MAX_STALE_DAYS_LUCRO_TRIMESTRAL = 200
 # cobrem feriado prolongado; mais que isso e fonte parada.
 MAX_STALE_DAYS_JUROS = 10
 
+# --- Cache dos juros (FRED / Tesouro) ---------------------------------------
+# Observacoes REAIS de coletas anteriores, por serie, com a fonte e a data da
+# coleta. Existe por causa de 02 e 03/12/2026: o FRED deu ReadTimeout (como em
+# toda execucao desde novembro), o Tesouro respondeu HTTP 404 para os 17 anos
+# pedidos, e o estagio inteiro caiu -- levando junto o premio do lucro sobre o
+# juro real (spx_ey_real, spx_cape_real), que depende so do TIPS. Em 04/12 o
+# mesmo endereco do Tesouro voltou a responder. Uma queda de dois dias na fonte
+# nao deveria apagar uma serie diaria cujo teto de validade e de dez.
+#
+# O cache NAO estende a validade: a serie servida dele passa pelo mesmo
+# MAX_STALE_DAYS_JUROS, entao, se a fonte ficar fora mais de dez dias corridos,
+# o trecho final some do painel do mesmo jeito. O que ele evita e perder o que
+# ja foi observado. Mesmo padrao do cache da CVM (CVM_CACHE).
+JUROS_CACHE = PROCESSED / "juros_cache.csv"
+JUROS_CACHE_META = PROCESSED / "juros_cache_meta.json"
+# Com cache, a coleta pede so a janela recente: 1 ou 2 CSVs anuais do Tesouro em
+# vez de 17 por serie (0,3 s medido no runner em 06/12/2026). Encurtar o pedido
+# NAO resolveu o FRED: ele deu ReadTimeout tambem com a janela de 45 dias -- ver
+# o disjuntor em src/sources/juros.py. 45 dias cobrem revisao
+# de observacao recente e a virada de ano; revisao mais antiga que isso nao e
+# capturada -- o FRED e o Tesouro nao revisam essas series na pratica, e o
+# `tools/diagnostico.py` permite conferir.
+JUROS_JANELA_INCREMENTAL_DIAS = 45
+
 # --- Faixa de plausibilidade do CAPE ---------------------------------------
 # O CAPE do S&P 500 oscilou entre ~5 (1920, 1982) e ~44 (2000) em toda a serie
 # de Shiller. Uma leitura fora de [3, 100] nao e um CAPE: e coluna errada.

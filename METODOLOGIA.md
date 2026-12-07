@@ -194,12 +194,27 @@ contra toda a série mensal da planilha de Shiller (P/E desde 1871, com preço m
 12m; CAPE desde 1881). É a leitura que responde "caro em termos absolutos", com a ressalva de
 comparabilidade descrita em `LIMITACOES.md`, seções 6 e 9.
 
-**Juros.** Treasury e TIPS de 10 anos, diários: FRED (DGS10 e DFII10) e, quando ele não responde,
-o CSV diário do Tesouro dos EUA, que é a fonte do próprio FRED. O painel publica
+**Juros.** Treasury e TIPS de 10 anos, diários: o CSV diário do Tesouro dos EUA, que é a fonte
+primária, e o FRED (DGS10 e DFII10, que republicam a mesma curva) de reserva. Até 12/2026 a ordem
+era a inversa; o FRED não responde ao runner desde 11/2026 (ReadTimeout com qualquer tamanho de
+pedido) e cada execução gastava ~2 minutos esperando por ele. Os valores das duas fontes conferem
+(DFII10 = 2,78 / 2,88 / 2,91 em 30/11, 01/12 e 02/12/2026). O painel publica
 `earnings_yield − TIPS` e `1/CAPE − TIPS`, em pontos percentuais. O comparável ao rendimento do
 lucro é o juro **real**, porque o lucro de uma empresa cresce com a inflação. `1/CAPE − TIPS` é a
 construção do *excess CAPE yield* de Shiller, com juro real de mercado no lugar do juro real que
 ele estima a partir da inflação passada — por isso os dois números não coincidem exatamente.
+
+*Coleta e cache.* Cada série (`ust10`, `tips10`) é coletada **separadamente**: o estágio vale pelo
+TIPS, de que dependem os dois prêmios reais, e a queda do Treasury nominal não o derruba. As
+observações coletadas ficam em `data/processed/juros_cache.csv` (só observação da fonte, sem
+preenchimento; o dia sem dado fica vazio), com a fonte e a data da coleta em
+`juros_cache_meta.json`. Com cache, a coleta pede apenas os últimos
+`JUROS_JANELA_INCREMENTAL_DIAS = 45` dias e, na sobreposição, a observação nova substitui a
+guardada (revisão da fonte). Se FRED e Tesouro falharem, a série vem do cache, o estágio fica
+`degradado` e o `status.json` ganha um aviso com a data da coleta e o erro de cada fonte. O teto de
+validade (`MAX_STALE_DAYS_JUROS = 10` dias corridos) se aplica igual à série vinda do cache: o
+cache preserva o que foi observado, não prolonga a vigência da última observação. `1/CAPE` não
+depende de juro e é calculado mesmo com o estágio fora.
 
 ## 7. Decomposição preço = múltiplo × lucro
 

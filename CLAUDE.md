@@ -28,7 +28,8 @@ explica por quê.
 ## Fluxo (uma linha por etapa)
 
 `update.yml` → `pytest` → `python -m src.build` (coleta por estágios
-independentes; grava `data/processed/*.csv` e `status.json`) →
+independentes; grava `data/processed/*.csv`, `status.json` e os caches da CVM e
+dos juros) →
 `tools/reparar_validade.py` (aplica o teto de validade ao que já está em disco)
 → `python -m src.render` (gera `docs/index.html` lendo só o que existe) →
 `tools/digest.py` (resumo do dia, compara com `digest_estado.json`) →
@@ -45,11 +46,19 @@ conciliação em `src/reconcile.py`, P/L em nível em `src/ibov_nivel.py`.
 1. **Falha parcial é estado legítimo; falha total, não.** Um estágio que cai
    não derruba os demais: ele é registrado em `status.json` e aparece no painel
    de diagnóstico. `tools/gate.py` só reprova a execução quando **nenhuma**
-   fonte respondeu — aí o silêncio enganaria.
+   fonte respondeu — aí o silêncio enganaria. Estágio tem **três** estados:
+   `ok`, `degradado` (`ok=True, degradado=True`: a fonte caiu e o número veio de
+   cache de coleta real, dentro do teto de validade) e falha. Quem lê
+   `status.json` (render, digest, summary) mostra os três; tratar `degradado`
+   como `ok` esconde a falha, e como falha diz que o número sumiu.
 2. **Nenhum número sem fonte.** `src/sources/http.py` levanta exceção quando a
    fonte não responde. Não há default, média, interpolação de lucro nem último
    valor conhecido travado. Gráfico vazio com a razão escrita é resultado
-   aceitável.
+   aceitável. Cache (CVM, juros) é permitido sob duas condições, sem as quais
+   ele vira "último valor travado": só guarda observação que veio da fonte
+   (nunca o resultado de um `ffill`) e **não estende a validade** — a série
+   servida dele passa pelo mesmo `MAX_STALE_DAYS_*`, e o uso é anunciado em
+   `status.avisos` com a data da coleta.
 3. **Série com lastro insuficiente é suprimida, não publicada com ressalva.**
    `COBERTURA_MINIMA_IBOV = 0.80`, medida em **peso** da carteira e não em
    contagem de companhias, e verificada data a data. Uma companhia de 0,06% não
@@ -73,6 +82,7 @@ python tools/reparar_validade.py   # idempotente
 python -m src.render               # gera docs/index.html
 python tools/digest.py             # resumo do dia
 python tools/diagnostico.py        # o que cada fonte devolve agora; não corrige nada
+python tools/diagnostico_juros.py  # só juros: onde Tesouro/FRED quebram, nos timeouts de produção
 ```
 
 `tools/diagnostico.py` existe para que a correção seguinte seja informada, e
@@ -101,6 +111,28 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   ficou dois anos no ar com todas as fontes marcadas "ok". Por isso a escolha
   em `src/sources/shiller.py:escolher_espelho()` é *o espelho com a observação
   mais recente*, e nunca *o primeiro que responder*. Não simplifique isso.
+- **Juros: a reserva virou a fonte e ninguém viu.** O FRED dá ReadTimeout no
+  runner em toda execução desde 11/2026 — e não é tamanho de pedido: em
+  06/12/2026, com a janela de 45 dias, DNS, TCP e TLS ok e 63 s sem resposta
+  HTTP. O estágio aparecia "ok" porque o Tesouro respondia, e cada execução
+  queimava ~2 minutos esperando o FRED. Hoje o **Tesouro vem primeiro** (é a
+  fonte primária; o FRED republica a mesma curva) e o FRED tem disjuntor por
+  execução (`_FRED_FORA_NESTA_EXECUCAO`, rearmado por teste em `conftest.py`). Em 02-03/12/2026 o Tesouro
+  devolveu HTTP 404 para todos os anos e o estágio caiu, levando `spx_ey_real` e
+  `spx_cape_real`. Hoje: coleta **incremental** (`JUROS_JANELA_INCREMENTAL_DIAS`)
+  quando há cache, cache por série em `data/processed/juros_cache.csv`, e cada
+  série coletada **separadamente** — o TIPS é o insumo dos dois prêmios reais e
+  não pode cair junto com o Treasury nominal. Não volte a coletar as duas num
+  `dict comprehension`, não grave no cache a série já projetada em pregões
+  (`step_to_daily` faz `ffill`) e não tire o `1/CAPE` de fora do estágio: ele
+  não depende de juro.
+- **"O último ano que deu certo" não é "o ano corrente".** O fallback do Tesouro
+  checava `partes[-1]`, que é o último CSV que respondeu — pode ser 2019. A
+  checagem certa é se o ano corrente veio (`_via_treasury`).
+- **Erro agregado precisa da causa, não da URL.** `SourceUnavailable` carrega
+  `causa` e `http_status` (`.resumo()` → "HTTPError 404"). Cortar a mensagem em N
+  caracteres deixava só a URL, e o diagnóstico de 02/12 exigiu abrir o log do
+  Actions. Use `juros.resumir_erros` ou `.resumo()` ao agregar.
 - **`secrets` não existe em `if:` de step, só `env`.** Sem a ponte
   `env: MAIL_USERNAME`, a condição do passo de e-mail seria sempre falsa e o
   envio nunca aconteceria, em silêncio.

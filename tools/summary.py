@@ -28,7 +28,9 @@ def main() -> int:
             periodo = (f"{e.get('inicio') or '?'} -> {e.get('fim') or '?'}"
                        if (e.get("inicio") or e.get("fim")) else "-")
             det = (e.get("detalhe") or "").replace("|", "\\|")[:180]
-            out.append(f"| `{e['nome']}` | {'ok' if e.get('ok') else '**FALHOU**'} "
+            situacao = ("**FALHOU**" if not e.get("ok")
+                        else ("ok (**degradado: cache**)" if e.get("degradado") else "ok"))
+            out.append(f"| `{e['nome']}` | {situacao} "
                        f"| {e.get('obs', 0)} | {periodo} | {det} |")
         for a in s.get("avisos", []):
             out.append(f"\n> {a}\n")

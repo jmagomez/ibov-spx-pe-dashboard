@@ -51,6 +51,11 @@ class Stage:
     obs: int = 0
     inicio: str = ""
     fim: str = ""
+    # ok=True com degradado=True: a fonte NAO respondeu e o estagio publicou a
+    # partir de cache de coleta real anterior, dentro do teto de validade. Nao e
+    # "ok" (seria esconder a falha) nem "falhou" (o painel tem o numero). O
+    # digest, o resumo e o painel mostram esse terceiro estado com o nome dele.
+    degradado: bool = False
 
 
 @dataclass
@@ -218,27 +223,67 @@ def _juros(status: Status, out: pd.DataFrame) -> None:
                             rendimento real com um nominal.
     """
     st = Stage("juros_fred")
-    try:
-        series = {nome: juros.fetch_serie(nome) for nome in juros.SERIES}
-        for nome, s in series.items():
-            out[nome] = metrics.step_to_daily(s, out.index, 0, MAX_STALE_DAYS_JUROS)
-            _registrar_vigencia(status, nome, s, 0, MAX_STALE_DAYS_JUROS, out.index)
+    cache, meta = juros.carregar_cache()
+    series: dict[str, pd.Series] = {}
+    infos: dict[str, dict] = {}
+    erros: dict[str, str] = {}
+    # Uma serie por vez: o TIPS (que alimenta os dois premios reais) nao pode
+    # cair porque o Treasury nominal caiu. Antes era um dict comprehension -- a
+    # primeira excecao derrubava as duas.
+    for nome in juros.SERIES:
+        try:
+            series[nome], infos[nome] = juros.coletar(nome, cache, meta)
+        except Exception as exc:  # noqa: BLE001
+            erros[nome] = str(exc)[:300]
+            log.error("juros %s sem fonte e sem cache: %s", nome, erros[nome])
+    # Persiste so o que veio da FONTE nesta execucao (mesclado ao cache); serie
+    # servida do cache e regravada igual, com o metadado antigo preservado.
+    if series:
+        meta_novo = {**meta, **{n: {k: v for k, v in i.items() if k != "erro"}
+                               for n, i in infos.items() if i["origem"] == "fonte"}}
+        juros.salvar_cache(series, meta_novo)
+    for nome, serie in series.items():
+        out[nome] = metrics.step_to_daily(serie, out.index, 0, MAX_STALE_DAYS_JUROS)
+        _registrar_vigencia(status, nome, serie, 0, MAX_STALE_DAYS_JUROS, out.index)
+    # 1/CAPE nao depende de juro. Ficava dentro do try do estagio de juros e, em
+    # 02-03/12/2026, sumiu do grafico junto com o TIPS sem ter motivo para isso.
+    if "cape" in out.columns:
+        out["cape_yield"] = 100.0 / out["cape"].where(out["cape"] > 0)
+    if "tips10" in out.columns:
         if "earnings_yield" in out.columns:
             out["ey_menos_real"] = metrics.premio_sobre_juro(out["earnings_yield"], out["tips10"])
-            out["ey_menos_nominal"] = metrics.premio_sobre_juro(out["earnings_yield"], out["ust10"])
-        if "cape" in out.columns:
-            out["cape_yield"] = 100.0 / out["cape"].where(out["cape"] > 0)
+        if "cape_yield" in out.columns:
             out["cape_yield_menos_real"] = metrics.premio_sobre_juro(out["cape_yield"], out["tips10"])
+    if "ust10" in out.columns and "earnings_yield" in out.columns:
+        out["ey_menos_nominal"] = metrics.premio_sobre_juro(out["earnings_yield"], out["ust10"])
+
+    partes = []
+    for nome in juros.SERIES:
+        if nome in series:
+            s_ = series[nome]
+            i = infos[nome]
+            origem = ("fonte: " + i["fonte"]) if i["origem"] == "fonte" else (
+                f"CACHE de {i['coletado_em_utc']} ({i['fonte']}); fonte agora: {i['erro'][:140]}")
+            partes.append(f"{nome} {s_.iloc[-1]:.2f}% em {s_.index[-1].date()} [{origem}]")
+        else:
+            partes.append(f"{nome} INDISPONIVEL ({erros[nome][:160]})")
+    st.detalhe = " | ".join(partes)[:600]
+    # O estagio vale pelo TIPS: e dele que dependem os dois premios reais.
+    if "tips10" in series:
         s10 = series["tips10"]
         st.ok, st.obs = True, int(len(s10))
         st.inicio, st.fim = str(s10.index.min().date()), str(s10.index.max().date())
-        fontes = sorted({str(x.attrs.get("fonte", "?")) for x in series.values()})
-        st.detalhe = (f"Treasury 10a (nominal) e TIPS 10a (real) -- fonte: {' e '.join(fontes)}; "
-                      f"ultimo: UST {series['ust10'].iloc[-1]:.2f}% | "
-                      f"TIPS {s10.iloc[-1]:.2f}% em {s10.index[-1].date()}")
-    except Exception as exc:  # noqa: BLE001
-        st.detalhe = str(exc)[:400]
-        log.error("juros_fred falhou: %s", str(exc)[:300])
+        st.degradado = any(i["origem"] == "cache" for i in infos.values()) or bool(erros)
+    for nome, i in infos.items():
+        if i["origem"] == "cache":
+            status.avisos.append(
+                f"Juros: {nome} vindo do CACHE local (ultima observacao "
+                f"{series[nome].index.max().date()}, coletada em {i['coletado_em_utc']} de "
+                f"{i['fonte']}). A fonte nao respondeu nesta execucao: {i['erro'][:160]}. "
+                f"Sao numeros de coleta real anterior; o teto de validade de "
+                f"{MAX_STALE_DAYS_JUROS} dias continua valendo.")
+    if not st.ok:
+        log.error("juros_fred falhou: %s", st.detalhe[:300])
     status.add(st)
 
 

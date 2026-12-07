@@ -1,7 +1,59 @@
 # Estado de validacao
 
 Registro honesto do que ja foi exercitado contra a realidade e do que ainda nao.
-Atualizado em 26/09/2026.
+Atualizado em 06/12/2026.
+
+## Queda das duas fontes de juros (02 e 03/12/2026)
+
+**O que o e-mail disse.** "Estagio 'juros_fred' passou a FALHAR" e "as series 'spx_cape_real' e
+'spx_ey_real' ficaram SEM valor publicavel". Em 04/12 o estagio voltou sozinho.
+
+**O que de fato aconteceu, lido no log do Actions (o `status.json` nao dizia).** Duas falhas
+independentes no mesmo dia:
+
+- **FRED: ReadTimeout em toda execucao, nao so nesse dia.** O pedido era a serie inteira desde
+  2010, com timeout de leitura de 30 s. Desde pelo menos 28/11/2026 o detalhe do estagio dizia
+  "fonte: Tesouro dos EUA" -- a reserva era, na pratica, a fonte unica, e ninguem notou porque o
+  estagio aparecia "ok".
+- **Tesouro: HTTP 404 para os 17 anos pedidos** (2010 a 2026, duas tentativas cada, 34
+  requisicoes por serie). O mesmo endereco respondeu 200 em 04/12. Foi indisponibilidade do lado
+  deles, nao mudanca de layout.
+
+**Quatro defeitos nossos que transformaram uma queda de dois dias num buraco no painel:**
+
+1. Nada era guardado entre execucoes: sem fonte, a serie simplesmente nao existia -- apesar de o
+   teto de validade dos juros ser de dez dias e a ultima observacao ter dois.
+2. As duas series eram coletadas num `dict comprehension`: a falha do Treasury nominal derrubava o
+   TIPS, que e o unico insumo dos dois premios reais.
+3. `1/CAPE` (que nao depende de juro) era calculado dentro do `try` do estagio de juros e sumia do
+   grafico junto.
+4. O diagnostico cortava cada erro em 80 caracteres comecando pela URL: o `status.json` registrou
+   "2010: https://home.treasury.gov/resource-center/..." e nenhuma palavra sobre o 404.
+
+**O que mudou.** Cache por serie em `data/processed/juros_cache.csv` (so observacao da fonte),
+com fonte e data da coleta; coleta incremental de 45 dias quando ha cache (FRED devolve ~30 linhas
+em vez de ~4.400; Tesouro, 1-2 CSVs em vez de 17); series independentes; `1/CAPE` fora do estagio;
+terceiro estado `degradado` no `status.json`, no painel, no Step Summary e no e-mail; erro resumido
+por causa ("17 ano(s): HTTPError 404 (2010-2026)"); `tools/diagnostico_juros.py` mede cada endereco
+com os timeouts de producao. O teto de 10 dias continua valendo para o que vem do cache.
+`tests/test_juros_resiliente.py` reproduz o cenario de 02-03/12 sem rede.
+
+**Validacao no runner (execucao #99, branch `juros-resiliente`, 06/12/2026, com
+`diagnostico=sim`).** Estagio `juros_fred` ok, 4.232 observacoes de 2010-01-04 a 2026-12-03, fonte
+Tesouro; o cache foi criado nessa execucao a partir da coleta completa e confere com o FRED
+(2010-01-04: 3,85 / 1,47). O diagnostico respondeu a pergunta que faltava:
+
+| Endereco, a partir do runner | Resultado |
+|---|---|
+| FRED, janela de 45 dias | DNS, TCP e TLS ok; **ReadTimeout, 63 s** por serie |
+| FRED, historico desde 2010 | ReadTimeout, 63 s |
+| Tesouro, ano corrente (incremental) | **HTTP 200, 0,3 s**, 231 observacoes |
+
+Encurtar o pedido nao trouxe o FRED de volta: ele segura conexao da faixa de IP do runner. Por
+isso a ordem das fontes foi invertida -- Tesouro primeiro, FRED de reserva com disjuntor por
+execucao --, economizando ~2 minutos por execucao. Os valores das duas fontes conferem.
+Consequencia que fica: na pratica ha uma fonte de juros so, e o que segura a serie numa queda do
+Tesouro e o cache, com o teto de 10 dias.
 
 ## Conferência externa do P/L do Ibovespa e ITR desde 2011 (26/09/2026)
 
@@ -179,10 +231,10 @@ da ultima observacao dentro do arquivo.
 
 | Componente | Evidencia |
 |---|---|
-| Testes de calculo | 137 testes passam (`pytest tests -q`), inclusive com o pandas 2.2.3 do runner |
+| Testes de calculo | 159 testes passam (`pytest tests -q`), inclusive com o pandas 2.2.3 do runner |
 | Orquestracao e diagnostico | `status.json` gerado, com estagio, situacao e detalhe por fonte |
 | Renderizacao do dashboard | `docs/index.html` produzido mesmo com todas as fontes falhando |
-| Degradacao explicita | Graficos vazios com a causa escrita; nenhum numero inventado |
+| Degradacao explicita | Graficos vazios com a causa escrita; nenhum numero inventado; estagio servido de cache marcado como *degradado* |
 | Artefato e Step Summary | Publicados a cada execucao |
 | Portao final | Falha a execucao quando nenhuma fonte responde — comportamento correto |
 | Agendamento | `0 12 * * 2-6` = 9h BRT, de terca a sabado -- uma execucao por pregao |
@@ -239,6 +291,10 @@ ser bloqueados.
 ## O que NAO foi feito para "resolver" o bloqueio
 
 Nao foi adicionado dado embutido, serie de exemplo, valor plausivel ou cache
-commitado para que o dashboard "tivesse alguma coisa". Um dashboard vazio que
+commitado para que o dashboard "tivesse alguma coisa". (Os caches que existem hoje
+-- CVM e juros -- sao gravados pelo proprio pipeline a partir de coleta real, tem a
+data da coleta ao lado e, no caso dos juros, o mesmo teto de validade da fonte. O
+repositorio nao foi semeado com cache feito a mao: o de juros nasce na primeira
+execucao do runner depois de 12/2026.) Um dashboard vazio que
 diz por que esta vazio e um resultado; um dashboard com numero de origem
 desconhecida e um passivo.

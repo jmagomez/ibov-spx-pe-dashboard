@@ -1,0 +1,1054 @@
+
+========================================================================
+(e) B3: A CARTEIRA DO DIA TRAZ O REDUTOR?
+========================================================================
+chaves do payload: ['page', 'header', 'results']
+header: {"date": "07/12/26", "text": "Quantidade Teórica Total", "part": "100,000", "partAcum": null, "textReductor": "Redutor", "reductor": "13.961.580,48956946", "theoricalQty": "93.828.197.827"}
+page: {"pageNumber": 1, "pageSize": 200, "totalRecords": 76, "totalPages": 1}
+result: {"segment": null, "cod": "ALOS3", "asset": "ALLOS", "type": "ON      NM", "part": "0,554", "partAcum": null, "theoricalQty": "478.975.645"}
+result: {"segment": null, "cod": "ABEV3", "asset": "AMBEV S/A", "type": "ON", "part": "2,762", "partAcum": null, "theoricalQty": "4.043.349.180"}
+result: {"segment": null, "cod": "ASAI3", "asset": "ASSAI", "type": "ON      NM", "part": "0,592", "partAcum": null, "theoricalQty": "1.335.651.252"}
+n resultados: 76
+
+========================================================================
+(f) DFP 2025: CONTAS 3.11.x E 3.99.x NA DRE CONSOLIDADA
+========================================================================
+arquivos no zip: ['dfp_cia_aberta_2025.csv', 'dfp_cia_aberta_BPA_con_2025.csv', 'dfp_cia_aberta_BPA_ind_2025.csv', 'dfp_cia_aberta_BPP_con_2025.csv', 'dfp_cia_aberta_BPP_ind_2025.csv', 'dfp_cia_aberta_composicao_capital_2025.csv', 'dfp_cia_aberta_DFC_MD_con_2025.csv', 'dfp_cia_aberta_DFC_MD_ind_2025.csv', 'dfp_cia_aberta_DFC_MI_con_2025.csv', 'dfp_cia_aberta_DFC_MI_ind_2025.csv', 'dfp_cia_aberta_DMPL_con_2025.csv', 'dfp_cia_aberta_DMPL_ind_2025.csv', 'dfp_cia_aberta_DRA_con_2025.csv', 'dfp_cia_aberta_DRA_ind_2025.csv', 'dfp_cia_aberta_DRE_con_2025.csv', 'dfp_cia_aberta_DRE_ind_2025.csv', 'dfp_cia_aberta_DVA_con_2025.csv', 'dfp_cia_aberta_DVA_ind_2025.csv', 'dfp_cia_aberta_parecer_2025.csv']
+companhias: 444 | com 3.11: 440 | com 3.11.01: 438 | com 3.99.*: 444
+descricoes distintas de 3.11.0x (top 8):
+   3.11.01    Atribuído a Sócios da Empresa Controladora              434
+   3.11.02    Atribuído a Sócios Não Controladores                    434
+   3.11.01    Atribuído aos Sócios da Empresa Controladora            11
+   3.11.02    Atribuído aos Sócios não Controladores                  11
+descricoes distintas de 3.99.x (top 12):
+   3.99.01        Lucro Básico por Ação                              451
+   3.99.02        Lucro Diluído por Ação                             451
+   3.99           Lucro por Ação - (Reais / Ação)                    434
+   3.99.01.01     ON                                                 401
+   3.99.02.01     ON                                                 328
+   3.99.01.02     PN                                                 89
+   3.99.02.02     PN                                                 68
+   3.99.01.02     ON                                                 18
+   3.99.01.02     PNA                                                18
+   3.99.01.03     PNB                                                15
+   3.99.02.02     ON                                                 12
+   3.99.02.02     PNA                                                12
+-- PETROBRAS (9512) PETROLEO BRASILEIRO S.A. PETROBRAS | CNPJ 33.000.167/0001-01
+    3.11 | Lucro/Prejuízo Consolidado do Período | 110605000.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 110129000.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 476000.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.01 | ON | 8.5400000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.02 | PN | 8.5400000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.01 | ON | 8.5400000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.02 | PN | 8.5400000000 | MIL | 2025-01-01 | 2025-12-31
+-- ITAU (19348) ITAU UNIBANCO HOLDING S.A. | CNPJ 60.872.504/0001-23
+    3.99 | Lucro por Ação - (R$ / Ação) | 16.1200000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | 8.1000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.01 | ON | 4.0500000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.02 | PN | 4.0500000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | 8.0200000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.01 | ON | 4.0100000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.02 | PN | 4.0100000000 | MIL | 2025-01-01 | 2025-12-31
+-- BRADESCO (906) BCO BRADESCO S.A. | CNPJ 60.746.948/0001-12
+    3.11 | Lucro ou Prejuízo Líquido Consolidado do Per | 23924636.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.01 | Atribuído aos Sócios da Empresa Controladora | 23672706.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.02 | Atribuído aos Sócios não Controladores | 251930.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99 | Lucro por Ação (R$/Ação) | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.01 | ON | 2.1300000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.02 | PN | 2.3500000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.01 | ON | 2.1300000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.02 | PN | 2.3500000000 | MIL | 2025-01-01 | 2025-12-31
+-- VALE (4170) VALE S.A. | CNPJ 33.592.510/0001-54
+    3.11 | Lucro/Prejuízo Consolidado do Período | 11811000.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 13814000.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.02 | Atribuído a Sócios Não Controladores | -2003000.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.01 | PNA | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.02 | ON | 3.2400000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.01 | PNA | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.02 | ON | 3.2300000000 | MIL | 2025-01-01 | 2025-12-31
+-- BTG (22616) BCO BTG PACTUAL S.A. | CNPJ 30.306.294/0001-45
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+-- SANTANDER (20532) BCO SANTANDER (BRASIL) S.A. | CNPJ 90.400.888/0001-42
+    3.11 | Lucro ou Prejuízo Líquido Consolidado do Per | 12965123.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.01 | Atribuído aos Sócios da Empresa Controladora | 12766035.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.02 | Atribuído aos Sócios não Controladores | 199088.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99 | Lucro por Ação (R$/Ação) | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+-- TAESA (20257) TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA | CNPJ 07.859.971/0001-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1579863.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 1579863.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.01 | ON | 1.5286600000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.02 | PN | 1.5286600000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.01 | ON | 1.5286600000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.02 | PN | 1.5286600000 | MIL | 2025-01-01 | 2025-12-31
+-- KLABIN (12653) KLABIN S.A. | CNPJ 89.637.490/0001-45
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1678211.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.01 | ON | 0.2286000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.02 | PN | 0.2286000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.01 | ON | 0.2286000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.02 | PN | 0.2286000000 | MIL | 2025-01-01 | 2025-12-31
+-- ENERGISA (15253) ENERGISA S.A. | CNPJ 00.864.214/0001-06
+    3.11 | Lucro/Prejuízo Consolidado do Período | 3140072.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 2214439.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 925633.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.01 | ON | 0.9500000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.02 | PN | 0.9500000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+-- IGUATEMI (20494) IGUATEMI EMPRESA DE SHOPPING CENTERS S.A | CNPJ 51.218.147/0001-93
+    3.11 | Lucro/Prejuízo Consolidado do Período | 569684.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 569568.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 116.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.01 | ON | 3.4400000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.01 | ON | 3.4400000000 | MIL | 2025-01-01 | 2025-12-31
+-- ITAUSA (7617) ITAÚSA S.A. | CNPJ 61.532.644/0001-15
+    3.11 | Lucro/Prejuízo Consolidado do Período | 16550000.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 16487000.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 63000.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.01 | ON | 1.4771400000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.02 | PN | 1.4771400000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.01 | ON | 1.4771400000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.02 | PN | 1.4771400000 | MIL | 2025-01-01 | 2025-12-31
+-- COSAN (19836) COSAN S.A. | CNPJ 50.746.577/0001-15
+    3.11 | Lucro/Prejuízo Consolidado do Período | -10194401.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | -9722125.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.02 | Atribuído a Sócios Não Controladores | -472276.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | -3.8919059245 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.01 | ON | -3.8919059245 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | -3.9356994667 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.01 | ON | -3.9356994667 | MIL | 2025-01-01 | 2025-12-31
+-- BRADESPAR (18724): sem linhas
+-- MET GERDAU (8656) METALURGICA GERDAU S.A. | CNPJ 92.690.783/0001-09
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1413724.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 476492.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 937232.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.01 | ON | 0.3600000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.02 | PN | 0.3600000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.01 | ON | 0.3600000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.02 | PN | 0.3600000000 | MIL | 2025-01-01 | 2025-12-31
+-- GERDAU (3980) GERDAU S.A. | CNPJ 33.611.500/0001-19
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1418438.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 1387020.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 31418.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.01 | ON | 0.6900000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.02 | PN | 0.6900000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.01 | ON | 0.6900000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.02 | PN | 0.6900000000 | MIL | 2025-01-01 | 2025-12-31
+-- REDE DOR (24821) REDE D'OR SÃO LUIZ S.A. | CNPJ 06.047.087/0001-39
+    3.11 | Lucro/Prejuízo Consolidado do Período | 4843623.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 4688418.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 155205.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.01 | ON | 2.1249000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.01 | ON | 2.1249000000 | MIL | 2025-01-01 | 2025-12-31
+-- LOCALIZA (19739) LOCALIZA RENT A CAR S.A. | CNPJ 16.670.085/0001-55
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1870470.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 1875473.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.02 | Atribuído a Sócios Não Controladores | -5003.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.01 | ON | 1.7786000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.01 | ON | 1.7577800000 | MIL | 2025-01-01 | 2025-12-31
+-- BB (1023) BCO BRASIL S.A. | CNPJ 00.000.000/0001-91
+    3.11 | Lucro ou Prejuízo Líquido Consolidado do Per | 16781938.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.01 | Atribuído aos Sócios da Empresa Controladora | 13698124.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.11.02 | Atribuído aos Sócios não Controladores | 3083814.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99 | Lucro por Ação (R$/Ação) | 2.4000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+-- BBSE (23159) BB SEGURIDADE PARTICIPAÇÕES S.A. | CNPJ 17.344.597/0001-94
+    3.11 | Resultado Líquido das Operações Continuadas | 9017329.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.01.01 | ON | 4.6500000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2025-01-01 | 2025-12-31
+    3.99.02.01 | ON | 4.6500000000 | MIL | 2025-01-01 | 2025-12-31
+
+========================================================================
+(f) ITR 2026: CONTAS 3.11.x E 3.99.x NA DRE CONSOLIDADA
+========================================================================
+arquivos no zip: ['itr_cia_aberta_2026.csv', 'itr_cia_aberta_BPA_con_2026.csv', 'itr_cia_aberta_BPA_ind_2026.csv', 'itr_cia_aberta_BPP_con_2026.csv', 'itr_cia_aberta_BPP_ind_2026.csv', 'itr_cia_aberta_composicao_capital_2026.csv', 'itr_cia_aberta_DFC_MD_con_2026.csv', 'itr_cia_aberta_DFC_MD_ind_2026.csv', 'itr_cia_aberta_DFC_MI_con_2026.csv', 'itr_cia_aberta_DFC_MI_ind_2026.csv', 'itr_cia_aberta_DMPL_con_2026.csv', 'itr_cia_aberta_DMPL_ind_2026.csv', 'itr_cia_aberta_DRA_con_2026.csv', 'itr_cia_aberta_DRA_ind_2026.csv', 'itr_cia_aberta_DRE_con_2026.csv', 'itr_cia_aberta_DRE_ind_2026.csv', 'itr_cia_aberta_DVA_con_2026.csv', 'itr_cia_aberta_DVA_ind_2026.csv', 'itr_cia_aberta_parecer_2026.csv']
+companhias: 430 | com 3.11: 425 | com 3.11.01: 423 | com 3.99.*: 430
+descricoes distintas de 3.11.0x (top 8):
+   3.11.01    Atribuído a Sócios da Empresa Controladora              2018
+   3.11.02    Atribuído a Sócios Não Controladores                    2018
+   3.11.01    Atribuído aos Sócios da Empresa Controladora            40
+   3.11.02    Atribuído aos Sócios não Controladores                  40
+descricoes distintas de 3.99.x (top 12):
+   3.99.01        Lucro Básico por Ação                              2093
+   3.99.02        Lucro Diluído por Ação                             2093
+   3.99           Lucro por Ação - (Reais / Ação)                    2018
+   3.99.01.01     ON                                                 1866
+   3.99.02.01     ON                                                 1554
+   3.99.01.02     PN                                                 417
+   3.99.02.02     PN                                                 309
+   3.99.01.02     ON                                                 75
+   3.99.01.02     PNA                                                67
+   3.99.01.03     PNB                                                62
+   3.99.02.02     ON                                                 57
+   3.99.02.02     PNA                                                51
+-- PETROBRAS (9512) PETROLEO BRASILEIRO S.A. PETROBRAS | CNPJ 33.000.167/0001-01
+    3.11 | Lucro/Prejuízo Consolidado do Período | 32761000.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 32663000.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 98000.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.01 | ON | 2.5300000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.02 | PN | 2.5300000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.01 | ON | 2.5300000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.02 | PN | 2.5300000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11 | Lucro/Prejuízo Consolidado do Período | 85256000.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 52495000.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 85108000.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 52445000.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 148000.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 50000.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.01 | ON | 6.6000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.01 | ON | 4.0700000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.02 | PN | 6.6000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.02 | PN | 4.0700000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.01 | ON | 6.6000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.01 | ON | 4.0700000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.02 | PN | 6.6000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.02 | PN | 4.0700000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 125039000.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 39783000.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 124858000.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 39750000.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 181000.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 33000.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.01 | ON | 9.6900000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.01 | ON | 3.0900000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.02 | PN | 9.6900000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.02 | PN | 3.0900000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.01 | ON | 9.6900000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.01 | ON | 3.0900000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.02 | PN | 9.6900000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.02 | PN | 3.0900000000 | MIL | 2026-07-01 | 2026-09-30
+-- ITAU (19348) ITAU UNIBANCO HOLDING S.A. | CNPJ 60.872.504/0001-23
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.01 | ON | 1.0600000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.02 | PN | 1.0600000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.01 | ON | 1.0500000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.02 | PN | 1.0500000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação - (R$ / Ação) | 8.5200000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação - (R$ / Ação) | 4.3200000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 4.2800000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 2.1800000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.01 | ON | 2.1400000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.01 | ON | 1.0900000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.02 | PN | 2.1400000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.02 | PN | 1.0900000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 4.2400000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 2.1400000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.01 | ON | 2.1200000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.01 | ON | 1.0700000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.02 | PN | 2.1200000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.02 | PN | 1.0700000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação - (R$ / Ação) | 12.9400000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação - (R$ / Ação) | 4.4200000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 6.5000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 2.2200000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.01 | ON | 3.2500000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.01 | ON | 1.1100000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.02 | PN | 3.2500000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.02 | PN | 1.1100000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 6.4400000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 2.2000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.01 | ON | 3.2200000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.01 | ON | 1.1000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.02 | PN | 3.2200000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.02 | PN | 1.1000000000 | MIL | 2026-07-01 | 2026-09-30
+-- BRADESCO (906) BCO BRADESCO S.A. | CNPJ 60.746.948/0001-12
+    3.11 | Lucro ou Prejuízo Líquido Consolidado do Per | 5230545.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.01 | Atribuído aos Sócios da Empresa Controladora | 5177940.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.02 | Atribuído aos Sócios não Controladores | 52605.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação (R$/Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.01 | ON | 0.4700000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.02 | PN | 0.5100000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.01 | ON | 0.4700000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.02 | PN | 0.5100000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11 | Lucro ou Prejuízo Líquido Consolidado do Per | 12476353.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11 | Lucro ou Prejuízo Líquido Consolidado do Per | 7245808.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.01 | Atribuído aos Sócios da Empresa Controladora | 12317787.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.01 | Atribuído aos Sócios da Empresa Controladora | 7139847.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.02 | Atribuído aos Sócios não Controladores | 158566.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.02 | Atribuído aos Sócios não Controladores | 105961.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação (R$/Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação (R$/Ação) | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.01 | ON | 1.1100000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.01 | ON | 0.6400000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.02 | PN | 1.2200000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.02 | PN | 0.7100000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.01 | ON | 1.1100000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.01 | ON | 0.6400000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.02 | PN | 1.2200000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.02 | PN | 0.7100000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11 | Lucro ou Prejuízo Líquido Consolidado do Per | 19912100.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11 | Lucro ou Prejuízo Líquido Consolidado do Per | 7435747.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.01 | Atribuído aos Sócios da Empresa Controladora | 19647948.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.01 | Atribuído aos Sócios da Empresa Controladora | 7330161.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.02 | Atribuído aos Sócios não Controladores | 264152.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.02 | Atribuído aos Sócios não Controladores | 105586.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99 | Lucro por Ação (R$/Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação (R$/Ação) | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.01 | ON | 1.7700000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.01 | ON | 0.6600000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.02 | PN | 1.9500000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.02 | PN | 0.7300000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.01 | ON | 1.7700000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.01 | ON | 0.6600000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.02 | PN | 1.9500000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.02 | PN | 0.7300000000 | MIL | 2026-07-01 | 2026-09-30
+-- VALE (4170) VALE S.A. | CNPJ 33.592.510/0001-54
+    3.11 | Lucro/Prejuízo Consolidado do Período | 10199000.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 9953000.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 246000.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.01 | PNA | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.02 | ON | 2.3300000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11 | Lucro/Prejuízo Consolidado do Período | 17240000.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 7041000.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 16800000.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 6847000.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 440000.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 194000.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.01 | ON | 3.9399600000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.01 | ON | 1.6074800000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.01 | ON | 3.9339000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.01 | ON | 1.5950100000 | MIL | 2026-04-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 23776000.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 6536000.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 23236000.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 6436000.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 540000.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 100000.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.01 | PNA | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.01 | PNA | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.02 | ON | 5.4529800000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.02 | ON | 1.5091900000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.01 | PNA | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.01 | PNA | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.02 | ON | 5.4445800000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.02 | ON | 1.5068700000 | MIL | 2026-07-01 | 2026-09-30
+-- BTG (22616) BCO BTG PACTUAL S.A. | CNPJ 30.306.294/0001-45
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+-- SANTANDER (20532) BCO SANTANDER (BRASIL) S.A. | CNPJ 90.400.888/0001-42
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.01 | ON | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.02 | PN | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.01 | ON | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.02 | PN | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.01 | ON | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.01 | ON | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.02 | PN | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.02 | PN | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.01 | ON | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.01 | ON | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.02 | PN | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.02 | PN | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.01 | ON | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.01 | ON | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.02 | PN | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.02 | PN | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.01 | ON | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.01 | ON | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.02 | PN | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.02 | PN | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+-- TAESA (20257) TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA | CNPJ 07.859.971/0001-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 353646.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 353646.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.01 | ON | 0.3421800000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.02 | PN | 0.3421800000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.01 | ON | 0.3421800000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.02 | PN | 0.3421800000 | MIL | 2026-01-01 | 2026-03-31
+    3.11 | Lucro/Prejuízo Consolidado do Período | 920790.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 567144.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 920790.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 567144.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.01 | ON | 0.8909500000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.01 | ON | 0.5487600000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.02 | PN | 0.8909500000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.02 | PN | 0.5487600000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.01 | ON | 0.8909500000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.01 | ON | 0.5487600000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.02 | PN | 0.8909500000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.02 | PN | 0.5487600000 | MIL | 2026-04-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1281517.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 360728.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.01 | ON | 1.2399800000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.01 | ON | 0.3490400000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.02 | PN | 1.2399800000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.02 | PN | 0.3490400000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.01 | ON | 1.2399800000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.01 | ON | 0.3490400000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.02 | PN | 1.2399800000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.02 | PN | 0.3490400000 | MIL | 2026-07-01 | 2026-09-30
+-- KLABIN (12653) KLABIN S.A. | CNPJ 89.637.490/0001-45
+    3.11 | Lucro/Prejuízo Consolidado do Período | -496976.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | -530056.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 33080.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.01 | ON | -0.0863000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.02 | PN | -0.0863000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.01 | ON | -0.0863000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.02 | PN | -0.0863000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11 | Lucro/Prejuízo Consolidado do Período | -110396.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 386580.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.01 | ON | -0.0411000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.01 | ON | 0.0452000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.02 | PN | -0.0411000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.02 | PN | 0.0452000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.01 | ON | -0.0411000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.01 | ON | 0.0452000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.02 | PN | -0.0411000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.02 | PN | 0.0452000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 282726.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 393122.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.01 | ON | -0.0019000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.01 | ON | 0.0392000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.02 | PN | -0.0019000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.02 | PN | 0.0392000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.01 | ON | -0.0019000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.01 | ON | 0.0392000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.02 | PN | -0.0019000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.02 | PN | 0.0392000000 | MIL | 2026-07-01 | 2026-09-30
+-- ENERGISA (15253) ENERGISA S.A. | CNPJ 00.864.214/0001-06
+    3.11 | Lucro/Prejuízo Consolidado do Período | 574770.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 465627.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 109143.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.01 | ON | 0.1900000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.02 | PN | 0.1900000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.01 | ON | 0.1800000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.02 | PN | 0.1800000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11 | Lucro/Prejuízo Consolidado do Período | 535142.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | -39628.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 335424.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | -130203.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 199718.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 90575.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.01 | ON | 0.1400000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.01 | ON | -0.0500000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.02 | PN | 0.1400000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.02 | PN | -0.0500000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.01 | ON | 0.1400000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.01 | ON | -0.0400000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.02 | PN | 0.1400000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.02 | PN | -0.0400000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1486441.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 951299.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 1068150.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 732726.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 418291.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 218573.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.01 | ON | 0.4200000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.01 | ON | 0.2900000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.02 | PN | 0.4200000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.02 | PN | 0.2900000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.01 | ON | 0.4200000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.01 | ON | 0.2900000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.02 | PN | 0.4200000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.02 | PN | 0.2900000000 | MIL | 2026-07-01 | 2026-09-30
+-- IGUATEMI (20494) IGUATEMI EMPRESA DE SHOPPING CENTERS S.A | CNPJ 51.218.147/0001-93
+    3.11 | Lucro/Prejuízo Consolidado do Período | 240447.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 240424.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 23.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.01 | ON | 1.4600000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.01 | ON | 1.4600000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11 | Lucro/Prejuízo Consolidado do Período | 361598.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 121151.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 361544.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 121120.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 54.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 31.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.01 | ON | 2.1900000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.01 | ON | 0.7300000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.01 | ON | 2.1900000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.01 | ON | 0.7300000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 787959.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 426361.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 787905.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 54.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.01 | ON | 4.7800000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.01 | ON | 2.5800000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.01 | ON | 4.7800000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.01 | ON | 2.5800000000 | MIL | 2026-07-01 | 2026-09-30
+-- ITAUSA (7617) ITAÚSA S.A. | CNPJ 61.532.644/0001-15
+    3.11 | Lucro/Prejuízo Consolidado do Período | 4462000.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 4410000.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 52000.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.01 | ON | 0.3933500000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.02 | PN | 0.3933500000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.01 | ON | 0.3933500000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.02 | PN | 0.3933500000 | MIL | 2026-01-01 | 2026-03-31
+    3.11 | Lucro/Prejuízo Consolidado do Período | 9726000.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 5264000.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 9654000.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 5244000.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 72000.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 20000.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.01 | ON | 0.8611900000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.01 | ON | 0.4678500000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.02 | PN | 0.8611900000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.02 | PN | 0.4678500000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.01 | ON | 0.8611900000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.01 | ON | 0.4678500000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.02 | PN | 0.8611900000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.02 | PN | 0.4678500000 | MIL | 2026-04-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 14599000.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 4873000.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 14609000.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 4955000.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | -10000.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | -82000.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.01 | ON | 1.3033100000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.01 | ON | 0.4421200000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.02 | PN | 1.3033100000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.02 | PN | 0.4421200000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.01 | ON | 1.3033100000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.01 | ON | 0.4421200000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.02 | PN | 1.3033100000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.02 | PN | 0.4421200000 | MIL | 2026-07-01 | 2026-09-30
+-- COSAN (19836) COSAN S.A. | CNPJ 50.746.577/0001-15
+    3.11 | Lucro/Prejuízo Consolidado do Período | -1344979.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | -1583350.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 238371.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.01 | ON | -0.4043100000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.01 | ON | -0.4113900000 | MIL | 2026-01-01 | 2026-03-31
+    3.11 | Lucro/Prejuízo Consolidado do Período | -1158227.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 186750.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | -1903851.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | -320498.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 745624.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 507248.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | -0.4849198253 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | -0.0814175532 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.01 | ON | -0.4849198253 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.01 | ON | -0.0814175532 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | -0.4849705116 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | -0.0814625173 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.01 | ON | -0.4849705116 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.01 | ON | -0.0814625173 | MIL | 2026-04-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | -343928.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 814299.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | -1714214.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 189636.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 1370286.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 624663.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.01 | ON | -0.4400000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.01 | ON | 0.0500000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.01 | ON | -0.4400000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.01 | ON | 0.0500000000 | MIL | 2026-07-01 | 2026-09-30
+-- BRADESPAR (18724): sem linhas
+-- MET GERDAU (8656) METALURGICA GERDAU S.A. | CNPJ 92.690.783/0001-09
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1011790.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 356454.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 655336.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.01 | ON | 0.2700000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.02 | PN | 0.2700000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.01 | ON | 0.2700000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.02 | PN | 0.2700000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11 | Lucro/Prejuízo Consolidado do Período | 2476110.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1464320.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 875284.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 518830.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 1600826.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 945490.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.01 | ON | 0.6600000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.01 | ON | 0.3900000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.02 | PN | 0.6600000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.02 | PN | 0.3900000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.01 | ON | 0.6600000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.01 | ON | 0.3900000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.02 | PN | 0.6600000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.02 | PN | 0.3900000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 4038281.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1562171.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 1431261.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 555977.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 2607020.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 1006194.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.01 | ON | 1.0800000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.01 | ON | 0.4200000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.02 | PN | 1.0800000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.02 | PN | 0.4200000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.01 | ON | 1.0800000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.01 | ON | 0.4200000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.02 | PN | 1.0800000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.02 | PN | 0.4200000000 | MIL | 2026-07-01 | 2026-09-30
+-- GERDAU (3980) GERDAU S.A. | CNPJ 33.611.500/0001-19
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1013355.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 1002050.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 11305.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.01 | ON | 0.5100000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.02 | PN | 0.5100000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.01 | ON | 0.5100000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.02 | PN | 0.5100000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11 | Lucro/Prejuízo Consolidado do Período | 2479401.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1466046.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 2455840.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 1453790.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 23561.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 12256.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.01 | ON | 1.2500000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.01 | ON | 0.7400000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.02 | PN | 1.2500000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.02 | PN | 0.7400000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.01 | ON | 1.2400000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.01 | ON | 0.7400000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.02 | PN | 1.2400000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.02 | PN | 0.7400000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 4042498.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1563097.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 4009996.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 1554156.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 32502.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 8941.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.01 | ON | 2.0400000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.01 | ON | 0.7900000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.02 | PN | 2.0400000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.02 | PN | 0.7900000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.01 | ON | 2.0300000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.01 | ON | 0.7900000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.02 | PN | 2.0300000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.02 | PN | 0.7900000000 | MIL | 2026-07-01 | 2026-09-30
+-- REDE DOR (24821) REDE D'OR SÃO LUIZ S.A. | CNPJ 06.047.087/0001-39
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1008430.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 967326.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 41104.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.01 | ON | 0.4398500000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.01 | ON | 0.4398500000 | MIL | 2026-01-01 | 2026-03-31
+    3.11 | Lucro/Prejuízo Consolidado do Período | 2298036.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1289606.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 2176270.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 1208944.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 121766.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 80662.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.01 | ON | 0.9982000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.01 | ON | 0.5583000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.01 | ON | 0.9982000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.01 | ON | 0.5583000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 3664687.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1366651.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 3452752.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 1276482.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 211935.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 90169.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.01 | ON | 1.5892000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.01 | ON | 0.5910000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.01 | ON | 1.5892000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.01 | ON | 0.5910000000 | MIL | 2026-07-01 | 2026-09-30
+-- LOCALIZA (19739) LOCALIZA RENT A CAR S.A. | CNPJ 16.670.085/0001-55
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1221896.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 1221896.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.02 | Atribuído a Sócios Não Controladores | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.01 | ON | 1.1158200000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.01 | ON | 1.1030700000 | MIL | 2026-01-01 | 2026-03-31
+    3.11 | Lucro/Prejuízo Consolidado do Período | 2224943.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1003047.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 2224943.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 1003047.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.01 | ON | 2.0298100000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.01 | ON | 0.9141900000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.01 | ON | 2.0285200000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.01 | ON | 0.9136100000 | MIL | 2026-04-01 | 2026-06-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 3350308.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11 | Lucro/Prejuízo Consolidado do Período | 1125365.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 3350308.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.01 | Atribuído a Sócios da Empresa Controladora | 1125365.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.02 | Atribuído a Sócios Não Controladores | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação - (Reais / Ação) | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.01 | ON | 3.0484000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.01 | ON | 1.0186900000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.01 | ON | 3.0464800000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.01 | ON | 1.0180500000 | MIL | 2026-07-01 | 2026-09-30
+-- BB (1023) BCO BRASIL S.A. | CNPJ 00.000.000/0001-91
+    3.11 | Lucro ou Prejuízo Líquido Consolidado do Per | 3106277.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.01 | Atribuído aos Sócios da Empresa Controladora | 2397165.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11.02 | Atribuído aos Sócios não Controladores | 709112.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação (R$/Ação) | 0.4200000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.01 | ON | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.01 | ON | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11 | Lucro ou Prejuízo Líquido Consolidado do Per | 6362961.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11 | Lucro ou Prejuízo Líquido Consolidado do Per | 3256684.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.01 | Atribuído aos Sócios da Empresa Controladora | 4794808.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.01 | Atribuído aos Sócios da Empresa Controladora | 2397643.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11.02 | Atribuído aos Sócios não Controladores | 1568153.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11.02 | Atribuído aos Sócios não Controladores | 859041.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação (R$/Ação) | 0.8400000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação (R$/Ação) | 0.4200000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.01 | ON | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.01 | ON | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.01 | ON | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.01 | ON | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11 | Lucro ou Prejuízo Líquido Consolidado do Per | 8133749.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11 | Lucro ou Prejuízo Líquido Consolidado do Per | 1770788.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.01 | Atribuído aos Sócios da Empresa Controladora | 5776488.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.01 | Atribuído aos Sócios da Empresa Controladora | 981680.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.11.02 | Atribuído aos Sócios não Controladores | 2357261.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11.02 | Atribuído aos Sócios não Controladores | 789108.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99 | Lucro por Ação (R$/Ação) | 1.0100000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação (R$/Ação) | 0.1700000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.01 | ON | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.01 | ON | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.01 | ON | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.01 | ON | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+-- BBSE (23159) BB SEGURIDADE PARTICIPAÇÕES S.A. | CNPJ 17.344.597/0001-94
+    3.11 | Resultado Líquido das Operações Continuadas | 2139437.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.01.01 | ON | 1.1000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.99.02.01 | ON | 1.1000000000 | MIL | 2026-01-01 | 2026-03-31
+    3.11 | Resultado Líquido das Operações Continuadas | 4552169.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.11 | Resultado Líquido das Operações Continuadas | 2412732.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.01.01 | ON | 2.3400000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.01.01 | ON | 1.2400000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-04-01 | 2026-06-30
+    3.99.02.01 | ON | 2.3400000000 | MIL | 2026-01-01 | 2026-06-30
+    3.99.02.01 | ON | 1.2400000000 | MIL | 2026-04-01 | 2026-06-30
+    3.11 | Resultado Líquido das Operações Continuadas | 6885491.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.11 | Resultado Líquido das Operações Continuadas | 2333322.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99 | Lucro por Ação - (R$ / Ação) | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01 | Lucro Básico por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.01.01 | ON | 3.5500000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.01.01 | ON | 1.2000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02 | Lucro Diluído por Ação | 0.0000000000 | MIL | 2026-07-01 | 2026-09-30
+    3.99.02.01 | ON | 3.5500000000 | MIL | 2026-01-01 | 2026-09-30
+    3.99.02.01 | ON | 1.2000000000 | MIL | 2026-07-01 | 2026-09-30
+
+========================================================================
+(g) DFP 2025: COMPOSICAO DO CAPITAL (NUMERO DE ACOES)
+========================================================================
+colunas: ['CNPJ_CIA', 'DT_REFER', 'VERSAO', 'DENOM_CIA', 'QT_ACAO_ORDIN_CAP_INTEGR', 'QT_ACAO_PREF_CAP_INTEGR', 'QT_ACAO_TOTAL_CAP_INTEGR', 'QT_ACAO_ORDIN_TESOURO', 'QT_ACAO_PREF_TESOURO', 'QT_ACAO_TOTAL_TESOURO']
+linhas: 675
+-- PETROBRAS (9512): {"CNPJ_CIA": "33.000.167/0001-01", "DT_REFER": "2025-12-31", "VERSAO": "1", "DENOM_CIA": "PETROLEO BRASILEIRO S.A. PETROBRAS", "QT_ACAO_ORDIN_CAP_INTEGR": "7442231382", "QT_ACAO_PREF_CAP_INTEGR": "5446501379", "QT_ACAO_TOTAL_CAP_INTEGR": "12888732761", "QT_ACAO_ORDIN_TESOURO": "0", "QT_ACAO_PREF_TESOURO": "0", "QT_ACAO_TOTAL_TESOURO": "0", "cd": "9512"}
+-- ITAU (19348): {"CNPJ_CIA": "60.872.504/0001-23", "DT_REFER": "2025-12-31", "VERSAO": "2", "DENOM_CIA": "ITAU UNIBANCO HOLDING S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "5617743", "QT_ACAO_PREF_CAP_INTEGR": "5409126", "QT_ACAO_TOTAL_CAP_INTEGR": "11026869", "QT_ACAO_ORDIN_TESOURO": "0", "QT_ACAO_PREF_TESOURO": "345", "QT_ACAO_TOTAL_TESOURO": "345", "cd": "19348"}
+-- BRADESCO (906): {"CNPJ_CIA": "60.746.948/0001-12", "DT_REFER": "2025-12-31", "VERSAO": "2", "DENOM_CIA": "BCO BRADESCO S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "5303870781", "QT_ACAO_PREF_CAP_INTEGR": "5288141247", "QT_ACAO_TOTAL_CAP_INTEGR": "10592012028", "QT_ACAO_ORDIN_TESOURO": "7500000", "QT_ACAO_PREF_TESOURO": "7500000", "QT_ACAO_TOTAL_TESOURO": "15000000", "cd": "906"}
+-- VALE (4170): {"CNPJ_CIA": "33.592.510/0001-54", "DT_REFER": "2025-12-31", "VERSAO": "2", "DENOM_CIA": "VALE S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "4539007", "QT_ACAO_PREF_CAP_INTEGR": "0", "QT_ACAO_TOTAL_CAP_INTEGR": "4539007", "QT_ACAO_ORDIN_TESOURO": "270228", "QT_ACAO_PREF_TESOURO": "0", "QT_ACAO_TOTAL_TESOURO": "270228", "cd": "4170"}
+-- BTG (22616): {"CNPJ_CIA": "30.306.294/0001-45", "DT_REFER": "2025-12-31", "VERSAO": "2", "DENOM_CIA": "BCO BTG PACTUAL S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "7298813414", "QT_ACAO_PREF_CAP_INTEGR": "4371250052", "QT_ACAO_TOTAL_CAP_INTEGR": "11670063466", "QT_ACAO_ORDIN_TESOURO": "27469600", "QT_ACAO_PREF_TESOURO": "54939200", "QT_ACAO_TOTAL_TESOURO": "82408800", "cd": "22616"}
+-- SANTANDER (20532): {"CNPJ_CIA": "90.400.888/0001-42", "DT_REFER": "2025-12-31", "VERSAO": "2", "DENOM_CIA": "BCO SANTANDER (BRASIL) S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "3818695", "QT_ACAO_PREF_CAP_INTEGR": "3679836", "QT_ACAO_TOTAL_CAP_INTEGR": "7498531", "QT_ACAO_ORDIN_TESOURO": "13666", "QT_ACAO_PREF_TESOURO": "13665", "QT_ACAO_TOTAL_TESOURO": "27331", "cd": "20532"}
+-- TAESA (20257): {"CNPJ_CIA": "07.859.971/0001-30", "DT_REFER": "2025-12-31", "VERSAO": "1", "DENOM_CIA": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "590714", "QT_ACAO_PREF_CAP_INTEGR": "442783", "QT_ACAO_TOTAL_CAP_INTEGR": "1033497", "QT_ACAO_ORDIN_TESOURO": "0", "QT_ACAO_PREF_TESOURO": "0", "QT_ACAO_TOTAL_TESOURO": "0", "cd": "20257"}
+-- KLABIN (12653): {"CNPJ_CIA": "89.637.490/0001-45", "DT_REFER": "2025-12-31", "VERSAO": "1", "DENOM_CIA": "KLABIN S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "2312800469", "QT_ACAO_PREF_CAP_INTEGR": "3928678381", "QT_ACAO_TOTAL_CAP_INTEGR": "6241478850", "QT_ACAO_ORDIN_TESOURO": "21208284", "QT_ACAO_PREF_TESOURO": "84842901", "QT_ACAO_TOTAL_TESOURO": "106051185", "cd": "12653"}
+-- ENERGISA (15253): {"CNPJ_CIA": "00.864.214/0001-06", "DT_REFER": "2025-12-31", "VERSAO": "3", "DENOM_CIA": "ENERGISA S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "975954372", "QT_ACAO_PREF_CAP_INTEGR": "1542412758", "QT_ACAO_TOTAL_CAP_INTEGR": "2518367130", "QT_ACAO_ORDIN_TESOURO": "829922", "QT_ACAO_PREF_TESOURO": "3319688", "QT_ACAO_TOTAL_TESOURO": "4149610", "cd": "15253"}
+-- IGUATEMI (20494): {"CNPJ_CIA": "51.218.147/0001-93", "DT_REFER": "2025-12-31", "VERSAO": "1", "DENOM_CIA": "IGUATEMI EMPRESA DE SHOPPING CENTERS S.A", "QT_ACAO_ORDIN_CAP_INTEGR": "164955322", "QT_ACAO_PREF_CAP_INTEGR": "0", "QT_ACAO_TOTAL_CAP_INTEGR": "164955322", "QT_ACAO_ORDIN_TESOURO": "0", "QT_ACAO_PREF_TESOURO": "0", "QT_ACAO_TOTAL_TESOURO": "0", "cd": "20494"}
+-- ITAUSA (7617): {"CNPJ_CIA": "61.532.644/0001-15", "DT_REFER": "2025-12-31", "VERSAO": "1", "DENOM_CIA": "ITAÚSA S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "3853634", "QT_ACAO_PREF_CAP_INTEGR": "7360053", "QT_ACAO_TOTAL_CAP_INTEGR": "11213687", "QT_ACAO_ORDIN_TESOURO": "0", "QT_ACAO_PREF_TESOURO": "2340", "QT_ACAO_TOTAL_TESOURO": "2340", "cd": "7617"}
+-- COSAN (19836): {"CNPJ_CIA": "50.746.577/0001-15", "DT_REFER": "2025-12-31", "VERSAO": "1", "DENOM_CIA": "COSAN S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "3966570932", "QT_ACAO_PREF_CAP_INTEGR": "0", "QT_ACAO_TOTAL_CAP_INTEGR": "3966570932", "QT_ACAO_ORDIN_TESOURO": "7142335", "QT_ACAO_PREF_TESOURO": "0", "QT_ACAO_TOTAL_TESOURO": "7142335", "cd": "19836"}
+-- BRADESPAR (18724): sem linha
+-- MET GERDAU (8656): {"CNPJ_CIA": "92.690.783/0001-09", "DT_REFER": "2025-12-31", "VERSAO": "1", "DENOM_CIA": "METALURGICA GERDAU S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "486802764", "QT_ACAO_PREF_CAP_INTEGR": "838105184", "QT_ACAO_TOTAL_CAP_INTEGR": "1324907948", "QT_ACAO_ORDIN_TESOURO": "959", "QT_ACAO_PREF_TESOURO": "1724", "QT_ACAO_TOTAL_TESOURO": "2683", "cd": "8656"}
+-- GERDAU (3980): {"CNPJ_CIA": "33.611.500/0001-19", "DT_REFER": "2025-12-31", "VERSAO": "1", "DENOM_CIA": "GERDAU S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "717782619", "QT_ACAO_PREF_CAP_INTEGR": "1283097330", "QT_ACAO_TOTAL_CAP_INTEGR": "2000879949", "QT_ACAO_ORDIN_TESOURO": "418800", "QT_ACAO_PREF_TESOURO": "25317258", "QT_ACAO_TOTAL_TESOURO": "25736058", "cd": "3980"}
+-- REDE DOR (24821): {"CNPJ_CIA": "06.047.087/0001-39", "DT_REFER": "2025-12-31", "VERSAO": "1", "DENOM_CIA": "REDE D'OR SÃO LUIZ S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "2289292590", "QT_ACAO_PREF_CAP_INTEGR": "0", "QT_ACAO_TOTAL_CAP_INTEGR": "2289292590", "QT_ACAO_ORDIN_TESOURO": "82882567", "QT_ACAO_PREF_TESOURO": "0", "QT_ACAO_TOTAL_TESOURO": "82882567", "cd": "24821"}
+-- LOCALIZA (19739): {"CNPJ_CIA": "16.670.085/0001-55", "DT_REFER": "2025-12-31", "VERSAO": "1", "DENOM_CIA": "LOCALIZA RENT A CAR S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "1082620720", "QT_ACAO_PREF_CAP_INTEGR": "41638625", "QT_ACAO_TOTAL_CAP_INTEGR": "1124259345", "QT_ACAO_ORDIN_TESOURO": "28136325", "QT_ACAO_PREF_TESOURO": "1082149", "QT_ACAO_TOTAL_TESOURO": "29218474", "cd": "19739"}
+-- BB (1023): {"CNPJ_CIA": "00.000.000/0001-91", "DT_REFER": "2025-12-31", "VERSAO": "1", "DENOM_CIA": "BCO BRASIL S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "5730834040", "QT_ACAO_PREF_CAP_INTEGR": "0", "QT_ACAO_TOTAL_CAP_INTEGR": "5730834040", "QT_ACAO_ORDIN_TESOURO": "22370399", "QT_ACAO_PREF_TESOURO": "0", "QT_ACAO_TOTAL_TESOURO": "22370399", "cd": "1023"}
+-- BBSE (23159): {"CNPJ_CIA": "17.344.597/0001-94", "DT_REFER": "2025-12-31", "VERSAO": "1", "DENOM_CIA": "BB SEGURIDADE PARTICIPAÇÕES S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "2000000000", "QT_ACAO_PREF_CAP_INTEGR": "0", "QT_ACAO_TOTAL_CAP_INTEGR": "2000000000", "QT_ACAO_ORDIN_TESOURO": "58785091", "QT_ACAO_PREF_TESOURO": "0", "QT_ACAO_TOTAL_TESOURO": "58785091", "cd": "23159"}
+
+========================================================================
+(g) ITR 2026: COMPOSICAO DO CAPITAL (NUMERO DE ACOES)
+========================================================================
+colunas: ['CNPJ_CIA', 'DT_REFER', 'VERSAO', 'DENOM_CIA', 'QT_ACAO_ORDIN_CAP_INTEGR', 'QT_ACAO_PREF_CAP_INTEGR', 'QT_ACAO_TOTAL_CAP_INTEGR', 'QT_ACAO_ORDIN_TESOURO', 'QT_ACAO_PREF_TESOURO', 'QT_ACAO_TOTAL_TESOURO']
+linhas: 1915
+-- PETROBRAS (9512): {"CNPJ_CIA": "33.000.167/0001-01", "DT_REFER": "2026-09-30", "VERSAO": "1", "DENOM_CIA": "PETROLEO BRASILEIRO S.A. PETROBRAS", "QT_ACAO_ORDIN_CAP_INTEGR": "7442231382", "QT_ACAO_PREF_CAP_INTEGR": "5446501379", "QT_ACAO_TOTAL_CAP_INTEGR": "12888732761", "QT_ACAO_ORDIN_TESOURO": "0", "QT_ACAO_PREF_TESOURO": "0", "QT_ACAO_TOTAL_TESOURO": "0", "cd": "9512"}
+-- ITAU (19348): {"CNPJ_CIA": "60.872.504/0001-23", "DT_REFER": "2026-09-30", "VERSAO": "1", "DENOM_CIA": "ITAU UNIBANCO HOLDING S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "5617743", "QT_ACAO_PREF_CAP_INTEGR": "5409126", "QT_ACAO_TOTAL_CAP_INTEGR": "11026869", "QT_ACAO_ORDIN_TESOURO": "0", "QT_ACAO_PREF_TESOURO": "4843", "QT_ACAO_TOTAL_TESOURO": "4843", "cd": "19348"}
+-- BRADESCO (906): {"CNPJ_CIA": "60.746.948/0001-12", "DT_REFER": "2026-09-30", "VERSAO": "2", "DENOM_CIA": "BCO BRADESCO S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "5303870781", "QT_ACAO_PREF_CAP_INTEGR": "5288141247", "QT_ACAO_TOTAL_CAP_INTEGR": "10592012028", "QT_ACAO_ORDIN_TESOURO": "10650000", "QT_ACAO_PREF_TESOURO": "10650000", "QT_ACAO_TOTAL_TESOURO": "21300000", "cd": "906"}
+-- VALE (4170): {"CNPJ_CIA": "33.592.510/0001-54", "DT_REFER": "2026-09-30", "VERSAO": "2", "DENOM_CIA": "VALE S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "4255762", "QT_ACAO_PREF_CAP_INTEGR": "0", "QT_ACAO_TOTAL_CAP_INTEGR": "4255762", "QT_ACAO_ORDIN_TESOURO": "183396", "QT_ACAO_PREF_TESOURO": "0", "QT_ACAO_TOTAL_TESOURO": "183396", "cd": "4170"}
+-- BTG (22616): {"CNPJ_CIA": "30.306.294/0001-45", "DT_REFER": "2026-09-30", "VERSAO": "2", "DENOM_CIA": "BCO BTG PACTUAL S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "7298813414", "QT_ACAO_PREF_CAP_INTEGR": "4371250052", "QT_ACAO_TOTAL_CAP_INTEGR": "11670063466", "QT_ACAO_ORDIN_TESOURO": "27469600", "QT_ACAO_PREF_TESOURO": "54939200", "QT_ACAO_TOTAL_TESOURO": "82408800", "cd": "22616"}
+-- SANTANDER (20532): {"CNPJ_CIA": "90.400.888/0001-42", "DT_REFER": "2026-09-30", "VERSAO": "2", "DENOM_CIA": "BCO SANTANDER (BRASIL) S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "3818695", "QT_ACAO_PREF_CAP_INTEGR": "3679836", "QT_ACAO_TOTAL_CAP_INTEGR": "7498531", "QT_ACAO_ORDIN_TESOURO": "5419", "QT_ACAO_PREF_TESOURO": "5419", "QT_ACAO_TOTAL_TESOURO": "10838", "cd": "20532"}
+-- TAESA (20257): {"CNPJ_CIA": "07.859.971/0001-30", "DT_REFER": "2026-09-30", "VERSAO": "1", "DENOM_CIA": "TRANSMISSORA ALIANÇA DE ENERGIA ELÉTRICA S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "590714", "QT_ACAO_PREF_CAP_INTEGR": "442783", "QT_ACAO_TOTAL_CAP_INTEGR": "1033497", "QT_ACAO_ORDIN_TESOURO": "0", "QT_ACAO_PREF_TESOURO": "0", "QT_ACAO_TOTAL_TESOURO": "0", "cd": "20257"}
+-- KLABIN (12653): {"CNPJ_CIA": "89.637.490/0001-45", "DT_REFER": "2026-09-30", "VERSAO": "1", "DENOM_CIA": "KLABIN S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "2312800469", "QT_ACAO_PREF_CAP_INTEGR": "3928678381", "QT_ACAO_TOTAL_CAP_INTEGR": "6241478850", "QT_ACAO_ORDIN_TESOURO": "24960711", "QT_ACAO_PREF_TESOURO": "99841306", "QT_ACAO_TOTAL_TESOURO": "124802017", "cd": "12653"}
+-- ENERGISA (15253): {"CNPJ_CIA": "00.864.214/0001-06", "DT_REFER": "2026-09-30", "VERSAO": "1", "DENOM_CIA": "ENERGISA S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "975954372", "QT_ACAO_PREF_CAP_INTEGR": "1542412758", "QT_ACAO_TOTAL_CAP_INTEGR": "2518367130", "QT_ACAO_ORDIN_TESOURO": "607987", "QT_ACAO_PREF_TESOURO": "2427758", "QT_ACAO_TOTAL_TESOURO": "3035745", "cd": "15253"}
+-- IGUATEMI (20494): {"CNPJ_CIA": "51.218.147/0001-93", "DT_REFER": "2026-09-30", "VERSAO": "2", "DENOM_CIA": "IGUATEMI EMPRESA DE SHOPPING CENTERS S.A", "QT_ACAO_ORDIN_CAP_INTEGR": "164955322", "QT_ACAO_PREF_CAP_INTEGR": "0", "QT_ACAO_TOTAL_CAP_INTEGR": "164955322", "QT_ACAO_ORDIN_TESOURO": "0", "QT_ACAO_PREF_TESOURO": "0", "QT_ACAO_TOTAL_TESOURO": "0", "cd": "20494"}
+-- ITAUSA (7617): {"CNPJ_CIA": "61.532.644/0001-15", "DT_REFER": "2026-09-30", "VERSAO": "1", "DENOM_CIA": "ITAÚSA S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "3853634", "QT_ACAO_PREF_CAP_INTEGR": "7360053", "QT_ACAO_TOTAL_CAP_INTEGR": "11213687", "QT_ACAO_ORDIN_TESOURO": "0", "QT_ACAO_PREF_TESOURO": "6337", "QT_ACAO_TOTAL_TESOURO": "6337", "cd": "7617"}
+-- COSAN (19836): {"CNPJ_CIA": "50.746.577/0001-15", "DT_REFER": "2026-09-30", "VERSAO": "1", "DENOM_CIA": "COSAN S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "3966570932", "QT_ACAO_PREF_CAP_INTEGR": "0", "QT_ACAO_TOTAL_CAP_INTEGR": "3966570932", "QT_ACAO_ORDIN_TESOURO": "21544048", "QT_ACAO_PREF_TESOURO": "0", "QT_ACAO_TOTAL_TESOURO": "21544048", "cd": "19836"}
+-- BRADESPAR (18724): sem linha
+-- MET GERDAU (8656): {"CNPJ_CIA": "92.690.783/0001-09", "DT_REFER": "2026-09-30", "VERSAO": "1", "DENOM_CIA": "METALURGICA GERDAU S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "486802764", "QT_ACAO_PREF_CAP_INTEGR": "835885284", "QT_ACAO_TOTAL_CAP_INTEGR": "1322688048", "QT_ACAO_ORDIN_TESOURO": "0", "QT_ACAO_PREF_TESOURO": "20000", "QT_ACAO_TOTAL_TESOURO": "20000", "cd": "8656"}
+-- GERDAU (3980): {"CNPJ_CIA": "33.611.500/0001-19", "DT_REFER": "2026-09-30", "VERSAO": "1", "DENOM_CIA": "GERDAU S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "716975719", "QT_ACAO_PREF_CAP_INTEGR": "1261042330", "QT_ACAO_TOTAL_CAP_INTEGR": "1978018049", "QT_ACAO_ORDIN_TESOURO": "219300", "QT_ACAO_PREF_TESOURO": "16061110", "QT_ACAO_TOTAL_TESOURO": "16280410", "cd": "3980"}
+-- REDE DOR (24821): {"CNPJ_CIA": "06.047.087/0001-39", "DT_REFER": "2026-09-30", "VERSAO": "1", "DENOM_CIA": "REDE D'OR SÃO LUIZ S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "2240292590", "QT_ACAO_PREF_CAP_INTEGR": "0", "QT_ACAO_TOTAL_CAP_INTEGR": "2240292590", "QT_ACAO_ORDIN_TESOURO": "67663841", "QT_ACAO_PREF_TESOURO": "0", "QT_ACAO_TOTAL_TESOURO": "67663841", "cd": "24821"}
+-- LOCALIZA (19739): {"CNPJ_CIA": "16.670.085/0001-55", "DT_REFER": "2026-09-30", "VERSAO": "1", "DENOM_CIA": "LOCALIZA RENT A CAR S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "1082620720", "QT_ACAO_PREF_CAP_INTEGR": "41638625", "QT_ACAO_TOTAL_CAP_INTEGR": "1124259345", "QT_ACAO_ORDIN_TESOURO": "18391272", "QT_ACAO_PREF_TESOURO": "1060330", "QT_ACAO_TOTAL_TESOURO": "19451602", "cd": "19739"}
+-- BB (1023): {"CNPJ_CIA": "00.000.000/0001-91", "DT_REFER": "2026-09-30", "VERSAO": "1", "DENOM_CIA": "BCO BRASIL S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "5730834040", "QT_ACAO_PREF_CAP_INTEGR": "0", "QT_ACAO_TOTAL_CAP_INTEGR": "5730834040", "QT_ACAO_ORDIN_TESOURO": "21813262", "QT_ACAO_PREF_TESOURO": "0", "QT_ACAO_TOTAL_TESOURO": "21813262", "cd": "1023"}
+-- BBSE (23159): {"CNPJ_CIA": "17.344.597/0001-94", "DT_REFER": "2026-09-30", "VERSAO": "1", "DENOM_CIA": "BB SEGURIDADE PARTICIPAÇÕES S.A.", "QT_ACAO_ORDIN_CAP_INTEGR": "1941400000", "QT_ACAO_PREF_CAP_INTEGR": "0", "QT_ACAO_TOTAL_CAP_INTEGR": "1941400000", "QT_ACAO_ORDIN_TESOURO": "151456", "QT_ACAO_PREF_TESOURO": "0", "QT_ACAO_TOTAL_TESOURO": "151456", "cd": "23159"}

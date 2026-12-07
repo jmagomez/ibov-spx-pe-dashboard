@@ -172,3 +172,32 @@ def test_texto_declara_a_serie_indisponivel_em_vez_de_omitir():
 def test_numero_sai_no_formato_brasileiro():
     assert digest._num(1234.5) == "1.234,50"
     assert digest._num(-0.41) == "-0,41"
+
+
+# ---------------------------------------------------------------------------
+# Estagio degradado (fonte fora, numero vindo de cache dentro do teto)
+# ---------------------------------------------------------------------------
+
+def test_estado_do_estagio_tem_tres_valores():
+    assert digest.estado_do_estagio({"ok": True}) == "ok"
+    assert digest.estado_do_estagio({"ok": True, "degradado": True}) == "degradado"
+    assert digest.estado_do_estagio({"ok": False, "degradado": True}) == "falha"
+
+
+def test_estagio_que_passou_a_degradado_nao_aparece_como_falha():
+    """02/12/2026: o e-mail dizia 'passou a FALHAR' e que as series ficaram sem
+    valor. Com o cache, o numero existe -- e o e-mail precisa dizer de onde veio."""
+    novo = _estado(estagios={"precos_spx": "ok", "juros_fred": "degradado"})
+    anterior = _estado(estagios={"precos_spx": "ok", "juros_fred": "ok"})
+    m = digest.mudancas(novo, anterior)
+    assert any("juros_fred" in x and "DEGRADADO" in x and "cache" in x for x in m)
+    assert not any("FALHAR" in x for x in m)
+
+
+def test_estado_antigo_em_bool_e_lido_sem_falso_alarme():
+    """digest_estado.json de antes desta mudanca guardava True/False."""
+    novo = _estado(estagios={"precos_spx": "ok", "eps_spx": "ok"})
+    assert digest.mudancas(novo, _estado()) == []
+    voltou = digest.mudancas(_estado(estagios={"precos_spx": "ok", "eps_spx": "ok"}),
+                             _estado(estagios={"precos_spx": True, "eps_spx": False}))
+    assert any("eps_spx" in x and "FUNCIONAR" in x for x in voltou)

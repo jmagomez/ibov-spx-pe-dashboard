@@ -231,6 +231,7 @@ td.num,th.num{text-align:right}
 .pill{display:inline-block;padding:2px 9px;border-radius:11px;font-size:11.5px;font-weight:600}
 .pill.ok{background:#E4F2EA;color:var(--ok)}
 .pill.fail{background:#FBE9E5;color:var(--bad)}
+.pill.warn{background:#FBF1DE;color:#8A5A12}
 .empty{padding:34px 14px;text-align:center;color:var(--gray);font-size:13.5px;background:var(--tint);border-radius:5px}
 footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;font-size:12px;color:var(--gray)}
 a{color:var(--deep)}
@@ -304,8 +305,10 @@ code{background:var(--tint);padding:1px 5px;border-radius:3px;font-size:12.5px}
      do lucro e o juro <i>real</i> (TIPS), e nao o nominal. Quando 1/CAPE - o rendimento do lucro
      medio de 10 anos - fica abaixo do TIPS, o investidor recebe menos de lucro normalizado por
      dolar aplicado em acoes do que recebe, sem risco de credito e protegido da inflacao, em
-     titulo do Tesouro. Fonte dos juros: FRED (DGS10 e DFII10) ou, se ele nao responder, o CSV
-     diario do proprio Tesouro dos EUA -- o diagnostico diz qual foi usado.</p>
+     titulo do Tesouro. Fonte dos juros: o CSV diario do Tesouro dos EUA (a fonte primaria) ou,
+     se ele nao responder, o FRED (DGS10 e DFII10, que republicam a mesma curva). Se nenhum dos dois responder, o painel usa as
+     observacoes da ultima coleta (cache) por no maximo 10 dias corridos e marca o estagio
+     como <i>degradado</i> -- o diagnostico diz qual foi usado.</p>
   <div id="w-juros"><canvas id="c-juros"></canvas></div>
 </div>
 <div class="chartbox">
@@ -610,7 +613,10 @@ const tb = document.querySelector('#t-status tbody');
   const tr = document.createElement('tr');
   tr.innerHTML =
     '<td><code>'+e.nome+'</code></td>' +
-    '<td><span class="pill '+(e.ok?'ok':'fail')+'">'+(e.ok?'ok':'falhou')+'</span></td>' +
+    // Tres estados: "degradado" = fonte fora, numero vindo de cache de coleta
+    // real anterior, dentro do teto de validade. Ver tools/digest.py.
+    '<td><span class="pill '+(!e.ok?'fail':(e.degradado?'warn':'ok'))+'">'+
+      (!e.ok?'falhou':(e.degradado?'degradado (cache)':'ok'))+'</span></td>' +
     '<td class="num">'+(e.obs||0)+'</td>' +
     '<td>'+((e.inicio||e.fim) ? (e.inicio||'?')+' -> '+(e.fim||'?') : '-')+'</td>' +
     '<td style="font-size:12px;color:var(--gray)">'+(e.detalhe||'')+'</td>';

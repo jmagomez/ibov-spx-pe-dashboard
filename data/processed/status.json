@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-12-05T19:50:36+00:00",
+  "gerado_em_utc": "2026-12-06T12:50:44+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
@@ -7,7 +7,8 @@
       "detalhe": "provedor: yfinance; horizonte: 16.9 anos (4257 pregoes)",
       "obs": 4257,
       "inicio": "2010-01-04",
-      "fim": "2026-12-04"
+      "fim": "2026-12-04",
+      "degradado": false
     },
     {
       "nome": "eps_spx",
@@ -15,7 +16,8 @@
       "detalhe": "fonte: planilha Shiller (coluna E, LPA 12m mensal) -- S&P DJI indisponivel; espelho: ...3/downloads/70fec4f5-727f-4e53-b5f1-179af109c5fa/ie_data.xls; dado ate 2026-06-01",
       "obs": 4257,
       "inicio": "",
-      "fim": ""
+      "fim": "",
+      "degradado": false
     },
     {
       "nome": "cape_shiller",
@@ -23,15 +25,17 @@
       "detalhe": "espelho: ...3/downloads/70fec4f5-727f-4e53-b5f1-179af109c5fa/ie_data.xls",
       "obs": 201,
       "inicio": "2010-01-01",
-      "fim": "2026-09-01"
+      "fim": "2026-09-01",
+      "degradado": false
     },
     {
       "nome": "juros_fred",
       "ok": true,
-      "detalhe": "Treasury 10a (nominal) e TIPS 10a (real) -- fonte: Tesouro dos EUA (home.treasury.gov); ultimo: UST 5.08% | TIPS 2.95% em 2026-12-03",
+      "detalhe": "ust10 5.08% em 2026-12-03 [fonte: Tesouro dos EUA (home.treasury.gov)] | tips10 2.95% em 2026-12-03 [fonte: Tesouro dos EUA (home.treasury.gov)]",
       "obs": 4232,
       "inicio": "2010-01-04",
-      "fim": "2026-12-03"
+      "fim": "2026-12-03",
+      "degradado": false
     },
     {
       "nome": "historia_longa_shiller",
@@ -39,7 +43,8 @@
       "detalhe": "P/E 24.7 no percentil 92 desde 1871 (mediana 15.1); CAPE 40.6 no percentil 99 desde 1881 (max 44.2 em 1999-12)",
       "obs": 1866,
       "inicio": "1871-01-01",
-      "fim": "2026-06-01"
+      "fim": "2026-06-01",
+      "degradado": false
     },
     {
       "nome": "precos_ibov",
@@ -47,7 +52,8 @@
       "detalhe": "provedor: yfinance; horizonte: 16.9 anos (4196 pregoes)",
       "obs": 4196,
       "inicio": "2010-01-04",
-      "fim": "2026-12-04"
+      "fim": "2026-12-04",
+      "degradado": false
     },
     {
       "nome": "composicao_ibov_b3",
@@ -55,15 +61,17 @@
       "detalhe": "carteira VIGENTE (B3 nao publica historico aberto de composicao)",
       "obs": 76,
       "inicio": "",
-      "fim": ""
+      "fim": "",
+      "degradado": false
     },
     {
       "nome": "lucros_cvm",
       "ok": true,
       "detalhe": "DFP 2010-12-31..2026-06-30 | ITR 2011-03-31..2026-09-30",
-      "obs": 24380,
+      "obs": 24386,
       "inicio": "",
-      "fim": ""
+      "fim": "",
+      "degradado": false
     },
     {
       "nome": "cadastro_b3",
@@ -71,7 +79,8 @@
       "detalhe": "ponte codigo de negociacao -> CNPJ",
       "obs": 3562,
       "inicio": "",
-      "fim": ""
+      "fim": "",
+      "degradado": false
     },
     {
       "nome": "conciliacao_ibov",
@@ -79,7 +88,8 @@
       "detalhe": "76/76 ativos; cobertura por peso = 100.0%; 76 via codigo CVM, 0 via CNPJ, 0 via razao social",
       "obs": 76,
       "inicio": "",
-      "fim": ""
+      "fim": "",
+      "degradado": false
     },
     {
       "nome": "pe_ibov",
@@ -87,7 +97,8 @@
       "detalhe": "cobertura da carteira 100.0%; 4072 linhas de lucro de 74 companhias; exigido >= 80% do PESO em cada data (coberto: min 85.6%, mediana 96.0%); indicador normalizado (base 100), NAO e P/E em nivel -- ver METODOLOGIA.md secao 4",
       "obs": 3887,
       "inicio": "",
-      "fim": ""
+      "fim": "",
+      "degradado": false
     },
     {
       "nome": "pl_ibov_nivel",
@@ -95,7 +106,8 @@
       "detalhe": "P/L 12m 10.38x em 2026-12-04 (indice x redutor; cobertura 98.5% do peso); serie por papel 2011-04-04..2026-12-04, ultimo 10.38x; numerador por papel x B3: -0.00%",
       "obs": 3710,
       "inicio": "",
-      "fim": ""
+      "fim": "",
+      "degradado": false
     }
   ],
   "avisos": [
