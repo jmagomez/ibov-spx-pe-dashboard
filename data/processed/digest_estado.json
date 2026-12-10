@@ -1,5 +1,5 @@
 {
-  "referencia_iso": "2026-12-08",
+  "referencia_iso": "2026-12-09",
   "estagios": {
     "precos_spx": "ok",
     "eps_spx": "ok",
@@ -19,5 +19,5 @@
   "faixa_ibov": "intermediaria",
   "sinal_premio_cape": "negativo",
   "series_vazias": [],
-  "escrito_em_utc": "2026-12-08T23:03:53+00:00"
+  "escrito_em_utc": "2026-12-10T02:21:32+00:00"
 }
