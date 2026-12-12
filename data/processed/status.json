@@ -1,20 +1,20 @@
 {
-  "gerado_em_utc": "2026-12-11T05:13:46+00:00",
+  "gerado_em_utc": "2026-12-12T05:01:58+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 16.9 anos (4261 pregoes)",
-      "obs": 4261,
+      "detalhe": "provedor: yfinance; horizonte: 16.9 anos (4262 pregoes)",
+      "obs": 4262,
       "inicio": "2010-01-04",
-      "fim": "2026-12-10",
+      "fim": "2026-12-11",
       "degradado": false
     },
     {
       "nome": "eps_spx",
       "ok": true,
       "detalhe": "fonte: planilha Shiller (coluna E, LPA 12m mensal) -- S&P DJI indisponivel; espelho: ...3/downloads/70fec4f5-727f-4e53-b5f1-179af109c5fa/ie_data.xls; dado ate 2026-06-01",
-      "obs": 4261,
+      "obs": 4262,
       "inicio": "",
       "fim": "",
       "degradado": false
@@ -31,10 +31,10 @@
     {
       "nome": "juros_fred",
       "ok": true,
-      "detalhe": "ust10 4.93% em 2026-12-10 [fonte: Tesouro dos EUA (home.treasury.gov)] | tips10 2.80% em 2026-12-10 [fonte: Tesouro dos EUA (home.treasury.gov)]",
-      "obs": 4237,
+      "detalhe": "ust10 4.88% em 2026-12-11 [fonte: Tesouro dos EUA (home.treasury.gov)] | tips10 2.79% em 2026-12-11 [fonte: Tesouro dos EUA (home.treasury.gov)]",
+      "obs": 4238,
       "inicio": "2010-01-04",
-      "fim": "2026-12-10",
+      "fim": "2026-12-11",
       "degradado": false
     },
     {
@@ -49,10 +49,10 @@
     {
       "nome": "precos_ibov",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 16.9 anos (4200 pregoes)",
-      "obs": 4200,
+      "detalhe": "provedor: yfinance; horizonte: 16.9 anos (4201 pregoes)",
+      "obs": 4201,
       "inicio": "2010-01-04",
-      "fim": "2026-12-10",
+      "fim": "2026-12-11",
       "degradado": false
     },
     {
@@ -77,7 +77,7 @@
       "nome": "cadastro_b3",
       "ok": true,
       "detalhe": "ponte codigo de negociacao -> CNPJ",
-      "obs": 3569,
+      "obs": 3577,
       "inicio": "",
       "fim": "",
       "degradado": false
@@ -94,8 +94,8 @@
     {
       "nome": "pe_ibov",
       "ok": true,
-      "detalhe": "cobertura da carteira 100.0%; 4072 linhas de lucro de 74 companhias; exigido >= 80% do PESO em cada data (coberto: min 85.7%, mediana 96.1%); indicador normalizado (base 100), NAO e P/E em nivel -- ver METODOLOGIA.md secao 4",
-      "obs": 3891,
+      "detalhe": "cobertura da carteira 100.0%; 4072 linhas de lucro de 74 companhias; exigido >= 80% do PESO em cada data (coberto: min 85.6%, mediana 96.1%); indicador normalizado (base 100), NAO e P/E em nivel -- ver METODOLOGIA.md secao 4",
+      "obs": 3892,
       "inicio": "",
       "fim": "",
       "degradado": false
@@ -103,8 +103,8 @@
     {
       "nome": "pl_ibov_nivel",
       "ok": true,
-      "detalhe": "P/L 12m 10.05x em 2026-12-10 (indice x redutor; cobertura 98.5% do peso); serie por papel 2011-04-04..2026-12-10, ultimo 10.21x; numerador por papel x B3: +1.54%",
-      "obs": 3714,
+      "detalhe": "P/L 12m 10.02x em 2026-12-11 (indice x redutor; cobertura 98.5% do peso); serie por papel 2011-04-04..2026-12-11, ultimo 10.05x; numerador por papel x B3: +0.26%",
+      "obs": 3715,
       "inicio": "",
       "fim": "",
       "degradado": false
@@ -118,27 +118,27 @@
       "fonte": "eps_spx",
       "ultima_observacao": "2026-06-01",
       "vigente_ate": "2026-12-28",
-      "defasagem_dias": 192,
+      "defasagem_dias": 193,
       "vencida": false
     },
     {
       "fonte": "cape_shiller",
       "ultima_observacao": "2026-09-01",
       "vigente_ate": "2026-12-30",
-      "defasagem_dias": 100,
+      "defasagem_dias": 101,
       "vencida": false
     },
     {
       "fonte": "ust10",
-      "ultima_observacao": "2026-12-10",
-      "vigente_ate": "2026-12-20",
+      "ultima_observacao": "2026-12-11",
+      "vigente_ate": "2026-12-21",
       "defasagem_dias": 0,
       "vencida": false
     },
     {
       "fonte": "tips10",
-      "ultima_observacao": "2026-12-10",
-      "vigente_ate": "2026-12-20",
+      "ultima_observacao": "2026-12-11",
+      "vigente_ate": "2026-12-21",
       "defasagem_dias": 0,
       "vencida": false
     }
@@ -192,8 +192,8 @@
   "dfp_ausentes": [],
   "historico_longo": {
     "pe": {
-      "atual": 23.86,
-      "percentil": 90.6,
+      "atual": 23.92,
+      "percentil": 90.7,
       "mediana": 15.08,
       "media": 16.22,
       "p10": 9.21,
@@ -203,8 +203,8 @@
       "inicio": "1871-01-01",
       "fim": "2026-06-01",
       "n": 1866,
-      "acima_do_atual": 176,
-      "data_atual": "2026-12-10"
+      "acima_do_atual": 173,
+      "data_atual": "2026-12-11"
     },
     "cape": {
       "atual": 40.58,
@@ -219,11 +219,11 @@
       "fim": "2026-09-01",
       "n": 1749,
       "acima_do_atual": 20,
-      "data_atual": "2026-12-10"
+      "data_atual": "2026-12-11"
     },
     "premio_cape": {
-      "atual": -0.34,
-      "percentil": 0.7,
+      "atual": -0.33,
+      "percentil": 0.8,
       "mediana": 3.29,
       "media": 2.95,
       "p10": 0.77,
@@ -231,27 +231,27 @@
       "maximo": 5.64,
       "data_maximo": "2012-11-08",
       "inicio": "2010-01-04",
-      "fim": "2026-12-10",
-      "n": 4261,
-      "acima_do_atual": 4231,
-      "data_atual": "2026-12-10"
+      "fim": "2026-12-11",
+      "n": 4262,
+      "acima_do_atual": 4228,
+      "data_atual": "2026-12-11"
     }
   },
   "pl_ibov": {
-    "pl": 10.0502,
-    "valor_carteira": 2303214929264.759,
-    "valor_coberto": 2269288573356.688,
+    "pl": 10.0243,
+    "valor_carteira": 2297313159925.6655,
+    "valor_coberto": 2263427790816.762,
     "lucro_coberto": 225794670006.0549,
-    "cobertura_pct": 98.527,
-    "data": "2026-12-10",
-    "data_carteira": "2026-12-11",
-    "indice": 165566.0,
-    "redutor": 13911158.86875783,
+    "cobertura_pct": 98.525,
+    "data": "2026-12-11",
+    "data_carteira": "2026-12-14",
+    "indice": 165174.0,
+    "redutor": 13908442.97483663,
     "serie_inicio": "2011-04-04",
-    "serie_fim": "2026-12-10",
-    "serie_ultimo": 10.205,
+    "serie_fim": "2026-12-11",
+    "serie_ultimo": 10.051,
     "papeis_sem_preco": [],
-    "checagem_numerador_pct": 1.54,
+    "checagem_numerador_pct": 0.26,
     "excluidas": [],
     "peso_excluido_pct": 0.0
   },
