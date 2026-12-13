@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-12-12T05:01:58+00:00",
+  "gerado_em_utc": "2026-12-13T03:52:52+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
@@ -103,7 +103,7 @@
     {
       "nome": "pl_ibov_nivel",
       "ok": true,
-      "detalhe": "P/L 12m 10.02x em 2026-12-11 (indice x redutor; cobertura 98.5% do peso); serie por papel 2011-04-04..2026-12-11, ultimo 10.05x; numerador por papel x B3: +0.26%",
+      "detalhe": "P/L 12m 10.02x em 2026-12-11 (indice x redutor; cobertura 98.5% do peso); serie por papel 2011-04-04..2026-12-11, ultimo 10.03x; numerador por papel x B3: +0.02%",
       "obs": 3715,
       "inicio": "",
       "fim": "",
@@ -249,9 +249,9 @@
     "redutor": 13908442.97483663,
     "serie_inicio": "2011-04-04",
     "serie_fim": "2026-12-11",
-    "serie_ultimo": 10.051,
+    "serie_ultimo": 10.026,
     "papeis_sem_preco": [],
-    "checagem_numerador_pct": 0.26,
+    "checagem_numerador_pct": 0.02,
     "excluidas": [],
     "peso_excluido_pct": 0.0
   },
