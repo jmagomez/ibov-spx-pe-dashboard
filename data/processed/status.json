@@ -1,20 +1,20 @@
 {
-  "gerado_em_utc": "2026-12-17T17:36:56+00:00",
+  "gerado_em_utc": "2026-12-18T17:21:24+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 17.0 anos (4266 pregoes)",
-      "obs": 4266,
+      "detalhe": "provedor: yfinance; horizonte: 17.0 anos (4267 pregoes)",
+      "obs": 4267,
       "inicio": "2010-01-04",
-      "fim": "2026-12-17",
+      "fim": "2026-12-18",
       "degradado": false
     },
     {
       "nome": "eps_spx",
       "ok": true,
       "detalhe": "fonte: planilha Shiller (coluna E, LPA 12m mensal) -- S&P DJI indisponivel; espelho: ...3/downloads/70fec4f5-727f-4e53-b5f1-179af109c5fa/ie_data.xls; dado ate 2026-06-01",
-      "obs": 4266,
+      "obs": 4267,
       "inicio": "",
       "fim": "",
       "degradado": false
@@ -31,16 +31,16 @@
     {
       "nome": "juros_fred",
       "ok": true,
-      "detalhe": "ust10 4.90% em 2026-12-16 [fonte: Tesouro dos EUA (home.treasury.gov)] | tips10 2.81% em 2026-12-16 [fonte: Tesouro dos EUA (home.treasury.gov)]",
-      "obs": 4241,
+      "detalhe": "ust10 4.99% em 2026-12-17 [fonte: Tesouro dos EUA (home.treasury.gov)] | tips10 2.86% em 2026-12-17 [fonte: Tesouro dos EUA (home.treasury.gov)]",
+      "obs": 4242,
       "inicio": "2010-01-04",
-      "fim": "2026-12-16",
+      "fim": "2026-12-17",
       "degradado": false
     },
     {
       "nome": "historia_longa_shiller",
       "ok": true,
-      "detalhe": "P/E 24.3 no percentil 91 desde 1871 (mediana 15.1); CAPE 40.6 no percentil 99 desde 1881 (max 44.2 em 1999-12)",
+      "detalhe": "P/E 24.8 no percentil 92 desde 1871 (mediana 15.1); CAPE 40.6 no percentil 99 desde 1881 (max 44.2 em 1999-12)",
       "obs": 1866,
       "inicio": "1871-01-01",
       "fim": "2026-06-01",
@@ -49,10 +49,10 @@
     {
       "nome": "precos_ibov",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 17.0 anos (4205 pregoes)",
-      "obs": 4205,
+      "detalhe": "provedor: yfinance; horizonte: 17.0 anos (4206 pregoes)",
+      "obs": 4206,
       "inicio": "2010-01-04",
-      "fim": "2026-12-17",
+      "fim": "2026-12-18",
       "degradado": false
     },
     {
@@ -75,9 +75,9 @@
     },
     {
       "nome": "cadastro_b3",
-      "ok": true,
-      "detalhe": "ponte codigo de negociacao -> CNPJ",
-      "obs": 3581,
+      "ok": false,
+      "detalhe": "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetInitialCompanies/eyJsYW5ndWFnZSI6ICJwdC1iciIsICJwYWdlTnVtYmVyIjogMSwgInBhZ2VTaXplIjogMTAwfQ== indisponivel apos 3 tentativas: ReadTimeout: HTTPSConnectionPool(host='sistemaswebb3-listados.b3.com.br', port=443): Read timed out. (read timeout=60)",
+      "obs": 0,
       "inicio": "",
       "fim": "",
       "degradado": false
@@ -85,69 +85,234 @@
     {
       "nome": "conciliacao_ibov",
       "ok": true,
-      "detalhe": "76/76 ativos; cobertura por peso = 100.0%; 76 via codigo CVM, 0 via CNPJ, 0 via razao social",
-      "obs": 76,
-      "inicio": "",
-      "fim": "",
-      "degradado": false
-    },
-    {
-      "nome": "pe_ibov",
-      "ok": true,
-      "detalhe": "cobertura da carteira 100.0%; 4072 linhas de lucro de 74 companhias; exigido >= 80% do PESO em cada data (coberto: min 85.4%, mediana 96.0%); indicador normalizado (base 100), NAO e P/E em nivel -- ver METODOLOGIA.md secao 4",
-      "obs": 3896,
-      "inicio": "",
-      "fim": "",
-      "degradado": false
-    },
-    {
-      "nome": "pl_ibov_nivel",
-      "ok": true,
-      "detalhe": "P/L 12m 9.32x em 2026-12-16 (indice x redutor; cobertura 98.5% do peso); serie por papel 2011-04-04..2026-12-17, ultimo 9.41x; numerador por papel x B3: +0.01%",
-      "obs": 3719,
+      "detalhe": "31/76 ativos; cobertura por peso = 43.3%; 0 via codigo CVM, 0 via CNPJ, 31 via razao social",
+      "obs": 31,
       "inicio": "",
       "fim": "",
       "degradado": false
     }
   ],
   "avisos": [
-    "5 CNPJ(s) apontam para mais de um codigo CVM e foram RECUSADOS em vez de desempatados por criterio arbitrario."
+    "Cadastro de listadas da B3 indisponivel: a conciliacao cai para razao social, que e menos confiavel. https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetInitialCompanies/eyJsYW5ndWFnZSI6ICJwdC1iciIsICJwYWdlTnVtYmVyIjogMSwgInBhZ2VTaXplIjogMTAwfQ== indisponivel apos 3 tentativa",
+    "5 CNPJ(s) apontam para mais de um codigo CVM e foram RECUSADOS em vez de desempatados por criterio arbitrario.",
+    "SERIE DO IBOV SUPRIMIDA: cobertura de 43.3% do peso do indice, abaixo do minimo de 80%. Publicar um agregado que deixa de fora parte relevante do indice produziria um numero que nao e o do Ibovespa. Ver LIMITACOES.md, secao 3."
   ],
   "vigencias": [
     {
       "fonte": "eps_spx",
       "ultima_observacao": "2026-06-01",
       "vigente_ate": "2026-12-28",
-      "defasagem_dias": 199,
+      "defasagem_dias": 200,
       "vencida": false
     },
     {
       "fonte": "cape_shiller",
       "ultima_observacao": "2026-09-01",
       "vigente_ate": "2026-12-30",
-      "defasagem_dias": 107,
+      "defasagem_dias": 108,
       "vencida": false
     },
     {
       "fonte": "ust10",
-      "ultima_observacao": "2026-12-16",
-      "vigente_ate": "2026-12-26",
+      "ultima_observacao": "2026-12-17",
+      "vigente_ate": "2026-12-27",
       "defasagem_dias": 1,
       "vencida": false
     },
     {
       "fonte": "tips10",
-      "ultima_observacao": "2026-12-16",
-      "vigente_ate": "2026-12-26",
+      "ultima_observacao": "2026-12-17",
+      "vigente_ate": "2026-12-27",
       "defasagem_dias": 1,
       "vencida": false
     }
   ],
   "conciliacao": {
-    "por_codigo_cvm": 76,
+    "por_codigo_cvm": 0,
     "por_cnpj": 0,
-    "por_nome": 0,
-    "sem_correspondencia": [],
+    "por_nome": 31,
+    "sem_correspondencia": [
+      {
+        "codigo": "ASAI3",
+        "peso": 0.631
+      },
+      {
+        "codigo": "B3SA3",
+        "peso": 3.279
+      },
+      {
+        "codigo": "BBSE3",
+        "peso": 0.955
+      },
+      {
+        "codigo": "BBDC3",
+        "peso": 0.821
+      },
+      {
+        "codigo": "BBDC4",
+        "peso": 3.136
+      },
+      {
+        "codigo": "BBAS3",
+        "peso": 1.88
+      },
+      {
+        "codigo": "BRAV3",
+        "peso": 0.127
+      },
+      {
+        "codigo": "BPAC11",
+        "peso": 2.829
+      },
+      {
+        "codigo": "CXSE3",
+        "peso": 0.49
+      },
+      {
+        "codigo": "CEAB3",
+        "peso": 0.069
+      },
+      {
+        "codigo": "CMIG4",
+        "peso": 0.893
+      },
+      {
+        "codigo": "COGN3",
+        "peso": 0.148
+      },
+      {
+        "codigo": "CSMG3",
+        "peso": 1.027
+      },
+      {
+        "codigo": "CPLE3",
+        "peso": 1.936
+      },
+      {
+        "codigo": "CMIN3",
+        "peso": 0.343
+      },
+      {
+        "codigo": "CURY3",
+        "peso": 0.189
+      },
+      {
+        "codigo": "CYRE3",
+        "peso": 0.229
+      },
+      {
+        "codigo": "DIRR3",
+        "peso": 0.136
+      },
+      {
+        "codigo": "EGIE3",
+        "peso": 0.501
+      },
+      {
+        "codigo": "GOAU4",
+        "peso": 0.391
+      },
+      {
+        "codigo": "HAPV3",
+        "peso": 0.069
+      },
+      {
+        "codigo": "ISAE4",
+        "peso": 0.525
+      },
+      {
+        "codigo": "ITUB4",
+        "peso": 8.917
+      },
+      {
+        "codigo": "RENT3",
+        "peso": 1.217
+      },
+      {
+        "codigo": "MGLU3",
+        "peso": 0.149
+      },
+      {
+        "codigo": "MBRF3",
+        "peso": 0.601
+      },
+      {
+        "codigo": "MOTV3",
+        "peso": 0.684
+      },
+      {
+        "codigo": "MRVE3",
+        "peso": 0.084
+      },
+      {
+        "codigo": "MULT3",
+        "peso": 0.392
+      },
+      {
+        "codigo": "NATU3",
+        "peso": 0.148
+      },
+      {
+        "codigo": "PETR3",
+        "peso": 4.803
+      },
+      {
+        "codigo": "PETR4",
+        "peso": 7.711
+      },
+      {
+        "codigo": "RADL3",
+        "peso": 0.947
+      },
+      {
+        "codigo": "RDOR3",
+        "peso": 1.614
+      },
+      {
+        "codigo": "SBSP3",
+        "peso": 4.273
+      },
+      {
+        "codigo": "SANB11",
+        "peso": 0.401
+      },
+      {
+        "codigo": "CSNA3",
+        "peso": 0.085
+      },
+      {
+        "codigo": "SMFT3",
+        "peso": 0.494
+      },
+      {
+        "codigo": "TAEE11",
+        "peso": 0.371
+      },
+      {
+        "codigo": "VIVT3",
+        "peso": 1.087
+      },
+      {
+        "codigo": "TEND3",
+        "peso": 0.088
+      },
+      {
+        "codigo": "USIM5",
+        "peso": 0.104
+      },
+      {
+        "codigo": "VAMO3",
+        "peso": 0.061
+      },
+      {
+        "codigo": "VBBR3",
+        "peso": 1.719
+      },
+      {
+        "codigo": "YDUQ3",
+        "peso": 0.11
+      }
+    ],
     "trocas_de_cnpj": [],
     "cnpj_ambiguo": [
       {
@@ -186,14 +351,14 @@
         ]
       }
     ],
-    "cobertura_por_peso": 1.0,
-    "ativos": "76/76"
+    "cobertura_por_peso": 0.4334,
+    "ativos": "31/76"
   },
   "dfp_ausentes": [],
   "historico_longo": {
     "pe": {
-      "atual": 24.27,
-      "percentil": 91.3,
+      "atual": 24.76,
+      "percentil": 92.1,
       "mediana": 15.08,
       "media": 16.22,
       "p10": 9.21,
@@ -203,8 +368,8 @@
       "inicio": "1871-01-01",
       "fim": "2026-06-01",
       "n": 1866,
-      "acima_do_atual": 163,
-      "data_atual": "2026-12-17"
+      "acima_do_atual": 148,
+      "data_atual": "2026-12-18"
     },
     "cape": {
       "atual": 40.58,
@@ -219,11 +384,11 @@
       "fim": "2026-09-01",
       "n": 1749,
       "acima_do_atual": 20,
-      "data_atual": "2026-12-17"
+      "data_atual": "2026-12-18"
     },
     "premio_cape": {
-      "atual": -0.35,
-      "percentil": 0.7,
+      "atual": -0.4,
+      "percentil": 0.6,
       "mediana": 3.29,
       "media": 2.94,
       "p10": 0.77,
@@ -231,30 +396,13 @@
       "maximo": 5.64,
       "data_maximo": "2012-11-08",
       "inicio": "2010-01-04",
-      "fim": "2026-12-17",
-      "n": 4266,
-      "acima_do_atual": 4236,
-      "data_atual": "2026-12-17"
+      "fim": "2026-12-18",
+      "n": 4267,
+      "acima_do_atual": 4241,
+      "data_atual": "2026-12-18"
     }
   },
-  "pl_ibov": {
-    "pl": 9.3165,
-    "valor_carteira": 2275413991116.3135,
-    "valor_coberto": 2240964223290.812,
-    "lucro_coberto": 240535882340.8816,
-    "cobertura_pct": 98.486,
-    "data": "2026-12-16",
-    "data_carteira": "2026-12-17",
-    "indice": 163610.0,
-    "redutor": 13907548.38406157,
-    "serie_inicio": "2011-04-04",
-    "serie_fim": "2026-12-17",
-    "serie_ultimo": 9.408,
-    "papeis_sem_preco": [],
-    "checagem_numerador_pct": 0.01,
-    "excluidas": [],
-    "peso_excluido_pct": 0.0
-  },
+  "pl_ibov": {},
   "reparo_validade": {
     "eps_ttm": {
       "ultima_mudanca": "2026-06-01",
