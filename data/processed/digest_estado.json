@@ -9,17 +9,15 @@
     "precos_ibov": "ok",
     "composicao_ibov_b3": "ok",
     "lucros_cvm": "ok",
-    "cadastro_b3": "falha",
-    "conciliacao_ibov": "ok"
+    "cadastro_b3": "ok",
+    "conciliacao_ibov": "ok",
+    "pe_ibov": "ok",
+    "pl_ibov_nivel": "ok"
   },
   "vencidas": [],
   "faixa_spx": "intermediaria",
-  "faixa_ibov": "sem_dado",
+  "faixa_ibov": "intermediaria",
   "sinal_premio_cape": "negativo",
-  "series_vazias": [
-    "ibov_pl",
-    "ibov_pl_pct",
-    "ibov_val"
-  ],
-  "escrito_em_utc": "2026-12-18T17:25:02+00:00"
+  "series_vazias": [],
+  "escrito_em_utc": "2026-12-19T16:26:21+00:00"
 }
