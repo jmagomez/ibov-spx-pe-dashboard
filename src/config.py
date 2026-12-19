@@ -175,6 +175,30 @@ JUROS_CACHE_META = PROCESSED / "juros_cache_meta.json"
 # `tools/diagnostico.py` permite conferir.
 JUROS_JANELA_INCREMENTAL_DIAS = 45
 
+# --- Cache do cadastro de listadas da B3 ------------------------------------
+# A ponte codigo de negociacao -> CNPJ/codigo CVM e o unico ponto em que o
+# universo da B3 e o da CVM se tocam. Sem ela a conciliacao cai para razao
+# social, que casa menos.
+#
+# Em 18/12/2026 o endpoint de listadas deu ReadTimeout nas tres tentativas. A
+# conciliacao caiu de 76/76 para 31/76 -- 43,3% do peso do indice --, abaixo do
+# minimo de 80%, e a trava suprimiu a serie inteira do Ibovespa naquele dia.
+# Nos vinte pregoes anteriores a cobertura tinha sido 100%. Uma queda de um dia
+# em UM endpoint nao deveria apagar o lado do painel que da nome ao projeto.
+#
+# O cache guarda a ultima coleta real e e servido quando a fonte nao responde,
+# com o estagio marcado como DEGRADADO (nem ok, nem falhou).
+#
+# Por que um teto tao largo: esta tabela e quase estatica -- CNPJ de companhia
+# listada muda raramente, e codigo CVM praticamente nunca. O risco de servir
+# cache nao e numero errado, e sim nao conhecer um ticker que ENTROU no indice
+# depois da ultima coleta; e esse risco ja tem guarda propria, porque um ticker
+# desconhecido derruba a cobertura por peso e a trava de 80% age. Noventa dias
+# cobrem com folga qualquer indisponibilidade plausivel desse endpoint.
+CADASTRO_B3_CACHE = PROCESSED / "cadastro_b3_cache.csv"
+CADASTRO_B3_CACHE_META = PROCESSED / "cadastro_b3_cache_meta.json"
+MAX_STALE_DAYS_CADASTRO = 90
+
 # --- Faixa de plausibilidade do CAPE ---------------------------------------
 # O CAPE do S&P 500 oscilou entre ~5 (1920, 1982) e ~44 (2000) em toda a serie
 # de Shiller. Uma leitura fora de [3, 100] nao e um CAPE: e coluna errada.
