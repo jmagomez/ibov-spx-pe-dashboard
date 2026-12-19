@@ -39,7 +39,10 @@ dos juros) →
 Fontes, uma por módulo em `src/sources/`: `spdji` (LPA do S&P), `shiller`
 (CAPE e LPA mensal), `prices` (Stooq), `cvm` (DFP e ITR), `b3` (carteira e
 cadastro), `ativos`, `juros` (FRED). Cálculo puro em `src/metrics.py`,
-conciliação em `src/reconcile.py`, P/L em nível em `src/ibov_nivel.py`.
+conciliação em `src/reconcile.py`, P/L em nível em `src/ibov_nivel.py`. A safra
+do insumo de cada número publicado (qual lucro está no denominador, de quando
+e se veio de fonte substituta) sai de `src/safra.py`, lido pelo painel **e**
+pelo e-mail — o mapa cartão → fonte mora num lugar só, de propósito.
 
 ## Invariantes (não negociáveis)
 
@@ -47,8 +50,10 @@ conciliação em `src/reconcile.py`, P/L em nível em `src/ibov_nivel.py`.
    não derruba os demais: ele é registrado em `status.json` e aparece no painel
    de diagnóstico. `tools/gate.py` só reprova a execução quando **nenhuma**
    fonte respondeu — aí o silêncio enganaria. Estágio tem **três** estados:
-   `ok`, `degradado` (`ok=True, degradado=True`: a fonte caiu e o número veio de
-   cache de coleta real, dentro do teto de validade) e falha. Quem lê
+   `ok`, `degradado` (`ok=True, degradado=True`: há número, mas não pelo caminho
+   pretendido — cache de coleta real dentro do teto de validade, ou **fonte
+   substituta**, como o LPA da planilha de Shiller quando a S&P DJI não
+   responde) e falha. Quem lê
    `status.json` (render, digest, summary) mostra os três; tratar `degradado`
    como `ok` esconde a falha, e como falha diz que o número sumiu.
 2. **Nenhum número sem fonte.** `src/sources/http.py` levanta exceção quando a
@@ -59,6 +64,12 @@ conciliação em `src/reconcile.py`, P/L em nível em `src/ibov_nivel.py`.
    (nunca o resultado de um `ffill`) e **não estende a validade** — a série
    servida dele passa pelo mesmo `MAX_STALE_DAYS_*`, e o uso é anunciado em
    `status.avisos` com a data da coleta.
+   **Todo número publicado declara a safra do insumo que o sustenta.** Razão é
+   preço sobre lucro: o numerador é diário, o denominador não. A data grande do
+   cartão é a do preço; a linha de baixo, a do LPA, do CAPE ou do lucro da CVM,
+   com a idade em dias e a marca de fonte substituta. Não há limiar novo aqui —
+   `MAX_STALE_DAYS_*` segue sendo o único critério de *vencido*; inventar um
+   segundo limiar seria inventar número. O que não se admite é o silêncio.
 3. **Série com lastro insuficiente é suprimida, não publicada com ressalva.**
    `COBERTURA_MINIMA_IBOV = 0.80`, medida em **peso** da carteira e não em
    contagem de companhias, e verificada data a data. Uma companhia de 0,06% não
@@ -140,6 +151,18 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   quase estática, e o risco de servi-la velha não é número errado — é não conhecer um ticker
   que **entrou** no índice depois da última coleta, risco que a própria cobertura por peso já
   denuncia.
+- **Idade zero num número que tem lucro de seis meses atrás.** Em 18/12/2026 o
+  cartão do P/E do S&P 500 mostrava `24,76` sob "Situação atual", data do pregão
+  anterior e idade **0** — com LPA de **01/06/2026**, 200 dias, no denominador,
+  porque a S&P DJI não respondia e a planilha de Shiller (coluna E, LPA 12m
+  interpolado do trimestral) assumiu. Nada violava trava nenhuma: o teto é de
+  210 dias, e o 2T26 era mesmo o último trimestre fechado. O defeito era de
+  leitura. A idade da série de uma razão mede o numerador; quem quiser saber a
+  idade do número precisa da safra do denominador (`src/safra.py`).
+- **Cache da CVM servido como `ok` limpo.** O estágio `lucros_cvm` montava o
+  aviso de cache e mesmo assim não marcava `degradado` — o painel mostrava
+  pastilha verde para número vindo de coleta antiga. Corrigido junto com o item
+  acima; os três estados só valem se forem escritos.
 - **"O último ano que deu certo" não é "o ano corrente".** O fallback do Tesouro
   checava `partes[-1]`, que é o último CSV que respondeu — pode ser 2019. A
   checagem certa é se o ano corrente veio (`_via_treasury`).
