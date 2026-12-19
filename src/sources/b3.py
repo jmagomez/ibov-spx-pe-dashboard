@@ -9,12 +9,14 @@ vies em vez de disfarca-lo.
 from __future__ import annotations
 
 import base64
+import datetime as dt
 import json
 import logging
 
 import pandas as pd
 
-from ..config import B3_INDEX_PORTFOLIO, B3_LISTED_COMPANIES
+from ..config import (B3_INDEX_PORTFOLIO, B3_LISTED_COMPANIES, CADASTRO_B3_CACHE,
+                      CADASTRO_B3_CACHE_META, MAX_STALE_DAYS_CADASTRO)
 from .http import SourceUnavailable, get
 
 log = logging.getLogger(__name__)
@@ -217,3 +219,74 @@ def fetch_empresas_listadas() -> pd.DataFrame:
              len(out), len(df), total_informado, pagina - 1, total_paginas,
              col_raiz, col_cnpj, col_cd)
     return out
+
+
+# --- Cache do cadastro de listadas ------------------------------------------
+#
+# Mesmo padrao do cache dos juros: guarda a ULTIMA COLETA REAL e e servido
+# quando a fonte nao responde. Ver o porque em src/config.py, bloco
+# CADASTRO_B3_CACHE -- em resumo, um ReadTimeout de um dia em 18/12/2026
+# derrubou a cobertura para 43% e suprimiu a serie inteira do Ibovespa.
+#
+# O cache nao mascara a falha: quem o usa marca o estagio como degradado.
+
+
+def salvar_cadastro_cache(empresas: pd.DataFrame) -> None:
+    """Grava a coleta boa. Tabela vazia nao vira cache."""
+    if empresas is None or empresas.empty:
+        return
+    CADASTRO_B3_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    empresas.to_csv(CADASTRO_B3_CACHE, index=False)
+    meta = {
+        "coletado_em_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "registros": int(len(empresas)),
+    }
+    CADASTRO_B3_CACHE_META.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n",
+                                      encoding="utf-8")
+
+
+def carregar_cadastro_cache() -> tuple[pd.DataFrame, dict]:
+    """(cadastro, metadados) da ultima coleta real, ou (vazio, {}).
+
+    Cache ilegivel, sem data de coleta ou mais velho que
+    MAX_STALE_DAYS_CADASTRO e tratado como AUSENTE: melhor cair para razao
+    social, que o painel ja sabe reportar, do que casar por uma ponte cuja
+    idade ninguem consegue afirmar.
+    """
+    if not CADASTRO_B3_CACHE.exists():
+        return pd.DataFrame(), {}
+    try:
+        df = pd.read_csv(CADASTRO_B3_CACHE, dtype=str)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("cache do cadastro ilegivel, ignorado: %s", exc)
+        return pd.DataFrame(), {}
+    if df.empty:
+        return pd.DataFrame(), {}
+    meta: dict = {}
+    if CADASTRO_B3_CACHE_META.exists():
+        try:
+            meta = json.loads(CADASTRO_B3_CACHE_META.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            meta = {}
+    idade = idade_do_cache(meta)
+    if idade is None or idade > MAX_STALE_DAYS_CADASTRO:
+        log.warning("cache do cadastro descartado (idade=%s dias, teto=%d)",
+                    idade, MAX_STALE_DAYS_CADASTRO)
+        return pd.DataFrame(), {}
+    meta["idade_dias"] = idade
+    return df, meta
+
+
+def idade_do_cache(meta: dict, agora: dt.datetime | None = None) -> int | None:
+    """Dias corridos desde a coleta gravada no meta, ou None se ilegivel."""
+    bruto = (meta or {}).get("coletado_em_utc")
+    if not bruto:
+        return None
+    try:
+        quando = dt.datetime.fromisoformat(str(bruto))
+    except ValueError:
+        return None
+    if quando.tzinfo is None:
+        quando = quando.replace(tzinfo=dt.timezone.utc)
+    agora = agora or dt.datetime.now(dt.timezone.utc)
+    return max(0, (agora - quando).days)
