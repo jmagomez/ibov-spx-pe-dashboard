@@ -161,11 +161,27 @@ def build_spx(status: Status) -> pd.DataFrame:
             _registrar_vigencia(status, "eps_spx", eps_m, 0,
                                 MAX_STALE_DAYS_EPS_MENSAL, out.index)
             st.ok, st.obs = True, int(out["eps_ttm"].notna().sum())
+            # Fonte SUBSTITUTA, nao fonte equivalente: a coluna E da planilha
+            # Shiller e LPA de 12 meses interpolado a partir do trimestral, com
+            # defasagem maior que a da propria administradora do indice. O
+            # estagio sai "ok" porque ha numero, mas nao sai limpo -- senao o
+            # painel afirma, sem ressalva, um P/E construido sobre o substituto.
+            # E o erro da fonte primaria sobrevive: ele era so log.warning, e
+            # quem lia o diagnostico via "S&P DJI indisponivel" sem saber por
+            # que -- timeout, 404 e mudanca de layout da planilha sao problemas
+            # com vidas uteis muito diferentes.
+            st.degradado = True
             espelho = str(eps_m.attrs.get("espelho", ""))[-60:]
-            st.detalhe = ("fonte: planilha Shiller (coluna E, LPA 12m mensal) -- "
-                          "S&P DJI indisponivel"
+            st.detalhe = ("fonte SUBSTITUTA: planilha Shiller (coluna E, LPA 12m mensal, "
+                          "interpolado do trimestral) -- a primaria, S&P DJI, nao respondeu"
                           + (f"; espelho: ...{espelho}" if espelho else "")
-                          + f"; dado ate {eps_m.index.max().date()}")
+                          + f"; dado ate {eps_m.index.max().date()}"
+                          + f" | {erros_eps[0]}")
+            status.avisos.append(
+                "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA "
+                f"12m interpolado do trimestral, dado ate {eps_m.index.max().date()}): a "
+                f"fonte primaria (S&P Dow Jones Indices) nao respondeu -- {erros_eps[0]}. "
+                "O P/E publicado e o P/E desse LPA, nao o da administradora do indice.")
         except Exception as exc2:  # noqa: BLE001
             erros_eps.append(f"shiller: {str(exc2)[:150]}")
             st.detalhe = " | ".join(erros_eps)
@@ -390,6 +406,13 @@ def build_ibov(status: Status):
         cvm.salvar_acoes(acoes)
         lucros = pd.concat([dfp, itr], ignore_index=True) if not itr.empty else dfp
         st.ok, st.obs = True, len(lucros)
+        # inicio/fim em campo proprio, e nao so dentro do texto do detalhe: a
+        # safra do lucro que entra no P/L do Ibovespa e lida daqui pelo painel
+        # e pelo e-mail. Extrair data de uma frase seria combinar dois modulos
+        # por uma string de diagnostico -- o tipo de acoplamento que quebra em
+        # silencio no dia em que a frase muda.
+        st.inicio = str(lucros["data_fim"].min().date())
+        st.fim = str(lucros["data_fim"].max().date())
         ausentes = list(dfp.attrs.get("anos_ausentes", []))
         outras = list(dfp.attrs.get("anos_falhos", []))
         st.detalhe = (f"DFP {dfp['data_fim'].min().date()}..{dfp['data_fim'].max().date()}"
@@ -421,6 +444,9 @@ def build_ibov(status: Status):
             lucros = cache
             acoes = cvm.carregar_acoes()
             st.ok, st.obs = True, len(cache)
+            st.degradado = True
+            st.inicio = str(meta.get("data_fim_min", "") or "")
+            st.fim = str(meta.get("data_fim_max", "") or "")
             idade = meta.get("idade_dias", "?")
             st.detalhe = (f"CACHE de {meta.get('coletado_em_utc', '?')} ({idade} dias); "
                           f"{meta.get('data_fim_min', '?')}..{meta.get('data_fim_max', '?')}. "
