@@ -82,11 +82,11 @@ Isso é aplicado em três camadas:
   trimestres completos; `pe_ratio` devolve `NaN` quando o lucro agregado é ≤ 0);
 - `src/build.py` aplica o portão de cobertura e suprime a série do Ibovespa abaixo do limite.
 
-**Cache não é exceção a essa regra — e por isso tem duas condições.** Para a CVM e para os
+**Cache não é exceção a essa regra — e por isso tem duas condições.** Para a CVM, para os
 juros, o pipeline guarda em `data/processed/` as observações **reais** da última coleta que
 funcionou. Quando a fonte não responde, ele usa esse cache e **anuncia**: o estágio aparece como
 *degradado (cache)* no painel e no e-mail, com a data da coleta e o erro da fonte. As condições:
-o cache só contém número que veio da fonte (nada de `ffill` gravado), e ele **não estende a
+o cache só contém dado que veio da fonte (nada de `ffill` gravado), e ele **não estende a
 validade** — os juros servidos do cache passam pelo mesmo teto de 10 dias corridos e somem do
 painel se a fonte ficar fora mais que isso. "Último valor travado" seria repetir o número sem
 prazo e sem aviso; o cache tem prazo e aviso.
@@ -112,7 +112,8 @@ src/
     spdji.py           LPA trimestral do S&P 500 (S&P Dow Jones Indices)
     shiller.py         CAPE e LPA 12m (Robert Shiller, Yale) — escolhe o espelho
                        com o dado mais recente, não o primeiro que responder
-    b3.py              composição vigente do Ibovespa (B3)
+    b3.py              composição vigente do Ibovespa (B3) e cadastro de listadas
+                       (ponte código → CNPJ), com cache de 90 dias
     juros.py           Treasury e TIPS de 10 anos (Tesouro dos EUA, com o FRED de reserva),
                        coleta incremental e cache por série
     ativos.py          preco de cada papel da carteira do Ibovespa (yfinance)
@@ -128,6 +129,7 @@ tests/
   test_metrics.py      funções de cálculo
   test_espelho_shiller.py  escolha de espelho da ie_data — trava o defeito de 2024
   test_digest.py       o resumo diário não publica número vencido como se fosse do dia
+  test_cadastro_cache.py  o cadastro da B3 fora do ar vira degradado, não série suprimida
   test_ltm_trimestral.py  lucro de 12 meses do ITR com o 4T derivado da DFP
   test_leitura.py      crescimento do lucro, história longa, juros
   test_juros_resiliente.py  queda das duas fontes de juros (02-03/12/2026): cache, coleta
