@@ -54,7 +54,7 @@ conciliação em `src/reconcile.py`, P/L em nível em `src/ibov_nivel.py`.
 2. **Nenhum número sem fonte.** `src/sources/http.py` levanta exceção quando a
    fonte não responde. Não há default, média, interpolação de lucro nem último
    valor conhecido travado. Gráfico vazio com a razão escrita é resultado
-   aceitável. Cache (CVM, juros) é permitido sob duas condições, sem as quais
+   aceitável. Cache (CVM, juros, cadastro da B3) é permitido sob duas condições, sem as quais
    ele vira "último valor travado": só guarda observação que veio da fonte
    (nunca o resultado de um `ffill`) e **não estende a validade** — a série
    servida dele passa pelo mesmo `MAX_STALE_DAYS_*`, e o uso é anunciado em
@@ -131,6 +131,15 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   `dict comprehension`, não grave no cache a série já projetada em pregões
   (`step_to_daily` faz `ffill`) e não tire o `1/CAPE` de fora do estágio: ele
   não depende de juro.
+- **Um endpoint fora do ar apagou a metade brasileira do painel.** Em 18/12/2026 o cadastro
+  de listadas da B3 deu `ReadTimeout` nas três tentativas. Sem a ponte código → CNPJ a
+  conciliação caiu para razão social, casou **31 de 76** ativos (43,3% do peso), e a trava de
+  80% suprimiu a série inteira do Ibovespa — nos vinte pregões anteriores a cobertura tinha
+  sido 100%. Hoje há cache (`CADASTRO_B3_CACHE`, teto `MAX_STALE_DAYS_CADASTRO`) e o estágio
+  sai como **degradado**, não como falha. O teto é largo (90 dias) de propósito: essa tabela é
+  quase estática, e o risco de servi-la velha não é número errado — é não conhecer um ticker
+  que **entrou** no índice depois da última coleta, risco que a própria cobertura por peso já
+  denuncia.
 - **"O último ano que deu certo" não é "o ano corrente".** O fallback do Tesouro
   checava `partes[-1]`, que é o último CSV que respondeu — pode ser 2019. A
   checagem certa é se o ano corrente veio (`_via_treasury`).
