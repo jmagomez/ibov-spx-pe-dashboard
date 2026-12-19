@@ -446,12 +446,30 @@ def build_ibov(status: Status):
         empresas = b3.fetch_empresas_listadas()
         st.ok, st.obs = True, len(empresas)
         st.detalhe = "ponte codigo de negociacao -> CNPJ"
+        b3.salvar_cadastro_cache(empresas)
     except Exception as exc:  # noqa: BLE001
-        st.detalhe = str(exc)[:400]
-        status.avisos.append(
-            f"Cadastro de listadas da B3 indisponivel: a conciliacao cai para razao "
-            f"social, que e menos confiavel. {str(exc)[:200]}")
-        log.error("cadastro_b3 falhou: %s", str(exc)[:300])
+        # A fonte caiu. Antes de cair para razao social -- que casou 31 de 76
+        # ativos em 18/12/2026 e suprimiu a serie inteira do Ibovespa --, tenta
+        # a ultima coleta real. Ver src/config.py, bloco CADASTRO_B3_CACHE.
+        empresas, meta_cache = b3.carregar_cadastro_cache()
+        if not empresas.empty:
+            st.ok, st.obs, st.degradado = True, len(empresas), True
+            st.detalhe = (f"CACHE de {meta_cache.get('coletado_em_utc', '?')} "
+                          f"({meta_cache.get('idade_dias', '?')} dias); fonte indisponivel: "
+                          f"{str(exc)[:200]}")
+            status.avisos.append(
+                f"Cadastro de listadas da B3 indisponivel: a conciliacao usou a ultima "
+                f"coleta real, de {meta_cache.get('idade_dias', '?')} dia(s) atras. Um "
+                f"ticker que tenha entrado no indice depois disso nao sera reconhecido "
+                f"-- e a cobertura por peso, abaixo, mostra o efeito.")
+            log.warning("cadastro_b3 servido de cache: %s", st.detalhe[:200])
+        else:
+            st.detalhe = str(exc)[:400]
+            status.avisos.append(
+                f"Cadastro de listadas da B3 indisponivel e sem cache utilizavel: a "
+                f"conciliacao cai para razao social, que e menos confiavel. "
+                f"{str(exc)[:200]}")
+            log.error("cadastro_b3 falhou: %s", str(exc)[:300])
     status.add(st)
 
     st = Stage("conciliacao_ibov")
