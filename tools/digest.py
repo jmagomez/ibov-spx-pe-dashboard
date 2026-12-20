@@ -31,6 +31,10 @@ from datetime import datetime, timezone
 import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.safra import insumo_do_cartao, safras  # noqa: E402
+
 PROCESSED = ROOT / "data" / "processed"
 ESTADO = PROCESSED / "digest_estado.json"
 
@@ -134,10 +138,15 @@ def coletar(spx: pd.DataFrame, ibov: pd.DataFrame, status: dict) -> dict:
     }
     estagios = {e["nome"]: estado_do_estagio(e) for e in status.get("estagios", [])}
     vencidas = sorted(v["fonte"] for v in status.get("vigencias", []) if v.get("vencida"))
+    # Safra do insumo: a data grande de cada linha e a do preco. Sem esta, o
+    # e-mail repete todo dia um P/E "de hoje" com lucro de meses atras.
+    por_fonte = safras(status, referencia)
+    insumos = {k: insumo_do_cartao(k, por_fonte) for k in metricas}
     return {
         "referencia": referencia.strftime("%d/%m/%Y") if referencia is not None else "-",
         "referencia_iso": referencia.strftime("%Y-%m-%d") if referencia is not None else "",
         "metricas": metricas,
+        "insumos": {k: v for k, v in insumos.items() if v},
         "estagios": estagios,
         "vencidas": vencidas,
         "avisos": list(status.get("avisos", [])),
@@ -314,13 +323,17 @@ def texto(d: dict, muds: list[str]) -> str:
     else:
         L += ["Nada mudou de estado desde a execucao anterior.", ""]
     L.append("NUMEROS")
-    for _, (rotulo, suf, m) in d["metricas"].items():
+    for chave, (rotulo, suf, m) in d["metricas"].items():
         if not m:
             L.append(f"  {rotulo}: indisponivel (fonte nao retornou dado)")
             continue
         marca = f"  [sem atualizacao ha {m['idade_dias']} dias]" if m["vencido"] else ""
         L.append(f"  {rotulo}: {_num(m['valor'])}{suf}  "
                  f"vs anterior {_linha_delta(m)}  (em {m['data']}){marca}")
+        ins = (d.get("insumos") or {}).get(chave)
+        if ins:
+            L.append(f"      {ins['rotulo']}: {ins['data']} ({ins['idade_dias']} dias)"
+                     + ("  [fonte substituta]" if ins.get("degradada") else ""))
     L += [""] + historia_longa_linhas(d)
     falhos = [n for n, e in d["estagios"].items() if _normalizar_estado(e) == FALHA]
     degradados = [n for n, e in d["estagios"].items() if _normalizar_estado(e) == DEGRADADO]
@@ -328,7 +341,8 @@ def texto(d: dict, muds: list[str]) -> str:
     if falhos:
         L.append("  falharam: " + ", ".join(falhos))
     if degradados:
-        L.append("  degradados (servidos de cache, ver avisos): " + ", ".join(degradados))
+        L.append("  degradados (cache ou fonte substituta, ver avisos): "
+                 + ", ".join(degradados))
     if d["avisos"]:
         L += ["", "AVISOS DO PIPELINE"]
         L += [f"  - {a}" for a in d["avisos"]]
@@ -346,7 +360,7 @@ _CSS_TD = "padding:7px 10px;border-bottom:1px solid #DCE6EB;font-size:14px"
 def html(d: dict, muds: list[str]) -> str:
     """Corpo do e-mail. Estilo inline: cliente de e-mail nao aplica <style>."""
     linhas = []
-    for _, (rotulo, suf, m) in d["metricas"].items():
+    for chave, (rotulo, suf, m) in d["metricas"].items():
         if not m:
             linhas.append(
                 f'<tr><td style="{_CSS_TD}">{rotulo}</td>'
@@ -358,6 +372,17 @@ def html(d: dict, muds: list[str]) -> str:
                                                        else "#6E8087")
         obs = (f'<span style="color:#8A5A12">sem atualizacao ha {m["idade_dias"]} dias</span>'
                if m["vencido"] else f'em {m["data"]}')
+        # A idade do insumo vai na MESMA celula da data, e nao numa coluna
+        # nova: coluna extra em e-mail quebra no telefone, e o que importa e
+        # que as duas datas -- a do preco e a do lucro -- sejam lidas juntas.
+        ins = (d.get("insumos") or {}).get(chave)
+        if ins:
+            obs += (f'<br><span style="color:#6E8087">{ins["rotulo"]}: {ins["data"]} '
+                    f'&middot; {ins["idade_dias"]} dia'
+                    + ("" if ins["idade_dias"] == 1 else "s")
+                    + ('<br><span style="color:#8A5A12">fonte substituta</span>'
+                       if ins.get("degradada") else "")
+                    + '</span>')
         linhas.append(
             f'<tr><td style="{_CSS_TD}">{rotulo}</td>'
             f'<td style="{_CSS_TD};text-align:right;font-weight:700;font-size:16px">'
@@ -382,7 +407,7 @@ def html(d: dict, muds: list[str]) -> str:
     coleta = (f'{len(d["estagios"]) - len(falhos)}/{len(d["estagios"])} estagios ok'
               + (f' &middot; <b style="color:#B4442E">falharam: {", ".join(falhos)}</b>'
                  if falhos else "")
-              + (f' &middot; <b style="color:#8A5A12">degradados (cache): {", ".join(degradados)}</b>'
+              + (f' &middot; <b style="color:#8A5A12">degradados (cache/fonte substituta): {", ".join(degradados)}</b>'
                  if degradados else ""))
     avisos = ""
     if d["avisos"]:

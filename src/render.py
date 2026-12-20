@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from .config import DOCS, PROCESSED, RAW_BASE
+from .safra import insumo_do_cartao, safras
 
 log = logging.getLogger("render")
 
@@ -121,6 +122,8 @@ def main() -> int:
             "vencido": idade > 7,
         }
 
+    safras_por_fonte = safras(status, ultimo_pregao)
+
     cartoes = {
         "spx_pe": _ult(spx, "pe"),
         "spx_cape": _ult(spx, "cape"),
@@ -142,6 +145,15 @@ def main() -> int:
         cartoes["ibov_pl"] = {"data": d.strftime("%d/%m/%Y"), "valor": round(pl["pl"], 2),
                               "delta": None, "delta_pct": None, "idade_dias": 0,
                               "vencido": False}
+
+    # A safra do insumo e anexada DEPOIS que os cartoes existem, para valer
+    # inclusive para o P/L do Ibovespa vindo do redutor (bloco acima).
+    for chave, cartao in cartoes.items():
+        if cartao is None:
+            continue
+        ins = insumo_do_cartao(chave, safras_por_fonte)
+        if ins:
+            cartao["insumo"] = ins
 
     emp_path = PROCESSED / "ibov_pl_empresas.csv"
     pl_emp = []
@@ -216,6 +228,10 @@ h2{font-size:18px;margin:34px 0 12px;color:var(--navy2)}
 /* Valor sem lastro recente nao pode ter a mesma aparencia de valor de hoje. */
 .card.stale{border-color:var(--gold);background:#FDF9F2}
 .card.stale .val{color:var(--gray)}
+.card .insumo{font-size:11.5px;color:var(--gray);margin-top:3px;border-top:1px dotted var(--line);
+  padding-top:4px}
+.card .insumo b{color:var(--deep);font-weight:600}
+.card .insumo .subst{color:#8A5A12;font-weight:600}
 .card .stale-tag{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:11px;
   background:#F6E7CE;color:#8A5A12;font-size:11px;font-weight:600}
 .chartbox{border:1px solid var(--line);border-radius:6px;padding:16px;margin:14px 0;background:#fff}
@@ -262,6 +278,12 @@ code{background:var(--tint);padding:1px 5px;border-radius:3px;font-size:12.5px}
 </div>
 
 <h2>Situacao atual</h2>
+<p class="sub">A data em cinza, sob cada numero, e a do ultimo ponto da serie -- na pratica, a do
+  <i>preco</i>. A linha de baixo diz de quando e o <i>insumo</i> que esta no denominador: o LPA de
+  12 meses, o lucro medio de 10 anos do CAPE ou o lucro da CVM. As duas datas raramente coincidem,
+  e essa distancia nao e defeito -- lucro e trimestral e chega com atraso regulatorio. O que seria
+  defeito e nao dizer. Quando o insumo passa do teto de validade da fonte, o cartao e marcado; ate
+  la, a leitura e de quem le.</p>
 <div class="cards" id="cards"></div>
 
 <h2>S&amp;P 500 - P/E em nivel</h2>
@@ -517,6 +539,17 @@ function aviso_cartao(k, v){
     return 'lucro rende menos que o titulo real sem risco';
   return '';
 }
+// A data grande do cartao e a do ULTIMO PONTO DA SERIE -- isto e, do preco.
+// Esta linha diz de quando e o lucro que esta no denominador. Sem ela, um P/E
+// calculado com LPA de junho se apresenta como numero de dezembro.
+function insumoHtml(v){
+  const i = v.insumo;
+  if (!i) return '';
+  return '<div class="insumo">' + i.rotulo + ': <b>' + i.data + '</b> &middot; ' +
+    i.idade_dias + ' dia' + (i.idade_dias === 1 ? '' : 's') +
+    (i.degradada ? ' &middot; <span class="subst">fonte substituta</span>' : '') +
+    '</div>';
+}
 function deltaHtml(v){
   if (v.delta === null || v.delta === undefined) return '';
   const cls = v.delta > 0 ? 'up' : (v.delta < 0 ? 'down' : 'flat');
@@ -541,6 +574,7 @@ document.getElementById('cards').innerHTML = defs.map(function(d){
     '<div class="val">'+v.valor+suf+deltaHtml(v)+'</div>' +
     '<div class="dt">em '+v.data+' &middot; vs. anterior</div>' +
     (v.vencido ? '<div class="stale-tag">sem atualizacao ha '+v.idade_dias+' dias</div>' : '') +
+    insumoHtml(v) +
     (aviso_cartao(k, v) ? '<div class="stale-tag">'+aviso_cartao(k, v)+'</div>' : '') +
     '</div>';
 }).join('');
@@ -616,7 +650,7 @@ const tb = document.querySelector('#t-status tbody');
     // Tres estados: "degradado" = fonte fora, numero vindo de cache de coleta
     // real anterior, dentro do teto de validade. Ver tools/digest.py.
     '<td><span class="pill '+(!e.ok?'fail':(e.degradado?'warn':'ok'))+'">'+
-      (!e.ok?'falhou':(e.degradado?'degradado (cache)':'ok'))+'</span></td>' +
+      (!e.ok?'falhou':(e.degradado?'degradado':'ok'))+'</span></td>' +
     '<td class="num">'+(e.obs||0)+'</td>' +
     '<td>'+((e.inicio||e.fim) ? (e.inicio||'?')+' -> '+(e.fim||'?') : '-')+'</td>' +
     '<td style="font-size:12px;color:var(--gray)">'+(e.detalhe||'')+'</td>';

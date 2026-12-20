@@ -91,6 +91,15 @@ validade** — os juros servidos do cache passam pelo mesmo teto de 10 dias corr
 painel se a fonte ficar fora mais que isso. "Último valor travado" seria repetir o número sem
 prazo e sem aviso; o cache tem prazo e aviso.
 
+**A data do número e a data do lucro são coisas diferentes, e o painel diz as duas.** Um P/E é
+preço sobre lucro: o preço é de ontem, o lucro é trimestral e chega com atraso regulatório. Em
+18/12/2026 o cartão do P/E do S&P 500 trazia `24,76`, data do pregão anterior, idade zero — com LPA
+de 01/06/2026, 200 dias, no denominador. Nenhuma trava tinha sido violada (o teto da planilha de
+Shiller é de 210 dias, e o 2T26 era mesmo o último trimestre fechado publicado); faltava dizer. Hoje
+cada cartão e cada linha do e-mail declaram a safra do insumo — data, idade em dias e, quando a
+fonte primária não respondeu, a marca *fonte substituta*. Não há limiar novo: o teto de validade
+continua sendo o único critério de "vencido".
+
 Além disso, a planilha da S&P DJI contém trimestres **futuros com estimativa de consenso**.
 O coletor os remove explicitamente: misturar projeção em série histórica é exatamente o tipo
 de contaminação que o projeto existe para evitar.
@@ -105,6 +114,7 @@ src/
   metrics.py           funções puras de cálculo — sem I/O, 100% testáveis offline
   build.py             orquestração, portões de cobertura, diagnóstico
   ibov_nivel.py        P/L do Ibovespa em nível: fração de cada companhia, units, redutor
+  safra.py             de quando é o insumo de cada número (qual lucro está no denominador)
   render.py            geração do docs/index.html
   sources/
     http.py            camada HTTP única, com retry e falha explícita
@@ -130,6 +140,7 @@ tests/
   test_espelho_shiller.py  escolha de espelho da ie_data — trava o defeito de 2024
   test_digest.py       o resumo diário não publica número vencido como se fosse do dia
   test_cadastro_cache.py  o cadastro da B3 fora do ar vira degradado, não série suprimida
+  test_safra.py        o cartão declara a safra do lucro, não só a do preço
   test_ltm_trimestral.py  lucro de 12 meses do ITR com o 4T derivado da DFP
   test_leitura.py      crescimento do lucro, história longa, juros
   test_juros_resiliente.py  queda das duas fontes de juros (02-03/12/2026): cache, coleta

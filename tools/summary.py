@@ -29,7 +29,8 @@ def main() -> int:
                        if (e.get("inicio") or e.get("fim")) else "-")
             det = (e.get("detalhe") or "").replace("|", "\\|")[:180]
             situacao = ("**FALHOU**" if not e.get("ok")
-                        else ("ok (**degradado: cache**)" if e.get("degradado") else "ok"))
+                        else ("ok (**degradado**: cache ou fonte substituta)"
+                              if e.get("degradado") else "ok"))
             out.append(f"| `{e['nome']}` | {situacao} "
                        f"| {e.get('obs', 0)} | {periodo} | {det} |")
         for a in s.get("avisos", []):
