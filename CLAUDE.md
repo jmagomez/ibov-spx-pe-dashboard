@@ -92,8 +92,9 @@ python -m src.build                # coleta (rede; demora, a CVM é o estágio l
 python tools/reparar_validade.py   # idempotente
 python -m src.render               # gera docs/index.html
 python tools/digest.py             # resumo do dia
-python tools/diagnostico.py        # ponto de entrada; hoje roda o de juros. Não corrige nada
+python tools/diagnostico.py        # ponto de entrada; roda juros e S&P DJI. Não corrige nada
 python tools/diagnostico_juros.py  # onde Tesouro/FRED quebram, nos timeouts de produção
+python tools/diagnostico_spdji.py  # rede x bloqueio de WAF x layout, na planilha da S&P DJI
 ```
 
 `tools/diagnostico.py` existe para que a correção seguinte seja informada, e
@@ -151,6 +152,12 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   quase estática, e o risco de servi-la velha não é número errado — é não conhecer um ticker
   que **entrou** no índice depois da última coleta, risco que a própria cobertura por peso já
   denuncia.
+- **"Indisponível" não é diagnóstico.** A S&P DJI, fonte **primária** do LPA do
+  S&P 500, não responde desde pelo menos 16/12/2026, e o painel vem publicando o
+  P/E sobre o LPA da substituta. A mesma frase cabe em três causas com correções
+  opostas: rede, bloqueio de WAF (HTML com HTTP 200 — `raise_for_status()` não
+  pega) e mudança de layout da planilha. `tools/diagnostico_spdji.py` separa as
+  três, inclusive mostrando o início do corpo quando o que chegou não é um zip.
 - **Idade zero num número que tem lucro de seis meses atrás.** Em 18/12/2026 o
   cartão do P/E do S&P 500 mostrava `24,76` sob "Situação atual", data do pregão
   anterior e idade **0** — com LPA de **01/06/2026**, 200 dias, no denominador,
