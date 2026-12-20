@@ -2,7 +2,7 @@
   "referencia_iso": "2026-12-18",
   "estagios": {
     "precos_spx": "ok",
-    "eps_spx": "ok",
+    "eps_spx": "degradado",
     "cape_shiller": "ok",
     "juros_fred": "ok",
     "historia_longa_shiller": "ok",
@@ -19,5 +19,5 @@
   "faixa_ibov": "intermediaria",
   "sinal_premio_cape": "negativo",
   "series_vazias": [],
-  "escrito_em_utc": "2026-12-19T16:29:45+00:00"
+  "escrito_em_utc": "2026-12-20T18:08:29+00:00"
 }

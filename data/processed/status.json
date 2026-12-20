@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-12-19T16:29:02+00:00",
+  "gerado_em_utc": "2026-12-20T18:07:31+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
@@ -13,11 +13,11 @@
     {
       "nome": "eps_spx",
       "ok": true,
-      "detalhe": "fonte: planilha Shiller (coluna E, LPA 12m mensal) -- S&P DJI indisponivel; espelho: ...3/downloads/70fec4f5-727f-4e53-b5f1-179af109c5fa/ie_data.xls; dado ate 2026-06-01",
+      "detalhe": "fonte SUBSTITUTA: planilha Shiller (coluna E, LPA 12m mensal, interpolado do trimestral) -- a primaria, S&P DJI, nao respondeu; espelho: ...3/downloads/70fec4f5-727f-4e53-b5f1-179af109c5fa/ie_data.xls; dado ate 2026-06-01 | spdji: https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-eps-est.xlsx indisponivel apos 3 tentativas: HTTPError: 403 Client Error: Forbi",
       "obs": 4267,
       "inicio": "",
       "fim": "",
-      "degradado": false
+      "degradado": true
     },
     {
       "nome": "cape_shiller",
@@ -68,9 +68,9 @@
       "nome": "lucros_cvm",
       "ok": true,
       "detalhe": "DFP 2010-12-31..2026-06-30 | ITR 2011-03-31..2026-09-30",
-      "obs": 24388,
-      "inicio": "",
-      "fim": "",
+      "obs": 24395,
+      "inicio": "2010-12-31",
+      "fim": "2026-09-30",
       "degradado": false
     },
     {
@@ -111,7 +111,8 @@
     }
   ],
   "avisos": [
-    "5 CNPJ(s) apontam para mais de um codigo CVM e foram RECUSADOS em vez de desempatados por criterio arbitrario."
+    "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA 12m interpolado do trimestral, dado ate 2026-06-01): a fonte primaria (S&P Dow Jones Indices) nao respondeu -- spdji: https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-eps-est.xlsx indisponivel apos 3 tentativas: HTTPError: 403 Client Error: Forbi. O P/E publicado e o P/E desse LPA, nao o da administradora do indice.",
+    "6 CNPJ(s) apontam para mais de um codigo CVM e foram RECUSADOS em vez de desempatados por criterio arbitrario."
   ],
   "vigencias": [
     {
@@ -150,6 +151,13 @@
     "sem_correspondencia": [],
     "trocas_de_cnpj": [],
     "cnpj_ambiguo": [
+      {
+        "cnpj": "05707616000110",
+        "cd_cvm": [
+          "80160",
+          "80241"
+        ]
+      },
       {
         "cnpj": "08926302000105",
         "cd_cvm": [
