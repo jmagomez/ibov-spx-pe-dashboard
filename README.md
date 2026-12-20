@@ -135,6 +135,8 @@ tools/
   diagnostico.py       ponto de entrada do diagnóstico (diagnostico=sim no disparo manual)
   diagnostico_juros.py onde a conexão com Tesouro e FRED quebra, com os timeouts de produção,
                        e o estado do cache de juros
+  diagnostico_spdji.py separa rede, bloqueio de WAF e mudança de layout na planilha da
+                       S&P DJI — as três chegam como "indisponível" e pedem correções opostas
 tests/
   test_metrics.py      funções de cálculo
   test_espelho_shiller.py  escolha de espelho da ie_data — trava o defeito de 2024

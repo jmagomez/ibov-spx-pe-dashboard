@@ -3,10 +3,15 @@
 Nao corrige nada. Mede o que as fontes devolvem AGORA, a partir da rede do
 runner, para que a correcao seguinte seja informada e nao chutada.
 
-Hoje roda so o diagnostico de juros (`diagnostico_juros.py`): e a fonte com
-historico de queda intermitente e a unica cujo modo de falha o `status.json`
-nao basta para explicar (Tesouro com HTTP 404 em 02-03/12/2026; FRED sem
-resposta HTTP ao runner desde 11/2026).
+Rodam dois, pelas fontes cujo modo de falha o `status.json` nao basta para
+explicar:
+
+  - `diagnostico_juros.py` -- Tesouro com HTTP 404 em 02-03/12/2026 e FRED sem
+    resposta HTTP ao runner desde 11/2026;
+  - `diagnostico_spdji.py` -- a S&P DJI, fonte PRIMARIA do LPA do S&P 500, nao
+    responde desde pelo menos 16/12/2026, e o painel vem publicando o P/E com o
+    LPA da fonte substituta (Shiller). "Indisponivel" cabe em rede, em bloqueio
+    de WAF e em mudanca de layout da planilha, que pedem correcoes opostas.
 
 O que saiu, e por que (12/2026). Os diagnosticos anteriores -- `diagnostico2.py`
 (LPA do S&P depois de 2024, anos de DFP com falha, cobertura por peso, LPA na
@@ -31,6 +36,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import diagnostico_juros  # noqa: E402
+import diagnostico_spdji  # noqa: E402
 
 if __name__ == "__main__":
-    sys.exit(diagnostico_juros.main())
+    # Soma dos codigos de saida: um diagnostico que falha nao impede o outro de
+    # ser impresso -- a execucao manual existe para colher as duas respostas de
+    # uma vez.
+    sys.exit(diagnostico_juros.main() + diagnostico_spdji.main())
