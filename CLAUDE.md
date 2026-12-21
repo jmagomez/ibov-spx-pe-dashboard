@@ -181,10 +181,20 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
 
   Ou seja: não é cabeçalho (os dois conjuntos levam o mesmo 403), não é layout (o que chega
   não é planilha nenhuma) e não há espelho legado para onde ir. É recusa por cliente/faixa de
-  IP, e **insistir até passar não é engenharia, é evasão de WAF** — não se faz aqui. O plano B
-  é o que já está no ar: Shiller como fonte **substituta declarada**, com o estágio saindo
-  `degradado` e a safra do insumo no cartão. A tentativa diária continua (custa 9 s) porque
-  bloqueio de borda é reversível sem aviso.
+  IP, e **insistir até passar não é engenharia, é evasão de WAF** — não se faz aqui. **Decisão
+  tomada em 21/12/2026: a planilha de Shiller passa a ser a fonte do LPA do S&P 500, em
+  definitivo** — não mais "substituta até resolver". O estágio continua saindo `degradado`,
+  com aviso próprio, e cada cartão declara a safra do insumo; a tentativa diária contra a
+  S&P DJI continua (custa 9 s) porque bloqueio de borda é reversível sem aviso.
+- **Aceitar a Shiller tem uma consequência com data marcada.** A coluna E é LPA de 12 meses
+  interpolado do trimestral, e o teto dela é `MAX_STALE_DAYS_EPS_MENSAL = 210` dias. Com o dado
+  parado em **01/06/2026**, a vigência termina em **28/12/2026** — dez dias depois do pregão de
+  18/12. Nessa data o P/E do S&P, o earnings yield, o percentil e o prêmio sobre o juro real
+  somem **todos juntos**, a menos que Shiller publique o 3T26 antes. Por isso o
+  `_registrar_vigencia` passou a avisar **antes** do vencimento
+  (`AVISO_VENCIMENTO_DIAS = 21`), e não só depois: o aviso antigo explicava um gráfico que já
+  tinha esvaziado; este dá tempo de agir. Vinte e um dias cobrem três semanas de publicação
+  mensal — pelo menos duas execuções com o aviso à vista antes do esvaziamento.
 - **O que chega pode não ser planilha, mesmo com HTTP 200.** `src/sources/spdji.py` agora
   confere a assinatura (`PK\x03\x04` ou OLE2) antes de entregar ao pandas, e diz
   "não são planilha; provável bloqueio de borda" com o tamanho e o início do corpo. Sem isso,
