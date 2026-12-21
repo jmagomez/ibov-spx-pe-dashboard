@@ -186,6 +186,14 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   definitivo** — não mais "substituta até resolver". O estágio continua saindo `degradado`,
   com aviso próprio, e cada cartão declara a safra do insumo; a tentativa diária contra a
   S&P DJI continua (custa 9 s) porque bloqueio de borda é reversível sem aviso.
+- **"Fonte não retornou dados" era a única explicação para cartão vazio — e será falsa a
+  partir de 28/12/2026.** Quando o insumo vence, a fonte respondeu normalmente: o que sumiu foi
+  o dado, por força do teto de validade. As duas causas pedem ações opostas (problema na origem
+  × dado que envelheceu), e chamar a segunda de primeira manda procurar defeito onde não há.
+  `safra.motivo_da_ausencia` devolve a frase certa — *"insumo vencido: LPA 12m de 01/06/2026,
+  vigente até 28/12/2026. A fonte respondeu; o dado é que passou do teto de validade"* — e o
+  cartão a exibe no lugar da mensagem genérica. Conferido simulando o estado de 29/12: os cinco
+  cartões que dependem do LPA passam a explicar o próprio vazio.
 - **Aceitar a Shiller tem uma consequência com data marcada.** A coluna E é LPA de 12 meses
   interpolado do trimestral, e o teto dela é `MAX_STALE_DAYS_EPS_MENSAL = 210` dias. Com o dado
   parado em **01/06/2026**, a vigência termina em **28/12/2026** — dez dias depois do pregão de

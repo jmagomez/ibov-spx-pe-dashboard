@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from .config import DOCS, PROCESSED, RAW_BASE
-from .safra import insumo_do_cartao, safras
+from .safra import insumo_do_cartao, motivo_da_ausencia, safras
 
 log = logging.getLogger("render")
 
@@ -148,8 +148,14 @@ def main() -> int:
 
     # A safra do insumo e anexada DEPOIS que os cartoes existem, para valer
     # inclusive para o P/L do Ibovespa vindo do redutor (bloco acima).
+    ausencias = {}
     for chave, cartao in cartoes.items():
         if cartao is None:
+            # Cartao vazio tambem merece explicacao, e a certa: se o insumo
+            # venceu, nao foi a fonte que faltou.
+            motivo = motivo_da_ausencia(chave, safras_por_fonte)
+            if motivo:
+                ausencias[chave] = motivo
             continue
         ins = insumo_do_cartao(chave, safras_por_fonte)
         if ins:
@@ -178,6 +184,7 @@ def main() -> int:
 
     html = TEMPLATE.replace("__DADOS__", json.dumps(dados))
     html = html.replace("__CARTOES__", json.dumps(cartoes, ensure_ascii=False))
+    html = html.replace("__AUSENCIAS__", json.dumps(ausencias, ensure_ascii=False))
     html = html.replace("__STATUS__", json.dumps(status, ensure_ascii=False))
     html = html.replace("__COMPOSICAO__", json.dumps(comp_rows, ensure_ascii=False))
     html = html.replace("__PLEMP__", json.dumps(pl_emp, ensure_ascii=False))
@@ -455,6 +462,7 @@ code{background:var(--tint);padding:1px 5px;border-radius:3px;font-size:12.5px}
 <script>
 const DADOS = __DADOS__;
 const CARTOES = __CARTOES__;
+const AUSENCIAS = __AUSENCIAS__;
 const STATUS = __STATUS__;
 const COMPOSICAO = __COMPOSICAO__;
 
@@ -563,9 +571,12 @@ document.getElementById('cards').innerHTML = defs.map(function(d){
   const k = d[0], lbl = d[1], suf = d[2];
   const v = CARTOES[k];
   if (!v){
+    // "fonte nao retornou dados" so vale quando e verdade. Quando o insumo
+    // venceu, o painel diz isso -- sao causas opostas.
+    const motivo = AUSENCIAS[k] || 'fonte nao retornou dados';
     return '<div class="card"><div class="lbl">'+lbl+'</div>' +
       '<div class="na">indisponivel</div>' +
-      '<div class="dt">fonte nao retornou dados</div></div>';
+      '<div class="dt">'+motivo+'</div></div>';
   }
   // A comparacao e com a observacao anterior DA PROPRIA SERIE, que nem sempre e
   // o pregao anterior: o CAPE e mensal. Por isso o rotulo diz "vs. anterior".
