@@ -73,6 +73,12 @@ class Status:
         self.estagios.append(asdict(s))
 
 
+# Antecedencia do aviso de vencimento. 21 dias cobrem tres semanas de
+# publicacao mensal (a planilha da Shiller sai uma vez por mes) -- tempo de ver
+# o aviso em pelo menos duas execucoes semanais antes de a serie esvaziar.
+AVISO_VENCIMENTO_DIAS = 21
+
+
 def _registrar_vigencia(status: Status, fonte: str, step: pd.Series, lag: int,
                         teto: int, daily_index: pd.DatetimeIndex) -> None:
     """Anota ate quando a fonte tem lastro e quanto do fim da serie ficou vazio.
@@ -99,6 +105,19 @@ def _registrar_vigencia(status: Status, fonte: str, step: pd.Series, lag: int,
             f"{fonte}: a fonte parou em {pd.Series(step).dropna().index.max().date()} e a "
             f"ultima observacao venceu ha {dias} dias. O trecho final da serie fica VAZIO "
             f"em vez de repetir o ultimo valor -- ver METODOLOGIA.md, secao de validade.")
+    elif (venc - ultimo_pregao).days <= AVISO_VENCIMENTO_DIAS:
+        # Avisar ANTES, e nao depois. O aviso de cima e util para explicar um
+        # grafico que ja esvaziou; este e o que da tempo de agir. Vale
+        # especialmente desde que a Shiller virou a fonte definitiva do LPA do
+        # S&P 500 (a primaria, S&P DJI, bloqueia o IP do runner): o teto de 210
+        # dias passa a ser atingido na rotina, e nao em cenario hipotetico --
+        # em 21/12/2026 o LPA de 01/06 tinha 203 dias, a sete dias de sumir.
+        faltam = int((venc - ultimo_pregao).days)
+        status.avisos.append(
+            f"{fonte}: a ultima observacao ({pd.Series(step).dropna().index.max().date()}) "
+            f"vence em {pd.Timestamp(venc).date()}, daqui a {faltam} dia(s). Se a fonte nao "
+            f"publicar ate la, o trecho final da serie fica VAZIO -- e tudo que depende dela "
+            f"sai do painel junto.")
 
 
 # ---------------------------------------------------------------------------
