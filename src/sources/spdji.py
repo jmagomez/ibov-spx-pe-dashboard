@@ -79,6 +79,21 @@ def fetch_sp500_quarterly_eps() -> pd.DataFrame:
     exatamente o tipo de contaminacao que o projeto se propoe a evitar.
     """
     raw = get(SPDJI_EPS_XLSX)
+    # Planilha e um zip (xlsx) ou um OLE2 (xls). Corpo que comeca com '<' e
+    # PAGINA -- e nesse caso a mensagem precisa dizer isso, nao
+    # "Excel file format cannot be determined", que manda procurar engine.
+    #
+    # O caso nao e hipotetico e nao e so o 403: o WAF da S&P responde com HTML
+    # e, se um dia responder com HTTP 200, `get()` nao levanta nada e o erro
+    # chega aqui disfarcado de problema de leitura. Ver o diagnostico de
+    # 21/12/2026 (tools/diagnostico_spdji.py, run #119): 2.011 bytes de HTML
+    # com `<title>Error | S&amp</title>`.
+    if not raw[:4] in (b"PK\x03\x04", b"\xd0\xcf\x11\xe0"):
+        amostra = raw[:160].decode("utf-8", "replace").replace("\n", " ")
+        raise SourceUnavailable(
+            f"a S&P DJI respondeu {len(raw)} bytes que NAO sao planilha "
+            f"(assinatura {raw[:4]!r}); provavel bloqueio de borda devolvendo "
+            f"pagina de erro. Inicio do corpo: {amostra!r}")
     xls = pd.ExcelFile(io.BytesIO(raw))
     errors = []
     for sheet in xls.sheet_names:

@@ -165,12 +165,32 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   entrada `diagnostico` virou `type: choice` (`nao`/`sim`), para que "Sim", "s" ou "true" não
   possam mais virar um pulo mudo, e há um passo que imprime `::notice::` dizendo qual valor
   chegou quando o diagnóstico é pulado num disparo manual.
-- **"Indisponível" não é diagnóstico.** A S&P DJI, fonte **primária** do LPA do
-  S&P 500, não responde desde pelo menos 16/12/2026, e o painel vem publicando o
-  P/E sobre o LPA da substituta. A mesma frase cabe em três causas com correções
-  opostas: rede, bloqueio de WAF (HTML com HTTP 200 — `raise_for_status()` não
-  pega) e mudança de layout da planilha. `tools/diagnostico_spdji.py` separa as
-  três, inclusive mostrando o início do corpo quando o que chegou não é um zip.
+- **"Indisponível" não é diagnóstico — e aqui o diagnóstico já saiu.** A S&P DJI é a fonte
+  **primária** do LPA do S&P 500 e não responde desde 16/12/2026. O run #119 (21/12/2026,
+  `diagnostico=sim`) mediu, do IP do runner, e o veredito é **bloqueio de borda, não defeito
+  nosso**:
+
+  | o que foi medido | resultado |
+  |---|---|
+  | DNS / TCP / TLS | `23.48.104.200`, `23.55.176.181` (Akamai), TCP ok, **TLSv1.3** — rede sã |
+  | GET com os cabeçalhos da coleta | **HTTP 403**, 2.011 bytes, `content-type: text/html` |
+  | GET com `Referer` da página pública + `Accept` de xlsx | **HTTP 403 idêntico**, mesmos 2.011 bytes |
+  | corpo | `<title>Error | S&amp</title>`, CSS de `stagingciq.com` |
+  | host legado `us.spindices.com` | **DNS não resolve mais** (`No address associated with hostname`) |
+  | custo da substituta, hoje | LPA 12m até **01/06/2026 — 203 dias** |
+
+  Ou seja: não é cabeçalho (os dois conjuntos levam o mesmo 403), não é layout (o que chega
+  não é planilha nenhuma) e não há espelho legado para onde ir. É recusa por cliente/faixa de
+  IP, e **insistir até passar não é engenharia, é evasão de WAF** — não se faz aqui. O plano B
+  é o que já está no ar: Shiller como fonte **substituta declarada**, com o estágio saindo
+  `degradado` e a safra do insumo no cartão. A tentativa diária continua (custa 9 s) porque
+  bloqueio de borda é reversível sem aviso.
+- **O que chega pode não ser planilha, mesmo com HTTP 200.** `src/sources/spdji.py` agora
+  confere a assinatura (`PK\x03\x04` ou OLE2) antes de entregar ao pandas, e diz
+  "não são planilha; provável bloqueio de borda" com o tamanho e o início do corpo. Sem isso,
+  o erro chega como *"Excel file format cannot be determined, you must specify an engine
+  manually"*, que manda procurar defeito na leitura — foi literalmente o que o diagnóstico
+  imprimiu na seção de abas. `tests/test_spdji_bloqueio.py` trava os dois lados.
 - **Idade zero num número que tem lucro de seis meses atrás.** Em 18/12/2026 o
   cartão do P/E do S&P 500 mostrava `24,76` sob "Situação atual", data do pregão
   anterior e idade **0** — com LPA de **01/06/2026**, 200 dias, no denominador,
