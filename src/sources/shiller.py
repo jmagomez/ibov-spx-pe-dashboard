@@ -17,11 +17,12 @@ from __future__ import annotations
 import io
 import logging
 import math
+import re
 
 import pandas as pd
 
-from ..config import (CAPE_MAX_PLAUSIVEL, CAPE_MIN_PLAUSIVEL, SHILLER_XLS_URLS,
-                      START_DATE)
+from ..config import (CAPE_MAX_PLAUSIVEL, CAPE_MIN_PLAUSIVEL, SHILLER_PAGINA,
+                      SHILLER_XLS_URLS, START_DATE)
 from .http import SourceUnavailable, get
 
 log = logging.getLogger(__name__)
@@ -126,6 +127,64 @@ def escolher_espelho(candidatos: dict[str, pd.Timestamp]) -> str:
     return max(candidatos.items(), key=lambda kv: (kv[1], -list(candidatos).index(kv[0])))[0]
 
 
+# O href da ie_data na pagina do Shiller. O arquivo e servido pelo CDN do
+# construtor de sites (img1.wsimg.com) sob um caminho que inclui um UUID de
+# UPLOAD -- quer dizer: cada publicacao nova ganha um UUID novo, e o endereco
+# anterior continua servindo, para sempre, a copia antiga.
+_RE_IE_DATA = re.compile(
+    r'href=["\']([^"\']*?/downloads/[^"\']*?ie_data\.xls[^"\']*)["\']', re.IGNORECASE)
+
+
+def resolver_no_site(html: bytes) -> str:
+    """Endereco vigente da ie_data, lido do HTML da propria pagina do Shiller.
+
+    Por que isto existe, e por que e a PRIMEIRA opcao e nao um plano B:
+
+    em 2024 o dashboard passou dois anos lendo `.../downloads/ie_data.xls`,
+    congelado, e a correcao foi fixar o endereco "vigente", que tinha um
+    segmento de pasta a mais -- o UUID do upload. Em 2026-12-21 descobriu-se
+    que essa correcao reproduziu o mesmo defeito um nivel acima: o UUID fixado
+    (70fec4f5...) e o do upload de 02/09/2026, e a pagina ja servia o de
+    04/12/2026 (0d0587e6...). Resultado medido: 106 execucoes diarias
+    consecutivas, todas com os estagios "ok", lendo a MESMA copia de setembro,
+    com a coluna E parada em 2026-06-01 -- a dez dias de vencer o teto de
+    validade e apagar P/E, earnings yield, percentil e premio de juro real do
+    painel, por um congelamento nosso, nao da fonte.
+
+    A licao, agora na forma executavel: para arquivo servido por CDN de
+    construtor de site, NENHUM endereco e estavel. O que e estavel e a pagina.
+    """
+    m = _RE_IE_DATA.search(html.decode("utf-8", errors="replace"))
+    if not m:
+        raise SourceUnavailable(
+            f"nao achei o link da ie_data.xls em {SHILLER_PAGINA} "
+            "(a pagina respondeu, mas sem href para o arquivo)")
+    url = m.group(1).strip()
+    if url.startswith("//"):          # protocolo relativo, como a pagina publica
+        url = "https:" + url
+    elif url.startswith("/"):
+        url = "https://shillerdata.com" + url
+    return url
+
+
+def _enderecos() -> list[tuple[str, str]]:
+    """Pares (url, origem), na ordem de preferencia: o site antes dos fixos.
+
+    Os fixos nao sao removidos: se a pagina mudar de layout ou sair do ar, o
+    pipeline ainda roda, com dado possivelmente velho -- e a origem "pin" vai
+    para o status e vira aviso no painel, em vez de passar calado.
+    """
+    try:
+        url = resolver_no_site(get(SHILLER_PAGINA, timeout=30))
+        log.info("Shiller: link resolvido na pagina -> %s", url[-70:])
+        return [(url, "site")] + [(u, "pin") for u in SHILLER_XLS_URLS if u != url]
+    except Exception as exc:  # noqa: BLE001
+        log.warning("Shiller: nao foi possivel resolver o link na pagina (%s: %s); "
+                    "caindo para os enderecos fixos",
+                    type(exc).__name__, str(exc)[:160])
+        return [(u, "pin") for u in SHILLER_XLS_URLS]
+
+
 def _abrir_tabela() -> pd.DataFrame:
     """Baixa a ie_data do espelho com o dado mais recente e devolve a aba crua.
 
@@ -135,8 +194,10 @@ def _abrir_tabela() -> pd.DataFrame:
     hoje = pd.Timestamp.now(tz="UTC").tz_convert(None).normalize()
     tabelas: dict[str, pd.DataFrame] = {}
     idades: dict[str, pd.Timestamp] = {}
+    origens: dict[str, str] = {}
     erros = []
-    for url in SHILLER_XLS_URLS:
+    for url, origem in _enderecos():
+        origens[url] = origem
         try:
             df = _parse_bruto(_baixar(url))
             ultima = _ultima_observacao(df)
@@ -158,12 +219,13 @@ def _abrir_tabela() -> pd.DataFrame:
     escolhido = escolher_espelho(idades)
     df = tabelas[escolhido]
     df.attrs["espelho"] = escolhido
+    df.attrs["origem"] = origens.get(escolhido, "pin")
     df.attrs["ultima_observacao"] = idades[escolhido]
     df.attrs["espelhos_recusados"] = [
         f"{u[-60:]} (ate {d.date()})" for u, d in idades.items() if u != escolhido
     ] + erros
-    log.info("Shiller: espelho escolhido %s, dado ate %s",
-             escolhido[-60:], idades[escolhido].date())
+    log.info("Shiller: espelho escolhido %s (origem: %s), dado ate %s",
+             escolhido[-60:], df.attrs["origem"], idades[escolhido].date())
     return df
 
 
@@ -299,6 +361,7 @@ def fetch_historico() -> pd.DataFrame:
     out.attrs["cape_rotulo"] = cape_rotulo
     out.attrs["cape_erro"] = cape_erro
     out.attrs["espelho"] = df.attrs.get("espelho", "")
+    out.attrs["origem"] = df.attrs.get("origem", "pin")
     out.attrs["espelhos_recusados"] = df.attrs.get("espelhos_recusados", [])
     log.info("Shiller: %d meses de %s a %s (lucro=%d, cape=%d via '%s')", len(out),
              out.index.min().date(), out.index.max().date(),
@@ -314,6 +377,7 @@ def fetch_cape() -> pd.Series:
     if s.empty:
         raise SourceUnavailable(t.attrs.get("cape_erro") or "serie CAPE vazia")
     s.attrs["espelho"] = t.attrs.get("espelho", "")
+    s.attrs["origem"] = t.attrs.get("origem", "pin")
     return s
 
 
@@ -324,4 +388,5 @@ def fetch_eps_ttm() -> pd.Series:
     if s.empty:
         raise SourceUnavailable("serie de lucro da Shiller vazia")
     s.attrs["espelho"] = t.attrs.get("espelho", "")
+    s.attrs["origem"] = t.attrs.get("origem", "pin")
     return s

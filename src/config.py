@@ -55,6 +55,17 @@ SPDJI_EPS_XLSX = (
 # se ele voltar a responder antes dos outros, o pipeline volta a 2024 sem avisar.
 # Por isso a escolha NAO e "o primeiro que responder", e sim "o que trouxer a
 # observacao mais recente" -- ver src/sources/shiller.py, escolher_espelho().
+# ATUALIZACAO DE 2026-12-21: fixar o UUID reproduziu o defeito de 2024 um nivel
+# acima. O UUID abaixo (70fec4f5...) e o do upload de 02/09/2026; em 21/12/2026 a
+# pagina ja servia o de 04/12/2026 (0d0587e6...). Foram 106 execucoes diarias
+# seguidas, todas "ok", lendo a copia de setembro -- coluna E parada em
+# 2026-06-01, a dez dias de vencer o teto de validade e esvaziar o P/E do S&P.
+# O endereco e cache do CDN de um construtor de site: NENHUM e estavel. O que e
+# estavel e a PAGINA. Por isso o pipeline agora resolve o href na pagina
+# (shiller.resolver_no_site) e so cai para a lista fixa abaixo se a pagina
+# falhar -- e, nesse caso, o painel avisa que leu de endereco fixo.
+SHILLER_PAGINA = "https://shillerdata.com/"
+
 SHILLER_XLS_URLS = (
     "https://img1.wsimg.com/blobby/go/e5e77e0b-59d1-44d9-ab25-4763ac982e53/"
     "downloads/70fec4f5-727f-4e53-b5f1-179af109c5fa/ie_data.xls",
