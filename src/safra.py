@@ -75,7 +75,9 @@ def safras(status: dict, ultimo_pregao) -> dict:
         if not fonte or not v.get("ultima_observacao"):
             continue
         out[fonte] = {"data": v["ultima_observacao"],
-                      "idade_dias": v.get("defasagem_dias")}
+                      "idade_dias": v.get("defasagem_dias"),
+                      "vencida": bool(v.get("vencida")),
+                      "vigente_ate": v.get("vigente_ate")}
     fim_cvm = (estagios.get("lucros_cvm") or {}).get("fim") or ""
     # "DFP ..|ITR .." nao e data; so entra o que o pandas souber ler.
     ultima_cvm = pd.to_datetime(str(fim_cvm)[-10:], errors="coerce")
@@ -87,6 +89,32 @@ def safras(status: dict, ultimo_pregao) -> dict:
         est = estagios.get(ESTAGIO_DO_INSUMO.get(fonte, "")) or {}
         info["degradada"] = bool(est.get("degradado"))
     return out
+
+
+def motivo_da_ausencia(chave: str, safras_por_fonte: dict) -> str | None:
+    """Por que este cartao nao tem numero -- quando da para saber.
+
+    "fonte nao retornou dados" era a unica explicacao oferecida, e ela sera
+    FALSA no caso mais provavel a partir de 28/12/2026: a fonte retorna, o
+    numero existe, e some porque a ultima observacao passou do teto de validade
+    (MAX_STALE_DAYS_*). As duas situacoes pedem acoes opostas -- uma e problema
+    na origem, a outra e dado que envelheceu --, e um painel que chama a segunda
+    de primeira manda procurar defeito onde nao ha.
+
+    Devolve None quando nao ha vigencia que explique: nesse caso a mensagem
+    antiga continua valendo, porque aí a fonte realmente nao trouxe nada.
+    """
+    for fonte in INSUMOS_DO_CARTAO.get(chave, ()):
+        info = safras_por_fonte.get(fonte) or {}
+        if info.get("vencida"):
+            rotulo = ROTULO_INSUMO.get(fonte, fonte)
+            ate = info.get("vigente_ate")
+            data = info.get("data")
+            quando = f", vigente ate {pd.Timestamp(ate).strftime('%d/%m/%Y')}" if ate else ""
+            de = f" de {pd.Timestamp(data).strftime('%d/%m/%Y')}" if data else ""
+            return (f"insumo vencido: {rotulo}{de}{quando}. A fonte respondeu; "
+                    f"o dado e que passou do teto de validade.")
+    return None
 
 
 def insumo_do_cartao(chave: str, safras_por_fonte: dict) -> dict | None:

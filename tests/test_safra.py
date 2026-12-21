@@ -8,7 +8,8 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from src.safra import INSUMOS_DO_CARTAO, insumo_do_cartao, safras
+from src.safra import (INSUMOS_DO_CARTAO, insumo_do_cartao, motivo_da_ausencia,
+                       safras)
 
 ULTIMO = pd.Timestamp("2026-12-18")
 
@@ -103,3 +104,30 @@ class TestInsumoDoCartao:
         fontes = INSUMOS_DO_CARTAO[chave]
         assert fontes, chave
         assert any(f in s or f == "lucro_cvm" for f in fontes), chave
+
+
+class TestMotivoDaAusencia:
+    """Cartao vazio tambem precisa dizer a verdade sobre o proprio vazio."""
+
+    def test_insumo_vencido_e_nomeado(self):
+        st = _status()
+        st["vigencias"][0].update({"vencida": True, "vigente_ate": "2026-12-28"})
+        motivo = motivo_da_ausencia("spx_pe", safras(st, ULTIMO))
+        assert "insumo vencido" in motivo
+        assert "LPA 12m" in motivo
+        assert "28/12/2026" in motivo
+        # A frase precisa desfazer a leitura errada, nao so informar a data.
+        assert "A fonte respondeu" in motivo
+
+    def test_sem_vencimento_nao_inventa_motivo(self):
+        """Sem vigencia vencida, quem explica e a mensagem antiga -- e ela esta
+        certa: nesse caso a fonte realmente nao trouxe nada."""
+        assert motivo_da_ausencia("spx_pe", safras(_status(), ULTIMO)) is None
+
+    def test_cartao_de_outro_insumo_nao_herda_o_vencimento(self):
+        """EPS vencido nao explica um CAPE vazio: insumos diferentes."""
+        st = _status()
+        st["vigencias"][0].update({"vencida": True, "vigente_ate": "2026-12-28"})
+        s = safras(st, ULTIMO)
+        assert motivo_da_ausencia("spx_cape", s) is None
+        assert motivo_da_ausencia("spx_ey", s) is not None
