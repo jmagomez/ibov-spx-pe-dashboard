@@ -79,6 +79,30 @@ class Status:
 AVISO_VENCIMENTO_DIAS = 21
 
 
+def _antecedencia_do_aviso(teto: int) -> int:
+    """Antecedencia relativa ao teto da fonte, e nao absoluta.
+
+    Erro corrigido em 21/12/2026, descoberto na primeira execucao com o aviso
+    novo em producao: 21 dias de antecedencia aplicados a uma fonte com teto de
+    10 dias produzem aviso PERMANENTE. Os juros do Tesouro sao diarios -- a
+    ultima observacao e sempre de ontem, a vigencia termina sempre ~10 dias a
+    frente, e 10 <= 21 vale todo santo dia. O run de 21/12 saiu com quatro
+    avisos, e dois deles (ust10 e tips10) nao informavam nada: a fonte estava
+    perfeitamente em dia.
+
+    Aviso que nasce ligado ensina a ignorar avisos -- e esse e o oposto do que
+    este projeto faz com silencio e com ruido. Por isso o teto a limita: a
+    antecedencia nunca passa de um TERCO do prazo de validade da propria fonte.
+
+      - EPS mensal (teto 210) -> 21 dias, a cadencia da publicacao;
+      - CAPE (teto 120)       -> 21 dias;
+      - juros (teto 10)       -> 3 dias, isto e, a fonte parada ha 7 dias --
+        feriado prolongado nas duas pracas cabe em 4 ou 5, entao 3 dias de
+        folga ainda e sinal, nao ruido.
+    """
+    return min(AVISO_VENCIMENTO_DIAS, max(1, teto // 3))
+
+
 def _registrar_vigencia(status: Status, fonte: str, step: pd.Series, lag: int,
                         teto: int, daily_index: pd.DatetimeIndex) -> None:
     """Anota ate quando a fonte tem lastro e quanto do fim da serie ficou vazio.
@@ -105,7 +129,7 @@ def _registrar_vigencia(status: Status, fonte: str, step: pd.Series, lag: int,
             f"{fonte}: a fonte parou em {pd.Series(step).dropna().index.max().date()} e a "
             f"ultima observacao venceu ha {dias} dias. O trecho final da serie fica VAZIO "
             f"em vez de repetir o ultimo valor -- ver METODOLOGIA.md, secao de validade.")
-    elif (venc - ultimo_pregao).days <= AVISO_VENCIMENTO_DIAS:
+    elif (venc - ultimo_pregao).days <= _antecedencia_do_aviso(teto):
         # Avisar ANTES, e nao depois. O aviso de cima e util para explicar um
         # grafico que ja esvaziou; este e o que da tempo de agir. Vale
         # especialmente desde que a Shiller virou a fonte definitiva do LPA do

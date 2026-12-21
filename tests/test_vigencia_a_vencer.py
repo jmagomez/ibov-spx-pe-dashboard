@@ -10,7 +10,8 @@ from __future__ import annotations
 
 import pandas as pd
 
-from src.build import AVISO_VENCIMENTO_DIAS, Status, _registrar_vigencia
+from src.build import (AVISO_VENCIMENTO_DIAS, Status, _antecedencia_do_aviso,
+                       _registrar_vigencia)
 
 
 def _mensal(ate: str, n: int = 6) -> pd.Series:
@@ -71,3 +72,40 @@ class TestAvisoAntesDeVencer:
         _registrar_vigencia(status, "eps_spx", serie, 0, teto, _pregoes("2026-12-18"))
         assert len(status.avisos) == 1
         assert f"{AVISO_VENCIMENTO_DIAS} dia(s)" in status.avisos[0]
+
+
+class TestAntecedenciaRelativaAoTeto:
+    """O defeito que a producao pegou: aviso que nasce ligado.
+
+    Em 21/12/2026, a primeira execucao com o aviso novo saiu com quatro avisos,
+    e dois nao informavam nada -- ust10 e tips10, fontes DIARIAS com teto de 10
+    dias. Com antecedencia fixa de 21 dias, 10 <= 21 vale sempre, entao o aviso
+    sairia em toda execucao com a fonte em dia.
+    """
+
+    def test_fonte_diaria_nao_avisa_estando_em_dia(self):
+        """Juros de ontem, teto de 10: silencio e a resposta certa."""
+        status = Status()
+        ultimo = pd.Timestamp("2026-12-18")
+        serie = pd.Series([1.0, 2.0], index=pd.to_datetime(["2026-12-17", "2026-12-18"]))
+        _registrar_vigencia(status, "ust10", serie, 0, 10, _pregoes("2026-12-18"))
+        assert status.avisos == [], status.avisos
+        assert status.vigencias[0]["defasagem_dias"] == 0
+
+    def test_fonte_diaria_avisa_quando_de_fato_parou(self):
+        """Parada ha 7 dias: faltam 3 para vencer, e ai o aviso vale."""
+        status = Status()
+        serie = pd.Series([1.0], index=pd.to_datetime(["2026-12-11"]))
+        _registrar_vigencia(status, "ust10", serie, 0, 10, _pregoes("2026-12-18"))
+        assert len(status.avisos) == 1
+        assert "vence em 2026-12-21" in status.avisos[0]
+        assert "3 dia(s)" in status.avisos[0]
+
+    def test_antecedencia_nunca_passa_de_um_terco_do_teto(self):
+        assert _antecedencia_do_aviso(10) == 3
+        assert _antecedencia_do_aviso(120) == AVISO_VENCIMENTO_DIAS
+        assert _antecedencia_do_aviso(210) == AVISO_VENCIMENTO_DIAS
+        # Teto minusculo nao pode zerar a antecedencia: sem aviso nenhum, o
+        # unico sinal voltaria a ser o grafico vazio.
+        assert _antecedencia_do_aviso(1) == 1
+        assert _antecedencia_do_aviso(2) == 1
