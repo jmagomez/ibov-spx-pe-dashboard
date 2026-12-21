@@ -231,7 +231,13 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
 - Português; comentário e identificador sem acento, texto de tela com acento.
 - Constante de regra de negócio em maiúscula, no topo do módulo, com o
   comentário do porquê daquele número.
-- Mudança entra por pull request com CI verde.
+- Mudança entra por pull request com CI verde — e desde 21/12/2026 existe CI para ficar
+  verde: `ci.yml` roda `pytest tests -q` em `push` na `main` e em **todo pull request**
+  (ignorando `data/` e `docs/`). Até então a promessa não tinha quem a cumprisse: os testes
+  rodavam só dentro do pipeline diário, ou seja, na manhã **seguinte** ao merge — os PRs #9 a
+  #13 entraram com o campo de checks vazio, verificados apenas na execução local. `ruff` fica
+  de fora de propósito: o repositório não tem configuração de ruff e as regras padrão acusam
+  dezenas de avisos pré-existentes; gate que nasce vermelho é gate que se aprende a ignorar.
 - `data/processed/` é saída do pipeline: não editar à mão.
 
 ## Convenções comuns a todos os pipelines
