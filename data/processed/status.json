@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-12-21T01:26:05+00:00",
+  "gerado_em_utc": "2026-12-21T02:21:36+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
@@ -111,7 +111,11 @@
     }
   ],
   "avisos": [
+    "eps_spx: a ultima observacao (2026-06-01) vence em 2026-12-28, daqui a 10 dia(s). Se a fonte nao publicar ate la, o trecho final da serie fica VAZIO -- e tudo que depende dela sai do painel junto.",
     "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA 12m interpolado do trimestral, dado ate 2026-06-01): a fonte primaria (S&P Dow Jones Indices) nao respondeu -- spdji: https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-eps-est.xlsx indisponivel apos 3 tentativas: HTTPError: 403 Client Error: Forbi. O P/E publicado e o P/E desse LPA, nao o da administradora do indice.",
+    "cape_shiller: a ultima observacao (2026-09-01) vence em 2026-12-30, daqui a 12 dia(s). Se a fonte nao publicar ate la, o trecho final da serie fica VAZIO -- e tudo que depende dela sai do painel junto.",
+    "ust10: a ultima observacao (2026-12-18) vence em 2026-12-28, daqui a 10 dia(s). Se a fonte nao publicar ate la, o trecho final da serie fica VAZIO -- e tudo que depende dela sai do painel junto.",
+    "tips10: a ultima observacao (2026-12-18) vence em 2026-12-28, daqui a 10 dia(s). Se a fonte nao publicar ate la, o trecho final da serie fica VAZIO -- e tudo que depende dela sai do painel junto.",
     "6 CNPJ(s) apontam para mais de um codigo CVM e foram RECUSADOS em vez de desempatados por criterio arbitrario."
   ],
   "vigencias": [
