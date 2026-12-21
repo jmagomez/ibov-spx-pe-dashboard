@@ -1,0 +1,54 @@
+name: CI
+
+# A promessa do CLAUDE.md -- "mudanca entra por pull request com CI verde" --
+# nao tinha quem a cumprisse: ate 21/12/2026 este repositorio nao possuia
+# NENHUM workflow com gatilho `pull_request`. Os testes rodavam so dentro do
+# pipeline diario, isto e, na manha seguinte ao merge: um PR que quebrasse a
+# suite seria descoberto pela rotina de producao, com a `main` ja suja.
+#
+# Os PRs #9 a #13 foram mesclados com zero verificacao automatica (o campo de
+# checks veio vazio em todos); a unica conferencia foi a execucao local.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/**"
+      - "docs/**"
+  pull_request:
+    paths-ignore:
+      - "data/**"
+      - "docs/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      # A suite inteira e offline por construcao -- nenhum teste toca a rede --
+      # e por isso ela pode ser gate de PR sem depender de fonte externa.
+      - name: Testes
+        run: pytest tests -q
+
+      # `ruff` NAO entra aqui, e o motivo fica escrito para quem for tentar:
+      # este repositorio nao tem configuracao de ruff, e `ruff check src tests`
+      # com as regras padrao acusa dezenas de avisos pre-existentes. Um gate
+      # que nasce vermelho e um gate que todo mundo aprende a ignorar. Adotar
+      # lint aqui e trabalho proprio -- escolher familias de regras, zerar o
+      # passivo, e so entao bloquear --, nao um apendice deste arquivo.
