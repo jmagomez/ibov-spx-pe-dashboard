@@ -93,7 +93,7 @@ com viés próprio, não uma série melhor.
 | B3 (redutor) | Vem no cabeçalho do mesmo endpoint interno da carteira. Sem ele, o P/L de hoje sai só pela soma de quantidade × preço. |
 | yfinance (ações) | Preço de cada papel da carteira, para a série histórica do P/L. Papel sem histórico (renomeado, IPO recente) reduz a cobertura das datas antigas. |
 | CVM | Portal estável (ITR desde 2011, DFP desde 2010), mas fica fora do ar às vezes a partir do runner — o pipeline usa o cache da última coleta real e avisa. A estrutura de contas mudou ao longo do tempo. |
-| Shiller (`ie_data.xls`) | Hospedado em blob de terceiros; a URL já mudou historicamente. |
+| Shiller (`ie_data.xls`) | Hospedado em blob de CDN de construtor de site, que guarda **uma cópia por upload**: o endereço de um upload antigo nunca quebra nem redireciona — serve, indefinidamente, HTTP 200 com um XLS íntegro e congelado. Em 21/12/2026 constatou-se que o endereço fixado era o upload de 02/09/2026 enquanto a página já publicava o de 04/12/2026, com 106 execuções diárias lidas da cópia velha sem nenhum alarme. Desde então o endereço é resolvido na página a cada execução; a lista fixa é último recurso e, quando usada, aparece como aviso no painel. Além disso, a coluna E (lucro) termina cerca de um trimestre antes da última linha de preço do próprio arquivo — é assim que a planilha é publicada, não é defeito de leitura. |
 
 Nenhuma dessas fontes tem SLA. Todas podem falhar em qualquer dia útil. O projeto trata isso
 mostrando a falha em vez de mascará-la — mas o usuário precisa olhar o painel de diagnóstico,

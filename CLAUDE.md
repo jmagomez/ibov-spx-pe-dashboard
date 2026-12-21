@@ -123,11 +123,28 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
 
 ## Armadilhas
 
-- **O espelho congelado da planilha Shiller.** O endereço antigo continua
-  respondendo 200 e continua entregando um XLS — parado em 2024. O defeito
-  ficou dois anos no ar com todas as fontes marcadas "ok". Por isso a escolha
-  em `src/sources/shiller.py:escolher_espelho()` é *o espelho com a observação
-  mais recente*, e nunca *o primeiro que responder*. Não simplifique isso.
+- **O endereço congelado da planilha Shiller — duas vezes.** O endereço antigo
+  continua respondendo 200 e continua entregando um XLS — parado em 2024. O
+  defeito ficou dois anos no ar com todas as fontes marcadas "ok". Por isso a
+  escolha em `src/sources/shiller.py:escolher_espelho()` é *o espelho com a
+  observação mais recente*, e nunca *o primeiro que responder*. Não simplifique
+  isso.
+  **E não pare aí:** a correção de 2024 — fixar o endereço "vigente", com o UUID
+  da pasta — reproduziu o mesmo defeito um nível acima. O arquivo é servido pelo
+  CDN de um construtor de site (`img1.wsimg.com`), que guarda **uma cópia por
+  upload**: cada publicação nova ganha um UUID novo e a anterior continua
+  servindo a cópia antiga, para sempre. Medido em 21/12/2026: o UUID fixado
+  (`70fec4f5…`) era o upload de 02/09/2026, a página já publicava o de
+  04/12/2026 (`0d0587e6…`), e o painel tinha somado **106 execuções diárias
+  consecutivas**, todas com os estágios `ok`, sobre a cópia de setembro — com a
+  coluna E parada em 01/06/2026, a dez dias de vencer o teto de validade e
+  esvaziar P/E, earnings yield, percentil e prêmio de juro real de uma vez.
+  Desde então o pipeline resolve o `href` na própria página
+  (`shiller.resolver_no_site`, `SHILLER_PAGINA`) e só cai para a lista fixa se a
+  página falhar — caso em que a origem vira `pin` no `status.json` e **aviso no
+  painel**. Regra geral, para qualquer fonte servida assim: nenhum **endereço**
+  é estável; o que é estável é a **página**. Fixar endereço é adiar o mesmo
+  defeito, não corrigi-lo.
 - **Juros: a reserva virou a fonte e ninguém viu.** O FRED dá ReadTimeout no
   runner em toda execução desde 11/2026 — e não é tamanho de pedido: em
   06/12/2026, com a janela de 45 dias, DNS, TCP e TLS ok e 63 s sem resposta
@@ -208,7 +225,11 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   interpolado do trimestral, e o teto dela é `MAX_STALE_DAYS_EPS_MENSAL = 210` dias. Com o dado
   parado em **01/06/2026**, a vigência termina em **28/12/2026** — dez dias depois do pregão de
   18/12. Nessa data o P/E do S&P, o earnings yield, o percentil e o prêmio sobre o juro real
-  somem **todos juntos**, a menos que Shiller publique o 3T26 antes. Por isso o
+  somem **todos juntos**, a menos que Shiller publique o 3T26 antes. **Correção de
+  21/12/2026:** o 3T26 já estava publicado — o arquivo fixado é que era de setembro (ver a
+  armadilha do endereço congelado). A tentação, aqui, era subir o teto de 210 dias para o
+  painel não esvaziar: o teto estava certo, o endereço é que estava errado, e subir o teto
+  teria escondido um congelamento nosso atrás de uma folga de validade inventada. Por isso o
   `_registrar_vigencia` passou a avisar **antes** do vencimento
   (`AVISO_VENCIMENTO_DIAS = 21`, limitado a um terço do teto de cada fonte — ver a armadilha
   do aviso permanente), e não só depois: o aviso antigo explicava um gráfico que já
