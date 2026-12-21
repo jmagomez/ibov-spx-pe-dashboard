@@ -31,6 +31,14 @@ on:
         description: "Rodar tools/diagnostico.py e imprimir o resultado"
         required: false
         default: "nao"
+        # `choice`, e nao texto livre: com campo aberto, "Sim", "SIM", "s" ou
+        # "true" nao casam com a condicao do passo, ele e PULADO em silencio e
+        # a execucao parece ter rodado o diagnostico sem ter rodado. Foi o que
+        # aconteceu no run #117 (20/12/2026).
+        type: choice
+        options:
+          - "nao"
+          - "sim"
       enviar_email:
         description: "Enviar o resumo por e-mail nesta execucao manual (sim/nao)"
         required: false
@@ -79,6 +87,15 @@ jobs:
         run: python tools/diagnostico.py
         continue-on-error: true
 
+      # Passo pulado nao escreve nada no log, e "nao ha diagnostico" fica
+      # indistinguivel de "o diagnostico nao achou nada". Esta linha diz qual
+      # dos dois e.
+      - name: Por que nao houve diagnostico
+        if: github.event_name == 'workflow_dispatch' && inputs.diagnostico != 'sim'
+        run: |
+          echo "::notice::Diagnostico NAO foi executado nesta execucao" \
+               "(entrada diagnostico='${{ inputs.diagnostico }}'; o passo so roda com 'sim')."
+
       - name: Coletar e processar
         run: python -m src.build
         continue-on-error: true
@@ -124,10 +141,27 @@ jobs:
           git add -A data/processed docs
           if git diff --staged --quiet; then
             echo "Nada mudou nesta execucao."
-          else
-            git commit -m "dados: atualizacao automatica $(date -u +%Y-%m-%d)"
-            git push
+            exit 0
           fi
+          git commit -m "dados: atualizacao automatica $(date -u +%Y-%m-%d)"
+          # Rebase e nova tentativa, em vez de `git push` seco. Duas execucoes
+          # desta rotina podem terminar na mesma janela -- a agendada e uma
+          # manual --, e a que chega depois perde o push com
+          # "! [rejected] main -> main (fetch first)". Foi o que derrubou o run
+          # #117 (20/12/2026) com TODOS os estagios ok e os dados ja gerados em
+          # disco: dado publicado nao pode depender de quem chegou primeiro.
+          # O `concurrency` sozinho nao fecha a porta, porque ele serializa
+          # execucoes desta workflow e nao impede outro ator de empurrar na
+          # mesma ref.
+          for tentativa in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "::warning::push rejeitado (tentativa $tentativa); rebase e nova tentativa"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          done
+          echo "::error::push rejeitado tres vezes seguidas; os dados desta execucao NAO foram publicados"
+          exit 1
 
       # --- Envio do resumo -------------------------------------------------
       # Duas condicoes, e as duas importam:
