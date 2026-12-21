@@ -186,6 +186,16 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   definitivo** — não mais "substituta até resolver". O estágio continua saindo `degradado`,
   com aviso próprio, e cada cartão declara a safra do insumo; a tentativa diária contra a
   S&P DJI continua (custa 9 s) porque bloqueio de borda é reversível sem aviso.
+- **Antecedência de aviso é relativa ao teto da fonte, nunca absoluta.** O aviso prévio nasceu
+  com 21 dias fixos, pensado na cadência mensal da Shiller — e a primeira execução em produção
+  (21/12/2026, 02h27) mostrou o preço disso: saíram **quatro** avisos, e dois não informavam
+  nada. `ust10` e `tips10` são fontes **diárias** com teto de 10 dias, então a vigência termina
+  sempre ~10 dias à frente e `10 <= 21` vale **todo dia**, com a fonte perfeitamente em dia.
+  Aviso que nasce ligado ensina a ignorar avisos — o mesmo mal que o silêncio, pela outra ponta.
+  `_antecedencia_do_aviso(teto)` limita a antecedência a **um terço** do prazo de validade:
+  21 dias para EPS (210) e CAPE (120), **3 dias** para os juros (10) — ou seja, fonte parada há
+  7 dias, quando feriado prolongado nas duas praças cabe em 4 ou 5. Conferido contra o estado
+  de 18/12: EPS e CAPE avisam, juros calam.
 - **"Fonte não retornou dados" era a única explicação para cartão vazio — e será falsa a
   partir de 28/12/2026.** Quando o insumo vence, a fonte respondeu normalmente: o que sumiu foi
   o dado, por força do teto de validade. As duas causas pedem ações opostas (problema na origem
@@ -200,7 +210,8 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   18/12. Nessa data o P/E do S&P, o earnings yield, o percentil e o prêmio sobre o juro real
   somem **todos juntos**, a menos que Shiller publique o 3T26 antes. Por isso o
   `_registrar_vigencia` passou a avisar **antes** do vencimento
-  (`AVISO_VENCIMENTO_DIAS = 21`), e não só depois: o aviso antigo explicava um gráfico que já
+  (`AVISO_VENCIMENTO_DIAS = 21`, limitado a um terço do teto de cada fonte — ver a armadilha
+  do aviso permanente), e não só depois: o aviso antigo explicava um gráfico que já
   tinha esvaziado; este dá tempo de agir. Vinte e um dias cobrem três semanas de publicação
   mensal — pelo menos duas execuções com o aviso à vista antes do esvaziamento.
 - **O que chega pode não ser planilha, mesmo com HTTP 200.** `src/sources/spdji.py` agora
