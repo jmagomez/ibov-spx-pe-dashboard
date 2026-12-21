@@ -152,6 +152,19 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   quase estática, e o risco de servi-la velha não é número errado — é não conhecer um ticker
   que **entrou** no índice depois da última coleta, risco que a própria cobertura por peso já
   denuncia.
+- **Dois `git push` na mesma janela: quem chega depois perde os dados.** O run #117
+  (20/12/2026) coletou tudo, gerou os CSV e o painel, passou nos testes — e **falhou** no
+  último passo, com `! [rejected] main -> main (fetch first)`, porque outra execução
+  empurrou primeiro. O `concurrency: group: atualizacao` não fecha essa porta: ele serializa
+  execuções **desta** workflow e não impede outro ator de empurrar na mesma ref. O passo de
+  commit agora faz `git pull --rebase --autostash` e tenta de novo, até três vezes, e só então
+  falha alto. Dado publicado não pode depender de quem chegou primeiro.
+- **Passo pulado não escreve nada no log, e isso esconde a pergunta.** No mesmo run #117 o
+  diagnóstico saiu `skipped` porque a entrada não veio como `sim` — e no log "não houve
+  diagnóstico" ficou indistinguível de "o diagnóstico não achou nada". Duas correções: a
+  entrada `diagnostico` virou `type: choice` (`nao`/`sim`), para que "Sim", "s" ou "true" não
+  possam mais virar um pulo mudo, e há um passo que imprime `::notice::` dizendo qual valor
+  chegou quando o diagnóstico é pulado num disparo manual.
 - **"Indisponível" não é diagnóstico.** A S&P DJI, fonte **primária** do LPA do
   S&P 500, não responde desde pelo menos 16/12/2026, e o painel vem publicando o
   P/E sobre o LPA da substituta. A mesma frase cabe em três causas com correções
