@@ -219,6 +219,13 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   Shiller: o que é estável é a página, não o endereço. **A decisão de 21/12 não muda** — Shiller
   é a fonte do LPA —, mas deixa de ser "enquanto a S&P não volta" para "até que a S&P publique
   de novo, o que pode não acontecer".
+  **Primeira execução com o código novo (22/12/2026, 23h44 UTC):** do runner, a **página** do
+  índice também falhou — então o runner não enxerga nem a página que, de fora, abre normalmente.
+  Logo as duas hipóteses coexistem e o runner não consegue separá-las: do runner, a faixa de IP
+  é recusada em todo o domínio; de fora, o arquivo some do índice e só ele devolve 403. O aviso
+  passou a dizer isso ("o runner nao enxerga o dominio") com o status HTTP da página. Não há
+  como descobrir de dentro do runner se o arquivo existe; qualquer afirmação além disso seria
+  palpite.
 - **Antecedência de aviso é relativa ao teto da fonte, nunca absoluta.** O aviso prévio nasceu
   com 21 dias fixos, pensado na cadência mensal da Shiller — e a primeira execução em produção
   (21/12/2026, 02h27) mostrou o preço disso: saíram **quatro** avisos, e dois não informavam
