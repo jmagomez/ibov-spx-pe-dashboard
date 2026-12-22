@@ -1,0 +1,29 @@
+version: 2
+
+# Por que `github-actions` importa tanto quanto `pip` aqui: a migracao forcada
+# para Node 24 aposenta o runtime node20 das acoes, e uma acao parada nao
+# quebra no dia em que envelhece -- ela quebra no dia em que o GitHub desliga o
+# runtime, que e um dia que ninguem escolhe. Sem este arquivo, nao havia quem
+# avisasse.
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    # Um PR por semana com todas as acoes, e nao um PR por acao. O motivo nao e
+    # estetico: quem precisa clicar em merge e uma pessoa, porque o GitHub App
+    # deste conector nao escreve em .github/workflows/ (ele tem leitura em
+    # actions e escrita em codigo, issues e PRs -- a permissao `workflows` e
+    # declarada pelo app e nao esta la). Fila de PR que ninguem le e pior do
+    # que nenhuma.
+    groups:
+      acoes:
+        patterns:
+          - "*"
