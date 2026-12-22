@@ -29,7 +29,8 @@ from .config import (MAX_STALE_DAYS_CAPE, MAX_STALE_DAYS_EPS_MENSAL,
                      MAX_STALE_DAYS_LUCRO_ANUAL,
                      MAX_STALE_DAYS_LUCRO_TRIMESTRAL, PROCESSED,
                      REPORTING_LAG_DAYS_INDEX, REPORTING_LAG_DAYS_PIT,
-                     REPORTING_LAG_DAYS_PIT_DEZEMBRO, STAT_WINDOW, ITR_INICIO)
+                     REPORTING_LAG_DAYS_PIT_DEZEMBRO, SHILLER_PAGINA,
+                     STAT_WINDOW, ITR_INICIO)
 from .sources import ativos, b3, cvm, juros, prices, shiller, spdji
 
 logging.basicConfig(level=logging.INFO,
@@ -225,6 +226,7 @@ def build_spx(status: Status) -> pd.DataFrame:
                 f"12m interpolado do trimestral, dado ate {eps_m.index.max().date()}): a "
                 f"fonte primaria (S&P Dow Jones Indices) nao respondeu -- {erros_eps[0]}. "
                 "O P/E publicado e o P/E desse LPA, nao o da administradora do indice.")
+            _avisar_se_veio_do_pin(status, eps_m.attrs)
         except Exception as exc2:  # noqa: BLE001
             erros_eps.append(f"shiller: {str(exc2)[:150]}")
             st.detalhe = " | ".join(erros_eps)
@@ -258,7 +260,9 @@ def build_spx(status: Status) -> pd.DataFrame:
         st.ok, st.obs = True, len(cape)
         st.inicio, st.fim = str(cape.index.min().date()), str(cape.index.max().date())
         espelho = str(cape.attrs.get("espelho", ""))[-60:]
-        st.detalhe = f"espelho: ...{espelho}" if espelho else ""
+        origem = str(cape.attrs.get("origem", "pin"))
+        st.detalhe = (f"espelho: ...{espelho}" if espelho else "") + f" [origem: {origem}]"
+        _avisar_se_veio_do_pin(status, cape.attrs)
     except Exception as exc:  # noqa: BLE001
         st.detalhe = str(exc)
         log.error("cape_shiller falhou: %s", exc)
@@ -267,6 +271,25 @@ def build_spx(status: Status) -> pd.DataFrame:
     _juros(status, out)
     _historia_longa(status, out)
     return out
+
+
+_AVISO_PIN = (
+    "A planilha Shiller foi lida de ENDERECO FIXO, nao do link publicado na pagina "
+    "({pagina}). Endereco fixo de CDN de construtor de site e imutavel por upload: "
+    "ele continua servindo, com HTTP 200 e arquivo integro, a copia do dia em que "
+    "foi fixado. Foi assim que o painel passou 106 execucoes seguidas, todas \"ok\", "
+    "sobre a copia de 02/09/2026. Se este aviso persistir, o layout da pagina mudou "
+    "e o resolvedor precisa de conserto -- o dado abaixo pode estar congelado."
+)
+
+
+def _avisar_se_veio_do_pin(status: Status, attrs: dict) -> None:
+    """Um aviso por execucao, ainda que CAPE e LPA leiam o mesmo arquivo."""
+    if str(attrs.get("origem", "")) != "pin":
+        return
+    texto = _AVISO_PIN.format(pagina=SHILLER_PAGINA)
+    if texto not in status.avisos:
+        status.avisos.append(texto)
 
 
 def _juros(status: Status, out: pd.DataFrame) -> None:

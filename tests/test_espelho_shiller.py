@@ -28,6 +28,21 @@ NOVO = "https://exemplo/downloads/70fec4f5/ie_data.xls"
 LEGADO = "https://exemplo/downloads/ie_data.xls"
 
 
+@pytest.fixture(autouse=True)
+def _pagina_fora_do_ar():
+    """Esta suite e offline e trata da escolha ENTRE enderecos fixos.
+
+    Desde 2026-12-21 o pipeline tenta primeiro resolver o link na pagina do
+    Shiller; sem este mock, cada teste daqui faria uma requisicao de verdade.
+    Com a pagina indisponivel, _enderecos() cai para a lista fixa -- que e
+    exatamente a premissa destes testes. A resolucao na pagina tem suite
+    propria: tests/test_link_vigente_shiller.py.
+    """
+    with mock.patch.object(shiller, "get",
+                           side_effect=SourceUnavailable("suite offline")):
+        yield
+
+
 def _planilha(ate: str) -> pd.DataFrame:
     """Aba Data minima, no layout real: col 0 = AAAA.MM, col 1 = P, col 3 = E."""
     meses = pd.date_range("2010-01-01", ate, freq="MS")
