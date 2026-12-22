@@ -203,6 +203,22 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   definitivo** — não mais "substituta até resolver". O estágio continua saindo `degradado`,
   com aviso próprio, e cada cartão declara a safra do insumo; a tentativa diária contra a
   S&P DJI continua (custa 9 s) porque bloqueio de borda é reversível sem aviso.
+  **Revisão de 22/12/2026 — o veredito "bloqueio de borda" não resiste a um controle.** O
+  diagnóstico acima mediu o arquivo, mas não mediu um arquivo vizinho. Medido depois, de fora do
+  runner: `sp-500-buyback.xlsx`, na **mesma pasta** (`additional-material/`), baixa normalmente
+  como xlsx, e `sp-500-eps-est.xlsx` segue com 403 (inclusive via `/premium/`). A página pública
+  do índice (`SPDJI_PAGINA_INDICE`), que lista os documentos "Additional Info", mostra brochure,
+  scorecard GICS e buybacks — **nenhuma planilha de LPA**. Isso aponta para arquivo retirado ou
+  movido, não para recusa da faixa de IP (a Akamai devolve a mesma página de erro para os dois
+  casos, e foi isso que enganou o diagnóstico). Contexto, de fonte secundária: o autor da
+  planilha, Howard Silverblatt, se aposentou em 31/01/2026. Não há prova de qual foi a causa; o
+  que há é que o controle contradiz a hipótese anterior. `spdji.py` agora consulta a página
+  quando o arquivo falha: se ela lista outro arquivo de LPA, usa-o; se não lista nenhum, o aviso
+  diz "AUSENTE da pagina publica" (causa no início, porque `build.py` corta o aviso em 150
+  caracteres); se lista o endereço antigo e ele é recusado, diz "bloqueio". Mesma regra do
+  Shiller: o que é estável é a página, não o endereço. **A decisão de 21/12 não muda** — Shiller
+  é a fonte do LPA —, mas deixa de ser "enquanto a S&P não volta" para "até que a S&P publique
+  de novo, o que pode não acontecer".
 - **Antecedência de aviso é relativa ao teto da fonte, nunca absoluta.** O aviso prévio nasceu
   com 21 dias fixos, pensado na cadência mensal da Shiller — e a primeira execução em produção
   (21/12/2026, 02h27) mostrou o preço disso: saíram **quatro** avisos, e dois não informavam
