@@ -64,10 +64,10 @@ jobs:
       MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Configurar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
@@ -124,7 +124,7 @@ jobs:
 
       - name: Publicar artefato
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dashboard-e-dados
           path: |
@@ -192,7 +192,7 @@ jobs:
           && steps.resumo.outputs.existe == 'sim'
           && env.MAIL_USERNAME != ''
           && (github.event_name != 'workflow_dispatch' || inputs.enviar_email == 'sim')
-        uses: dawidd6/action-send-mail@v3
+        uses: dawidd6/action-send-mail@v24
         with:
           server_address: smtp.gmail.com
           server_port: 465
