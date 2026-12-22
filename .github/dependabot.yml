@@ -17,3 +17,13 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # Um PR por semana com todas as acoes, e nao um PR por acao. O motivo nao e
+    # estetico: quem precisa clicar em merge e uma pessoa, porque o GitHub App
+    # deste conector nao escreve em .github/workflows/ (ele tem leitura em
+    # actions e escrita em codigo, issues e PRs -- a permissao `workflows` e
+    # declarada pelo app e nao esta la). Fila de PR que ninguem le e pior do
+    # que nenhuma.
+    groups:
+      acoes:
+        patterns:
+          - "*"
