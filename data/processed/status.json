@@ -1,20 +1,20 @@
 {
-  "gerado_em_utc": "2026-12-21T13:08:39+00:00",
+  "gerado_em_utc": "2026-12-22T12:40:17+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 17.0 anos (4267 pregoes)",
-      "obs": 4267,
+      "detalhe": "provedor: yfinance; horizonte: 17.0 anos (4268 pregoes)",
+      "obs": 4268,
       "inicio": "2010-01-04",
-      "fim": "2026-12-18",
+      "fim": "2026-12-21",
       "degradado": false
     },
     {
       "nome": "eps_spx",
       "ok": true,
-      "detalhe": "fonte SUBSTITUTA: planilha Shiller (coluna E, LPA 12m mensal, interpolado do trimestral) -- a primaria, S&P DJI, nao respondeu; espelho: ...3/downloads/70fec4f5-727f-4e53-b5f1-179af109c5fa/ie_data.xls; dado ate 2026-06-01 | spdji: https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-eps-est.xlsx indisponivel apos 3 tentativas: HTTPError: 403 Client Error: Forbi",
-      "obs": 4267,
+      "detalhe": "fonte SUBSTITUTA: planilha Shiller (coluna E, LPA 12m mensal, interpolado do trimestral) -- a primaria, S&P DJI, nao respondeu; espelho: ...e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls?ver=1796408277969; dado ate 2026-09-01 | spdji: https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-eps-est.xlsx indisponivel apos 3 tentativas: HTTPError: 403 Client Error: Forbi",
+      "obs": 4268,
       "inicio": "",
       "fim": "",
       "degradado": true
@@ -22,37 +22,37 @@
     {
       "nome": "cape_shiller",
       "ok": true,
-      "detalhe": "espelho: ...3/downloads/70fec4f5-727f-4e53-b5f1-179af109c5fa/ie_data.xls",
-      "obs": 201,
+      "detalhe": "espelho: ...e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls?ver=1796408277969 [origem: site]",
+      "obs": 204,
       "inicio": "2010-01-01",
-      "fim": "2026-09-01",
+      "fim": "2026-12-01",
       "degradado": false
     },
     {
       "nome": "juros_fred",
       "ok": true,
-      "detalhe": "ust10 4.98% em 2026-12-18 [fonte: Tesouro dos EUA (home.treasury.gov)] | tips10 2.84% em 2026-12-18 [fonte: Tesouro dos EUA (home.treasury.gov)]",
-      "obs": 4243,
+      "detalhe": "ust10 5.02% em 2026-12-21 [fonte: Tesouro dos EUA (home.treasury.gov)] | tips10 2.87% em 2026-12-21 [fonte: Tesouro dos EUA (home.treasury.gov)]",
+      "obs": 4244,
       "inicio": "2010-01-04",
-      "fim": "2026-12-18",
+      "fim": "2026-12-21",
       "degradado": false
     },
     {
       "nome": "historia_longa_shiller",
       "ok": true,
-      "detalhe": "P/E 24.7 no percentil 92 desde 1871 (mediana 15.1); CAPE 40.6 no percentil 99 desde 1881 (max 44.2 em 1999-12)",
-      "obs": 1866,
+      "detalhe": "P/E 24.9 no percentil 92 desde 1871 (mediana 15.1); CAPE 38.3 no percentil 98 desde 1881 (max 44.2 em 1999-12)",
+      "obs": 1869,
       "inicio": "1871-01-01",
-      "fim": "2026-06-01",
+      "fim": "2026-09-01",
       "degradado": false
     },
     {
       "nome": "precos_ibov",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 17.0 anos (4206 pregoes)",
-      "obs": 4206,
+      "detalhe": "provedor: yfinance; horizonte: 17.0 anos (4207 pregoes)",
+      "obs": 4207,
       "inicio": "2010-01-04",
-      "fim": "2026-12-18",
+      "fim": "2026-12-21",
       "degradado": false
     },
     {
@@ -77,7 +77,7 @@
       "nome": "cadastro_b3",
       "ok": true,
       "detalhe": "ponte codigo de negociacao -> CNPJ",
-      "obs": 3580,
+      "obs": 3583,
       "inicio": "",
       "fim": "",
       "degradado": false
@@ -95,7 +95,7 @@
       "nome": "pe_ibov",
       "ok": true,
       "detalhe": "cobertura da carteira 100.0%; 4072 linhas de lucro de 74 companhias; exigido >= 80% do PESO em cada data (coberto: min 85.6%, mediana 96.0%); indicador normalizado (base 100), NAO e P/E em nivel -- ver METODOLOGIA.md secao 4",
-      "obs": 3897,
+      "obs": 3898,
       "inicio": "",
       "fim": "",
       "degradado": false
@@ -103,45 +103,43 @@
     {
       "nome": "pl_ibov_nivel",
       "ok": true,
-      "detalhe": "P/L 12m 9.39x em 2026-12-18 (indice x redutor; cobertura 98.4% do peso); serie por papel 2011-04-04..2026-12-18, ultimo 9.39x; numerador por papel x B3: +0.01%",
-      "obs": 3720,
+      "detalhe": "P/L 12m 9.49x em 2026-12-21 (indice x redutor; cobertura 98.5% do peso); serie por papel 2011-04-04..2026-12-21, ultimo 9.52x; numerador por papel x B3: +0.32%",
+      "obs": 3721,
       "inicio": "",
       "fim": "",
       "degradado": false
     }
   ],
   "avisos": [
-    "eps_spx: a ultima observacao (2026-06-01) vence em 2026-12-28, daqui a 10 dia(s). Se a fonte nao publicar ate la, o trecho final da serie fica VAZIO -- e tudo que depende dela sai do painel junto.",
-    "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA 12m interpolado do trimestral, dado ate 2026-06-01): a fonte primaria (S&P Dow Jones Indices) nao respondeu -- spdji: https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-eps-est.xlsx indisponivel apos 3 tentativas: HTTPError: 403 Client Error: Forbi. O P/E publicado e o P/E desse LPA, nao o da administradora do indice.",
-    "cape_shiller: a ultima observacao (2026-09-01) vence em 2026-12-30, daqui a 12 dia(s). Se a fonte nao publicar ate la, o trecho final da serie fica VAZIO -- e tudo que depende dela sai do painel junto.",
+    "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA 12m interpolado do trimestral, dado ate 2026-09-01): a fonte primaria (S&P Dow Jones Indices) nao respondeu -- spdji: https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-eps-est.xlsx indisponivel apos 3 tentativas: HTTPError: 403 Client Error: Forbi. O P/E publicado e o P/E desse LPA, nao o da administradora do indice.",
     "6 CNPJ(s) apontam para mais de um codigo CVM e foram RECUSADOS em vez de desempatados por criterio arbitrario."
   ],
   "vigencias": [
     {
       "fonte": "eps_spx",
-      "ultima_observacao": "2026-06-01",
-      "vigente_ate": "2026-12-28",
-      "defasagem_dias": 200,
+      "ultima_observacao": "2026-09-01",
+      "vigente_ate": "2027-03-30",
+      "defasagem_dias": 111,
       "vencida": false
     },
     {
       "fonte": "cape_shiller",
-      "ultima_observacao": "2026-09-01",
-      "vigente_ate": "2026-12-30",
-      "defasagem_dias": 108,
+      "ultima_observacao": "2026-12-01",
+      "vigente_ate": "2027-03-31",
+      "defasagem_dias": 20,
       "vencida": false
     },
     {
       "fonte": "ust10",
-      "ultima_observacao": "2026-12-18",
-      "vigente_ate": "2026-12-28",
+      "ultima_observacao": "2026-12-21",
+      "vigente_ate": "2026-12-31",
       "defasagem_dias": 0,
       "vencida": false
     },
     {
       "fonte": "tips10",
-      "ultima_observacao": "2026-12-18",
-      "vigente_ate": "2026-12-28",
+      "ultima_observacao": "2026-12-21",
+      "vigente_ate": "2026-12-31",
       "defasagem_dias": 0,
       "vencida": false
     }
@@ -202,83 +200,83 @@
   "dfp_ausentes": [],
   "historico_longo": {
     "pe": {
-      "atual": 24.72,
+      "atual": 24.87,
       "percentil": 92.0,
       "mediana": 15.08,
-      "media": 16.22,
+      "media": 16.24,
       "p10": 9.21,
-      "p90": 23.61,
+      "p90": 23.68,
       "maximo": 123.73,
       "data_maximo": "2009-05-01",
       "inicio": "1871-01-01",
-      "fim": "2026-06-01",
-      "n": 1866,
-      "acima_do_atual": 150,
-      "data_atual": "2026-12-18"
+      "fim": "2026-09-01",
+      "n": 1869,
+      "acima_do_atual": 149,
+      "data_atual": "2026-12-21"
     },
     "cape": {
-      "atual": 40.58,
-      "percentil": 98.9,
-      "mediana": 16.61,
-      "media": 17.79,
+      "atual": 38.33,
+      "percentil": 97.8,
+      "mediana": 16.62,
+      "media": 17.83,
       "p10": 9.31,
-      "p90": 28.3,
+      "p90": 28.33,
       "maximo": 44.2,
       "data_maximo": "1999-12-01",
       "inicio": "1881-01-01",
-      "fim": "2026-09-01",
-      "n": 1749,
-      "acima_do_atual": 20,
-      "data_atual": "2026-12-18"
+      "fim": "2026-12-01",
+      "n": 1752,
+      "acima_do_atual": 38,
+      "data_atual": "2026-12-21"
     },
     "premio_cape": {
-      "atual": -0.38,
+      "atual": -0.26,
       "percentil": 0.7,
       "mediana": 3.29,
       "media": 2.94,
       "p10": 0.77,
-      "p90": 4.69,
+      "p90": 4.68,
       "maximo": 5.64,
       "data_maximo": "2012-11-08",
       "inicio": "2010-01-04",
-      "fim": "2026-12-18",
-      "n": 4267,
-      "acima_do_atual": 4239,
-      "data_atual": "2026-12-18"
+      "fim": "2026-12-21",
+      "n": 4268,
+      "acima_do_atual": 4236,
+      "data_atual": "2026-12-21"
     }
   },
   "pl_ibov": {
-    "pl": 9.3863,
-    "valor_carteira": 2293529829413.1045,
-    "valor_coberto": 2257750764074.26,
+    "pl": 9.4927,
+    "valor_carteira": 2318397428019.422,
+    "valor_coberto": 2283343258907.7676,
     "lucro_coberto": 240535882340.8816,
-    "cobertura_pct": 98.44,
-    "data": "2026-12-18",
-    "data_carteira": "2026-12-21",
-    "indice": 165061.0,
-    "redutor": 13895043.82872456,
+    "cobertura_pct": 98.488,
+    "data": "2026-12-21",
+    "data_carteira": "2026-12-22",
+    "indice": 167388.0,
+    "redutor": 13850439.86438348,
     "serie_inicio": "2011-04-04",
-    "serie_fim": "2026-12-18",
-    "serie_ultimo": 9.387,
+    "serie_fim": "2026-12-21",
+    "serie_ultimo": 9.523,
     "papeis_sem_preco": [],
-    "checagem_numerador_pct": 0.01,
+    "checagem_numerador_pct": 0.32,
     "excluidas": [],
     "peso_excluido_pct": 0.0
   },
   "reparo_validade": {
     "eps_ttm": {
-      "ultima_mudanca": "2026-06-01",
-      "vigente_ate": "2026-12-28",
+      "ultima_mudanca": "2026-09-01",
+      "vigente_ate": "2027-03-30",
       "pregoes_removidos": 0
     },
     "eps_ttm_pit": {
-      "ultima_mudanca": "2026-08-17",
-      "vigente_ate": "2027-03-15",
+      "ultima_mudanca": "2026-11-16",
+      "vigente_ate": "2027-06-14",
       "pregoes_removidos": 0
     },
     "cape": {
-      "ultima_mudanca": "2026-09-01",
-      "vigente_ate": "2026-12-30",
+      "ultima_mudanca": "2026-12-01",
+      "vigente_ate": "2027-03-31",
       "pregoes_removidos": 0
     }
   }
