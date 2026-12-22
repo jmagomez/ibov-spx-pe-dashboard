@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-12-22T18:43:04+00:00",
+  "gerado_em_utc": "2026-12-22T23:44:47+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
@@ -13,7 +13,7 @@
     {
       "nome": "eps_spx",
       "ok": true,
-      "detalhe": "fonte SUBSTITUTA: planilha Shiller (coluna E, LPA 12m mensal, interpolado do trimestral) -- a primaria, S&P DJI, nao respondeu; espelho: ...e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls?ver=1796408277969; dado ate 2026-09-01 | spdji: https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-eps-est.xlsx indisponivel apos 3 tentativas: HTTPError: 403 Client Error: Forbi",
+      "detalhe": "fonte SUBSTITUTA: planilha Shiller (coluna E, LPA 12m mensal, interpolado do trimestral) -- a primaria, S&P DJI, nao respondeu; espelho: ...e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls?ver=1796408277969; dado ate 2026-09-01 | spdji: planilha de LPA indisponivel (HTTPError 403) e a pagina publica do indice tambem falhou (SourceUnavailable): causa nao determinada",
       "obs": 4269,
       "inicio": "",
       "fim": "",
@@ -31,16 +31,16 @@
     {
       "nome": "juros_fred",
       "ok": true,
-      "detalhe": "ust10 5.02% em 2026-12-21 [fonte: Tesouro dos EUA (home.treasury.gov)] | tips10 2.87% em 2026-12-21 [fonte: Tesouro dos EUA (home.treasury.gov)]",
-      "obs": 4244,
+      "detalhe": "ust10 5.02% em 2026-12-22 [fonte: Tesouro dos EUA (home.treasury.gov)] | tips10 2.86% em 2026-12-22 [fonte: Tesouro dos EUA (home.treasury.gov)]",
+      "obs": 4245,
       "inicio": "2010-01-04",
-      "fim": "2026-12-21",
+      "fim": "2026-12-22",
       "degradado": false
     },
     {
       "nome": "historia_longa_shiller",
       "ok": true,
-      "detalhe": "P/E 24.7 no percentil 92 desde 1871 (mediana 15.1); CAPE 38.3 no percentil 98 desde 1881 (max 44.2 em 1999-12)",
+      "detalhe": "P/E 24.8 no percentil 92 desde 1871 (mediana 15.1); CAPE 38.3 no percentil 98 desde 1881 (max 44.2 em 1999-12)",
       "obs": 1869,
       "inicio": "1871-01-01",
       "fim": "2026-09-01",
@@ -76,11 +76,11 @@
     {
       "nome": "cadastro_b3",
       "ok": true,
-      "detalhe": "ponte codigo de negociacao -> CNPJ",
+      "detalhe": "CACHE de 2026-12-22T18:43:38+00:00 (0 dias); fonte indisponivel: https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetInitialCompanies/eyJsYW5ndWFnZSI6ICJwdC1iciIsICJwYWdlTnVtYmVyIjogMSwgInBhZ2VTaXplIjogMTAwfQ== indisponivel apos 3 tentativa",
       "obs": 3583,
       "inicio": "",
       "fim": "",
-      "degradado": false
+      "degradado": true
     },
     {
       "nome": "conciliacao_ibov",
@@ -103,7 +103,7 @@
     {
       "nome": "pl_ibov_nivel",
       "ok": true,
-      "detalhe": "P/L 12m 9.49x em 2026-12-21 (indice x redutor; cobertura 98.5% do peso); serie por papel 2011-04-04..2026-12-22, ultimo 9.37x; numerador por papel x B3: +0.32%",
+      "detalhe": "P/L 12m 9.49x em 2026-12-21 (indice x redutor; cobertura 98.5% do peso); serie por papel 2011-04-04..2026-12-22, ultimo 9.41x; numerador por papel x B3: +0.32%",
       "obs": 3722,
       "inicio": "",
       "fim": "",
@@ -111,7 +111,8 @@
     }
   ],
   "avisos": [
-    "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA 12m interpolado do trimestral, dado ate 2026-09-01): a fonte primaria (S&P Dow Jones Indices) nao respondeu -- spdji: https://www.spglobal.com/spdji/en/documents/additional-material/sp-500-eps-est.xlsx indisponivel apos 3 tentativas: HTTPError: 403 Client Error: Forbi. O P/E publicado e o P/E desse LPA, nao o da administradora do indice.",
+    "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA 12m interpolado do trimestral, dado ate 2026-09-01): a fonte primaria (S&P Dow Jones Indices) nao respondeu -- spdji: planilha de LPA indisponivel (HTTPError 403) e a pagina publica do indice tambem falhou (SourceUnavailable): causa nao determinada. O P/E publicado e o P/E desse LPA, nao o da administradora do indice.",
+    "Cadastro de listadas da B3 indisponivel: a conciliacao usou a ultima coleta real, de 0 dia(s) atras. Um ticker que tenha entrado no indice depois disso nao sera reconhecido -- e a cobertura por peso, abaixo, mostra o efeito.",
     "6 CNPJ(s) apontam para mais de um codigo CVM e foram RECUSADOS em vez de desempatados por criterio arbitrario."
   ],
   "vigencias": [
@@ -131,16 +132,16 @@
     },
     {
       "fonte": "ust10",
-      "ultima_observacao": "2026-12-21",
-      "vigente_ate": "2026-12-31",
-      "defasagem_dias": 1,
+      "ultima_observacao": "2026-12-22",
+      "vigente_ate": "2027-01-01",
+      "defasagem_dias": 0,
       "vencida": false
     },
     {
       "fonte": "tips10",
-      "ultima_observacao": "2026-12-21",
-      "vigente_ate": "2026-12-31",
-      "defasagem_dias": 1,
+      "ultima_observacao": "2026-12-22",
+      "vigente_ate": "2027-01-01",
+      "defasagem_dias": 0,
       "vencida": false
     }
   ],
@@ -200,8 +201,8 @@
   "dfp_ausentes": [],
   "historico_longo": {
     "pe": {
-      "atual": 24.74,
-      "percentil": 91.9,
+      "atual": 24.76,
+      "percentil": 92.0,
       "mediana": 15.08,
       "media": 16.24,
       "p10": 9.21,
@@ -211,7 +212,7 @@
       "inicio": "1871-01-01",
       "fim": "2026-09-01",
       "n": 1869,
-      "acima_do_atual": 152,
+      "acima_do_atual": 150,
       "data_atual": "2026-12-22"
     },
     "cape": {
@@ -230,7 +231,7 @@
       "data_atual": "2026-12-22"
     },
     "premio_cape": {
-      "atual": -0.26,
+      "atual": -0.25,
       "percentil": 0.8,
       "mediana": 3.29,
       "media": 2.94,
@@ -241,7 +242,7 @@
       "inicio": "2010-01-04",
       "fim": "2026-12-22",
       "n": 4269,
-      "acima_do_atual": 4236,
+      "acima_do_atual": 4233,
       "data_atual": "2026-12-22"
     }
   },
@@ -257,7 +258,7 @@
     "redutor": 13850439.86438348,
     "serie_inicio": "2011-04-04",
     "serie_fim": "2026-12-22",
-    "serie_ultimo": 9.372,
+    "serie_ultimo": 9.412,
     "papeis_sem_preco": [],
     "checagem_numerador_pct": 0.32,
     "excluidas": [],
