@@ -49,7 +49,10 @@ def test_indice_e_sempre_de_data(nome, datas, freq):
             f"{nome}: indice de {rotulo} veio {type(s.index).__name__}, "
             "nao DatetimeIndex"
         )
-        assert s.index.dtype == "datetime64[ns]"
+        # Tipo, nao resolucao: o pandas 3 passou a inferir datetime64[us]/[s] em
+        # vez de [ns] (visto no CI do PR do pandas 3.1.2, 22/12/2026). O que o
+        # teste protege e indice de DATA contra indice de OBJETO.
+        assert pd.api.types.is_datetime64_any_dtype(s.index.dtype), s.index.dtype
 
 
 def test_so_dfp_nao_perde_observacao_nem_marca_como_trimestral():
