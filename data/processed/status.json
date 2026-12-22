@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-12-22T16:05:24+00:00",
+  "gerado_em_utc": "2026-12-22T18:43:04+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
@@ -200,8 +200,8 @@
   "dfp_ausentes": [],
   "historico_longo": {
     "pe": {
-      "atual": 24.72,
-      "percentil": 91.8,
+      "atual": 24.74,
+      "percentil": 91.9,
       "mediana": 15.08,
       "media": 16.24,
       "p10": 9.21,
@@ -211,7 +211,7 @@
       "inicio": "1871-01-01",
       "fim": "2026-09-01",
       "n": 1869,
-      "acima_do_atual": 153,
+      "acima_do_atual": 152,
       "data_atual": "2026-12-22"
     },
     "cape": {
@@ -257,7 +257,7 @@
     "redutor": 13850439.86438348,
     "serie_inicio": "2011-04-04",
     "serie_fim": "2026-12-22",
-    "serie_ultimo": 9.369,
+    "serie_ultimo": 9.372,
     "papeis_sem_preco": [],
     "checagem_numerador_pct": 0.32,
     "excluidas": [],
