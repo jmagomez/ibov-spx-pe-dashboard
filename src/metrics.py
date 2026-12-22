@@ -271,7 +271,18 @@ def serie_12m_empresa(lucros_empresa: pd.DataFrame) -> tuple[pd.Series, pd.Serie
     Devolve (valores, eh_trimestral), ambos indexados pela data de referencia.
     """
     g = sem_zero_de_formulario(lucros_empresa)
-    ltm = pd.Series(dtype="float64")
+    # Serie vazia COM indice de data, e nao com o RangeIndex que o construtor
+    # daria por omissao. A diferenca so aparece quando a companhia nao tem
+    # trimestre nenhum (caso real: trecho so com DFP): ai `ltm` fica vazia e o
+    # `append` abaixo junta um indice vazio com um DatetimeIndex. O pandas 2
+    # ignora a parte vazia ao decidir o dtype do resultado e devolve
+    # DatetimeIndex; a mensagem de depreciacao avisa, com estas palavras, que
+    # "in a future version, this will no longer exclude empty items when
+    # determining the result dtype". Quando isso valer, o indice de `eh_tri`
+    # pode deixar de ser de data -- e tudo que vem depois (reindex por pregao,
+    # comparacao com Timestamp, step_to_daily) passa a trabalhar sobre um
+    # indice de objeto, sem erro e com resultado errado.
+    ltm = pd.Series(dtype="float64", index=pd.DatetimeIndex([]))
     if "freq" in g.columns and (g["freq"] == "T").any():
         ltm = ttm_from_quarterly(completar_quarto_trimestre(g)).dropna()
     if "freq" in g.columns:
@@ -280,7 +291,13 @@ def serie_12m_empresa(lucros_empresa: pd.DataFrame) -> tuple[pd.Series, pd.Serie
         anu = g.iloc[0:0]
     anual = anu.groupby("data_fim")["lucro"].sum().sort_index().astype("float64")
     anual = anual[~anual.index.isin(ltm.index)]
-    valores = pd.concat([ltm, anual]).sort_index()
+    # "To retain the old behavior, exclude the empty entries before the concat
+    # operation" -- a propria mensagem de depreciacao diz o que fazer. Feito
+    # aqui, em vez de silenciado com filterwarnings: o objetivo nao e calar o
+    # aviso, e deixar de depender do comportamento que ele deprecia.
+    partes = [p for p in (ltm, anual) if not p.empty]
+    valores = (pd.concat(partes).sort_index() if partes
+               else pd.Series(dtype="float64", index=pd.DatetimeIndex([])))
     eh_tri = pd.Series(np.r_[np.ones(len(ltm)), np.zeros(len(anual))],
                        index=ltm.index.append(anual.index)).sort_index()
     return valores, eh_tri
