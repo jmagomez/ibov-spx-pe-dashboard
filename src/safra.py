@@ -20,7 +20,11 @@ import pandas as pd
 
 ROTULO_INSUMO = {
     "eps_spx": "LPA 12m",
-    "cape_shiller": "lucro medio de 10 anos (CAPE)",
+    # O CAPE e um ponto MENSAL da planilha de Shiller, calculado sobre o preco
+    # medio do mes, e repetido em todos os pregoes do mes. Em 12/2026 ficou em
+    # 38,33 de 01 a 22/12 com o S&P 500 entre 6.893 e 7.406: o rotulo antigo
+    # ("lucro medio de 10 anos") nao dizia que o preco tambem e do mes.
+    "cape_shiller": "CAPE mensal da Shiller (preco medio do mes)",
     "lucro_cvm": "lucro 12m (CVM)",
     "ust10": "juro nominal de 10 anos",
     "tips10": "juro real de 10 anos",
@@ -139,5 +143,3 @@ def insumo_do_cartao(chave: str, safras_por_fonte: dict) -> dict | None:
         "idade_dias": idade,
         "degradada": bool(info.get("degradada")),
     }
-
-
