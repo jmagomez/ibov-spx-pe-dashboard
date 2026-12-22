@@ -65,6 +65,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
 
       - name: Configurar Python
         uses: actions/setup-python@v7
@@ -158,7 +160,7 @@ jobs:
               exit 0
             fi
             echo "::warning::push rejeitado (tentativa $tentativa); rebase e nova tentativa"
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}"
           done
           echo "::error::push rejeitado tres vezes seguidas; os dados desta execucao NAO foram publicados"
           exit 1
