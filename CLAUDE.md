@@ -138,7 +138,7 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   04/12/2026 (`0d0587e6…`), e o painel tinha somado **106 execuções diárias
   consecutivas**, todas com os estágios `ok`, sobre a cópia de setembro — com a
   coluna E parada em 01/06/2026, a dez dias de vencer o teto de validade e
-  esvaziar P/E, earnings yield, percentil e prêmio de juro real de uma vez.
+  esvaziar P/E, earnings yield, percentil e prêmio de juro real 10a de uma vez.
   Desde então o pipeline resolve o `href` na própria página
   (`shiller.resolver_no_site`, `SHILLER_PAGINA`) e só cai para a lista fixa se a
   página falhar — caso em que a origem vira `pin` no `status.json` e **aviso no
@@ -232,8 +232,8 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   teria escondido um congelamento nosso atrás de uma folga de validade inventada. Por isso o
   `_registrar_vigencia` passou a avisar **antes** do vencimento
   (`AVISO_VENCIMENTO_DIAS = 21`, limitado a um terço do teto de cada fonte — ver a armadilha
-  do aviso permanente), e não só depois: o aviso antigo explicava um gráfico que já
-  tinha esvaziado; este dá tempo de agir. Vinte e um dias cobrem três semanas de publicação
+  do aviso permanente), e não só depois: o aviso antigo explicava um gráfico que já tinha
+  esvaziado; este dá tempo de agir. Vinte e um dias cobrem três semanas de publicação
   mensal — pelo menos duas execuções com o aviso à vista antes do esvaziamento.
 - **O que chega pode não ser planilha, mesmo com HTTP 200.** `src/sources/spdji.py` agora
   confere a assinatura (`PK\x03\x04` ou OLE2) antes de entregar ao pandas, e diz
@@ -249,6 +249,25 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   210 dias, e o 2T26 era mesmo o último trimestre fechado. O defeito era de
   leitura. A idade da série de uma razão mede o numerador; quem quiser saber a
   idade do número precisa da safra do denominador (`src/safra.py`).
+- **O CAPE do cartão é um ponto mensal, e a data grande do cartão não é a dele.** A planilha de
+  Shiller traz um CAPE por mês, calculado sobre o **preço médio do mês** (ele próprio descreve
+  assim o preço na página `shillerdata.com`), e `step_to_daily` repete esse ponto em todos os
+  pregões do mês. Em dezembro/2026 o CAPE ficou em 38,33 nos 16 pregões de 01 a 22/12 enquanto o
+  S&P 500 foi de 6.893 a 7.406 (7,4% de amplitude); o e-mail mostrava "em 22/12/2026" e variação
+  0,00, o que lê como CAPE de hoje. O número não está errado — é de outro preço. O rótulo do
+  insumo (`safra.ROTULO_INSUMO`) agora diz "CAPE mensal da Shiller (preco medio do mes)". Não
+  reescalar o CAPE pelo preço do dia sem decisão explícita: seria uma estimativa derivada, e o
+  repositório publica só o que a fonte trouxe. Se a decisão for reescalar, o denominador é
+  `preco_shiller_do_mes / cape_do_mes` (já está em `fetch_tabela`), constante dentro do mês.
+- **Conferência de 22/12/2026: o LPA substituto não está mais velho do que a primária estaria.**
+  Medido de fora do runner: a página da Shiller publica o mesmo upload que o pipeline lê (UUID
+  `0d0587e6…`), então não há planilha mais nova; a S&P DJI segue recusando (também de fora do
+  runner) e a página pública do índice não expõe link para a planilha de LPA. O 3T26 é o último
+  trimestre fechado nas duas. Contra a FactSet (*Earnings Insight* de 18/12/2026, P/E trailing
+  22,6 no fechamento de 7.196,60), o painel dá 24,35 no mesmo fechamento: a diferença é de
+  **base de lucro** (LPA de 295,52 aqui contra ~318,4 implícito lá; o painel usa GAAP), não de
+  trimestre. Os "112 dias" do cartão contam a partir do 1º dia do mês do 3T26 (01/09), então
+  superestimam em 29 dias a idade desde o fim do trimestre.
 - **Cache da CVM servido como `ok` limpo.** O estágio `lucros_cvm` montava o
   aviso de cache e mesmo assim não marcava `degradado` — o painel mostrava
   pastilha verde para número vindo de coleta antiga. Corrigido junto com o item
