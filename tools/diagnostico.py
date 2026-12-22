@@ -37,9 +37,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import diagnostico_juros  # noqa: E402
 import diagnostico_spdji  # noqa: E402
+import diagnostico_yfinance  # noqa: E402
 
 if __name__ == "__main__":
     # Soma dos codigos de saida: um diagnostico que falha nao impede o outro de
     # ser impresso -- a execucao manual existe para colher as duas respostas de
     # uma vez.
-    sys.exit(diagnostico_juros.main() + diagnostico_spdji.main())
+    # O de yfinance entra aqui, e nao num workflow novo, por um motivo
+    # pratico: a entrada `diagnostico` de update.yml ja existe e ja e
+    # `type: choice`, entao a comparacao fica a um disparo manual de distancia
+    # sem que nenhum arquivo de workflow precise mudar. Ele instala a candidata
+    # num diretorio temporario -- os outros dois so fazem GET --, e por isso
+    # custa alguns minutos a mais quando o disparo pede diagnostico.
+    sys.exit(diagnostico_juros.main()
+             + diagnostico_spdji.main()
+             + diagnostico_yfinance.main())

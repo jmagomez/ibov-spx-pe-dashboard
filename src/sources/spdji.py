@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import io
 import logging
+import re
+from urllib.parse import urljoin
 
 import pandas as pd
 
@@ -20,6 +22,17 @@ from ..config import SPDJI_EPS_XLSX
 from .http import SourceUnavailable, get
 
 log = logging.getLogger(__name__)
+
+# Pagina publica do indice, que lista os documentos "Additional Info". Segue a
+# regra do repositorio para fonte servida por CMS (ver Shiller): endereco de
+# arquivo nao e estavel, a PAGINA que o publica e. Em 22/12/2026 a planilha de
+# LPA responde 403 enquanto outra planilha da MESMA pasta (sp-500-buyback.xlsx)
+# baixa normalmente e a pagina do indice nao lista mais nenhum arquivo de LPA --
+# o que aponta para arquivo retirado, e nao para bloqueio da faixa de IP.
+SPDJI_PAGINA_INDICE = "https://www.spglobal.com/spdji/en/indices/equity/sp-500/"
+
+_HREF_PLANILHA = re.compile(r"""href=["']?([^"'\s>]+\.xlsx?)""", re.IGNORECASE)
+_PISTA_DE_LPA = re.compile(r"eps|earning", re.IGNORECASE)
 
 # Rotulos procurados no cabecalho das colunas de EPS. A planilha muda de layout
 # ocasionalmente, entao a busca e por conteudo, nao por posicao fixa.
@@ -70,6 +83,50 @@ def _scan_for_quarterly_eps(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def planilhas_da_pagina(html: str, base: str = SPDJI_PAGINA_INDICE) -> list[str]:
+    """URLs absolutas de planilhas (.xlsx/.xls) linkadas na pagina, sem repeticao."""
+    vistas: list[str] = []
+    for href in _HREF_PLANILHA.findall(html):
+        url = urljoin(base, href)
+        if url not in vistas:
+            vistas.append(url)
+    return vistas
+
+
+def _baixar_com_diagnostico(exc_original: SourceUnavailable) -> bytes:
+    """A planilha de producao falhou: consulta a pagina publica antes de desistir.
+
+    Se a pagina lista OUTRO arquivo de LPA, ele e usado (a S&P pode ter movido o
+    arquivo). Se nao lista nenhum, o erro passa a dizer isso -- causa diferente
+    de "bloqueio de borda", e que pede reacao diferente. A causa vai no INICIO
+    da mensagem: o build corta o aviso em 150 caracteres.
+    """
+    try:
+        html = get(SPDJI_PAGINA_INDICE, retries=2).decode("utf-8", "replace")
+    except Exception as exc_pagina:  # noqa: BLE001
+        raise SourceUnavailable(
+            f"planilha de LPA indisponivel ({exc_original.resumo()}) e a pagina publica do "
+            f"indice tambem falhou ({type(exc_pagina).__name__}): causa nao determinada",
+            causa=exc_original.causa, http_status=exc_original.http_status) from exc_original
+    links = planilhas_da_pagina(html)
+    de_lpa = [u for u in links if _PISTA_DE_LPA.search(u)]
+    outros = [u for u in de_lpa if u != SPDJI_EPS_XLSX]
+    if outros:
+        log.warning("S&P DJI: arquivo de LPA no endereco antigo falhou; a pagina publica "
+                    "lista %s", outros[0])
+        return get(outros[0])
+    nomes = ", ".join(u.rsplit("/", 1)[-1] for u in links) or "nenhuma planilha"
+    if SPDJI_EPS_XLSX in de_lpa:
+        raise SourceUnavailable(
+            f"planilha de LPA listada na pagina do indice mas recusada "
+            f"({exc_original.resumo()}): bloqueio de acesso",
+            causa=exc_original.causa, http_status=exc_original.http_status) from exc_original
+    raise SourceUnavailable(
+        f"planilha de LPA AUSENTE da pagina publica do indice ({exc_original.resumo()} no "
+        f"arquivo; a pagina lista: {nomes}): provavel retirada, nao bloqueio",
+        causa=exc_original.causa, http_status=exc_original.http_status) from exc_original
+
+
 def fetch_sp500_quarterly_eps() -> pd.DataFrame:
     """DataFrame indexado por fim de trimestre com eps_as_reported e/ou eps_operating.
 
@@ -78,7 +135,10 @@ def fetch_sp500_quarterly_eps() -> pd.DataFrame:
     (trailing); misturar estimativa em uma serie rotulada como historica seria
     exatamente o tipo de contaminacao que o projeto se propoe a evitar.
     """
-    raw = get(SPDJI_EPS_XLSX)
+    try:
+        raw = get(SPDJI_EPS_XLSX)
+    except SourceUnavailable as exc:
+        raw = _baixar_com_diagnostico(exc)
     # Planilha e um zip (xlsx) ou um OLE2 (xls). Corpo que comeca com '<' e
     # PAGINA -- e nesse caso a mensagem precisa dizer isso, nao
     # "Excel file format cannot be determined", que manda procurar engine.
