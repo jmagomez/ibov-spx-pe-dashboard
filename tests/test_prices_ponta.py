@@ -20,7 +20,7 @@ def _s(**dias):
 BASE = _s(d17=100, d18=101, d21=102)
 
 
-def _fontes(monkeypatch, cinco_dias, stooq):
+def _fontes(monkeypatch, cinco_dias, stooq, oficial=RuntimeError("oficial fora")):
     def fonte(valor):
         def f(*_a, **_k):
             if isinstance(valor, Exception):
@@ -29,6 +29,8 @@ def _fontes(monkeypatch, cinco_dias, stooq):
         return f
     monkeypatch.setattr(prices, "_via_yfinance", fonte(cinco_dias))
     monkeypatch.setitem(prices.PROVEDORES, "stooq", fonte(stooq))
+    monkeypatch.setattr(prices, "_via_b3", fonte(oficial))
+    monkeypatch.setattr(prices, "_via_fred_curto", fonte(oficial))
 
 
 def test_completa_com_a_janela_curta_e_diz_quem(monkeypatch):
@@ -73,3 +75,37 @@ def test_segunda_feira_espera_a_sexta(monkeypatch):
     s, nota = prices.completar_ponta(_s(d17=100, d18=101), "spx",
                                      pd.Timestamp("2026-12-21 12:00", tz="UTC"))
     assert nota == ""
+
+
+@pytest.mark.parametrize("indice,nome", [("ibov", "B3"), ("spx", "FRED")])
+def test_a_fonte_oficial_vem_primeiro(monkeypatch, indice, nome):
+    _fontes(monkeypatch, AssertionError(), AssertionError(), _s(d18=101, d21=102, d22=103))
+    s, nota = prices.completar_ponta(BASE, indice, AGORA)
+    assert s.iloc[-1] == 103 and f"completado por {nome}" in nota
+
+
+def test_a_nota_diz_por_que_cada_fonte_nao_completou(monkeypatch):
+    _fontes(monkeypatch, _s(d18=101, d21=102), _s(d18=101, d21=110, d22=103))
+    _, nota = prices.completar_ponta(BASE, "ibov", AGORA)
+    assert "B3 falhou" in nota and "yfinance 5d vai so ate 2026-12-21" in nota
+    assert "stooq diverge" in nota
+
+
+def test_grade_da_b3():
+    grade = {"results": [{"day": 21, "rateValue11": "160.000,10", "rateValue12": "167.388,25"},
+                         {"day": 22, "rateValue11": None, "rateValue12": "165.900,00"},
+                         {"day": 31, "rateValue11": None, "rateValue12": None}]}
+    s = prices.b3._parse_fechamento_indice(grade, 2026)
+    assert s[pd.Timestamp("2026-12-21")] == 167388.25 and len(s) == 3
+    with pytest.raises(prices.SourceUnavailable):
+        prices.b3._parse_fechamento_indice({"results": None}, 2026)
+
+
+def test_janeiro_sobrevive_a_grade_nova_vazia(monkeypatch):
+    def anual(ano):
+        if ano == 2027:
+            raise prices.SourceUnavailable("vazia")
+        return _s(d21=102, d22=103)
+    monkeypatch.setattr(prices.b3, "fetch_ibov_fechamento", anual)
+    s = prices._via_b3("ibov", pd.Timestamp("2027-01-04 12:00", tz="UTC"))
+    assert len(s) == 2

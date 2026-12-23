@@ -304,9 +304,11 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   19h de Nova York ainda mostra o pregão **anterior**.
 - **Provedor atrasado não é provedor que falhou.** Em 23/12/2026, às 12h UTC, o histórico longo do
   Yahoo veio sem o fechamento de 22/12 e o painel ficou um pregão atrás com o estágio `ok`.
-  `prices.completar_ponta` busca só os dias que faltam (yfinance 5d, depois stooq) e só aceita a
-  barra se a fonte concordar em dois pregões em comum. O `detalhe` diz quem completou ou qual dia
-  falta. As versões 1.5.2 e 1.9.0 do yfinance tratam igual a barra nula: não foi o bump.
+  `prices.completar_ponta` busca só os dias que faltam (a fonte oficial — B3 para o
+  Ibovespa, FRED para o S&P —, depois yfinance 5d e stooq) e só aceita a barra se a fonte concordar
+  em dois pregões em comum. O `detalhe` diz quem completou ou por que cada fonte não completou. O
+  último preço do Yahoo depois do pregão **não** serve de fechamento: em 22/12 ele dava 165.944,875
+  para o Ibovespa, cujos fechamentos consolidados na série são inteiros. As versões 1.5.2 e 1.9.0 do yfinance tratam igual a barra nula: não foi o bump.
 - **Cache da CVM servido como `ok` limpo.** O estágio `lucros_cvm` montava o
   aviso de cache e mesmo assim não marcava `degradado` — o painel mostrava
   pastilha verde para número vindo de coleta antiga. Corrigido junto com o item

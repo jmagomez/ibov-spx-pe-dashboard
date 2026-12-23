@@ -15,7 +15,7 @@ import logging
 
 import pandas as pd
 
-from ..config import (B3_INDEX_PORTFOLIO, B3_LISTED_COMPANIES, CADASTRO_B3_CACHE,
+from ..config import (B3_INDEX_CLOSE, B3_INDEX_PORTFOLIO, B3_LISTED_COMPANIES, CADASTRO_B3_CACHE,
                       CADASTRO_B3_CACHE_META, MAX_STALE_DAYS_CADASTRO)
 from .http import SourceUnavailable, get
 
@@ -91,6 +91,41 @@ def ler_cabecalho(header: dict) -> dict:
     if pd.notna(data):
         out["data_carteira"] = str(data.date())
     return out
+
+
+def _parse_fechamento_indice(payload: dict, ano: int) -> pd.Series:
+    """Grade dia x mes (`day`, `rateValue1`..`rateValue12`) -> serie por data.
+
+    Codigo de indice desconhecido devolve HTTP 200 com `results` nulo: e erro, e
+    nao "sem pregao".
+    """
+    linhas = (payload or {}).get("results")
+    if not linhas:
+        raise SourceUnavailable("B3: grade de fechamento do indice veio vazia")
+    valores = {}
+    for linha in linhas:
+        for mes in range(1, 13):
+            v = _numero_br(linha.get(f"rateValue{mes}"))
+            if v:
+                valores[pd.Timestamp(year=ano, month=mes, day=int(linha["day"]))] = v
+    if not valores:
+        raise SourceUnavailable("B3: grade de fechamento sem nenhum valor")
+    return pd.Series(valores, dtype="float64").sort_index()
+
+
+def fetch_ibov_fechamento(ano: int) -> pd.Series:
+    """Fechamento oficial do Ibovespa no ano, publicado pela propria B3."""
+    ultimo: Exception | None = None
+    for codigo in ("IBOV", "IBOVESPA"):
+        params = {"index": codigo, "language": "pt-br", "year": str(ano)}
+        token = base64.b64encode(json.dumps(params).encode()).decode()
+        try:
+            raw = get(B3_INDEX_CLOSE + token, headers={"Accept": "application/json"},
+                      timeout=30, retries=2)
+            return _parse_fechamento_indice(json.loads(raw), ano)
+        except Exception as exc:  # noqa: BLE001
+            ultimo = exc
+    raise SourceUnavailable(f"B3 fechamento do indice {ano}: {str(ultimo)[:160]}")
 
 
 def fetch_empresas_listadas() -> pd.DataFrame:
