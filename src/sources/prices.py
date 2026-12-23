@@ -249,6 +249,33 @@ def _via_fred_curto(indice: str) -> pd.Series:
     return _parse_fred_csv(raw.decode("utf-8", errors="replace"), series_id)
 
 
+def _via_ultimo_negocio(indice: str) -> pd.Series:
+    """Serie curta do Yahoo mais o ultimo negocio, que ele informa a parte.
+
+    Quando a barra diaria vem nula, `regularMarketPrice` continua la, com data e
+    hora. Quem chama descarta o dia em curso; sobrando, o negocio e o ultimo de um
+    pregao encerrado, isto e, o fechamento. Conferido em 22/12/2026: o Yahoo dava
+    165.944,875 para o Ibovespa e a B3 publicou 165.944,87.
+    """
+    import yfinance as yf
+
+    papel = yf.Ticker(SYMBOLS[indice]["yahoo"])
+    df = papel.history(period="5d", interval="1d", auto_adjust=False, actions=False,
+                       timeout=45, raise_errors=True)
+    meta = papel.history_metadata
+    preco, quando = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+    if not preco or quando is None:
+        raise SourceUnavailable("Yahoo sem ultimo negocio")
+    quando = (pd.Timestamp(quando) if isinstance(quando, pd.Timestamp)
+              else pd.Timestamp(quando, unit="s", tz="UTC"))
+    dia = quando.tz_convert(ZoneInfo(FUSO_DA_PRACA[indice])).tz_localize(None).normalize()
+    s = df["Close"]
+    if getattr(s.index, "tz", None) is not None:
+        s.index = s.index.tz_localize(None)
+    s.index = pd.DatetimeIndex(s.index).normalize()
+    return _limpar(pd.concat([s, pd.Series([float(preco)], index=[dia])]))
+
+
 def completar_ponta(s: pd.Series, indice: str,
                     agora: pd.Timestamp | None = None) -> tuple[pd.Series, str]:
     """Busca os pregoes que faltam no fim da serie. Devolve (serie, nota).
@@ -272,6 +299,7 @@ def completar_ponta(s: pd.Series, indice: str,
     motivos = []
     for nome, buscar in (oficial,
                          ("yfinance 5d", lambda: _via_yfinance(indice, "5d")),
+                         ("ultimo negocio do Yahoo", lambda: _via_ultimo_negocio(indice)),
                          ("stooq", lambda: PROVEDORES["stooq"](indice))):
         try:
             extra = somente_consolidado(_limpar(buscar()), indice, agora)
