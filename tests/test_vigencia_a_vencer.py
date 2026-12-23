@@ -59,7 +59,7 @@ class TestAvisoAntesDeVencer:
         teto = (ultimo - pd.Timestamp("2026-06-01")).days - 5
         _registrar_vigencia(status, "eps_spx", serie, 0, teto, _pregoes("2026-12-18"))
         assert len(status.avisos) == 1
-        assert "venceu ha 5 dias" in status.avisos[0]
+        assert "venceu há 5 dias" in status.avisos[0]
         assert status.vigencias[0]["vencida"] is True
 
     def test_na_fronteira_exata_avisa(self):

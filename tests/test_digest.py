@@ -143,7 +143,7 @@ def test_fonte_que_venceu_hoje_aparece_e_nao_se_repete_amanha():
 def test_cruzamento_de_faixa_de_percentil_aparece():
     m = digest.mudancas(_estado(faixa_spx="alta"), _estado())
     assert any("S&P 500" in x and "percentil" in x for x in m)
-    assert any("nao sinal de compra ou venda" in x for x in m)
+    assert any("não sinal de compra ou venda" in x for x in m)
 
 
 def test_primeira_execucao_nao_inventa_mudancas():
@@ -157,8 +157,8 @@ def test_primeira_execucao_nao_inventa_mudancas():
 def test_html_e_texto_marcam_o_valor_vencido():
     d = _dados(spx_vencido=True)
     h, t = digest.html(d, []), digest.texto(d, [])
-    assert "sem atualizacao ha 721 dias" in h
-    assert "sem atualizacao ha 721 dias" in t
+    assert "sem atualização há 721 dias" in h
+    assert "sem atualização há 721 dias" in t
     assert digest.DASHBOARD_URL in h and digest.DASHBOARD_URL in t
 
 
@@ -166,7 +166,7 @@ def test_texto_declara_a_serie_indisponivel_em_vez_de_omitir():
     """Omitir a linha faria a metrica ausente parecer inexistente. Ela existe;
     o que nao existe e o dado de hoje, e e isso que precisa estar escrito."""
     t = digest.texto(_dados(spx_vencido=True), [])
-    assert "CAPE: indisponivel" in t
+    assert "CAPE: indisponível" in t
 
 
 def test_numero_sai_no_formato_brasileiro():
@@ -201,3 +201,10 @@ def test_estado_antigo_em_bool_e_lido_sem_falso_alarme():
     voltou = digest.mudancas(_estado(estagios={"precos_spx": "ok", "eps_spx": "ok"}),
                              _estado(estagios={"precos_spx": True, "eps_spx": False}))
     assert any("eps_spx" in x and "FUNCIONAR" in x for x in voltou)
+
+
+def test_taxa_spread_e_percentil_variam_em_pontos_e_nunca_com_dois_sinais():
+    premio = {"delta": 0.01, "delta_pct": -3.83, "em_pontos": True}
+    assert digest._linha_delta(premio) == "+0,01 pp"
+    preco = {"delta": -0.11, "delta_pct": -0.42, "em_pontos": False}
+    assert digest._linha_delta(preco) == "-0,11 (-0,42%)"

@@ -33,7 +33,7 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.safra import insumo_do_cartao, safras  # noqa: E402
+from src.safra import EM_PONTOS, insumo_do_cartao, safras  # noqa: E402
 
 PROCESSED = ROOT / "data" / "processed"
 ESTADO = PROCESSED / "digest_estado.json"
@@ -127,15 +127,18 @@ def coletar(spx: pd.DataFrame, ibov: pd.DataFrame, status: dict) -> dict:
                     ultimo(ibov, "pl_nivel", referencia)),
         "ibov_pl_pct": ("Ibovespa - percentil do P/L (10a)", "",
                         ultimo(ibov, "pl_nivel_pct", referencia)),
-        "ibov_val": ("Ibovespa - indice de valuation (base 100, serie anterior)", "",
+        "ibov_val": ("Ibovespa - índice de valuation (base 100, série anterior)", "",
                      ultimo(ibov, "valuation_idx", referencia)),
-        "spx_eps_yoy": ("S&P 500 - LPA 12m, variacao a/a", "%",
+        "spx_eps_yoy": ("S&P 500 - LPA 12m, variação a/a", "%",
                         ultimo(spx, "eps_yoy_pct", referencia)),
         "spx_ey_real": ("S&P 500 - earnings yield menos juro real 10a", " pp",
                         ultimo(spx, "ey_menos_real", referencia)),
         "spx_cape_real": ("S&P 500 - 1/CAPE menos juro real 10a", " pp",
                           ultimo(spx, "cape_yield_menos_real", referencia)),
     }
+    for chave, (_, _, m) in metricas.items():
+        if m:
+            m["em_pontos"] = chave in EM_PONTOS
     estagios = {e["nome"]: estado_do_estagio(e) for e in status.get("estagios", [])}
     vencidas = sorted(v["fonte"] for v in status.get("vigencias", []) if v.get("vencida"))
     # Safra do insumo: a data grande de cada linha e a do preco. Sem esta, o
@@ -192,9 +195,9 @@ def estado_atual(d: dict) -> dict:
     }
 
 
-PRIMEIRA_EXECUCAO = ("Primeira execucao com o resumo diario ligado: nao ha execucao "
-                     "anterior contra a qual comparar. A partir de amanha esta secao "
-                     "traz so o que mudou.")
+PRIMEIRA_EXECUCAO = ("Primeira execução com o resumo diário ligado: não há execução "
+                     "anterior contra a qual comparar. A partir de amanhã esta seção "
+                     "traz só o que mudou.")
 
 
 def mudancas(atual: dict, anterior: dict | None) -> list[str]:
@@ -212,46 +215,46 @@ def mudancas(atual: dict, anterior: dict | None) -> list[str]:
     for nome, estado in at_est.items():
         if nome in ant_est and ant_est[nome] != estado:
             if estado == FALHA:
-                out.append(f"Estagio '{nome}' passou a FALHAR.")
+                out.append(f"Estágio '{nome}' passou a FALHAR.")
             elif estado == DEGRADADO:
-                out.append(f"Estagio '{nome}' passou a operar DEGRADADO: a fonte nao "
-                           f"respondeu e os numeros vem do cache da ultima coleta (ver avisos).")
+                out.append(f"Estágio '{nome}' passou a operar DEGRADADO: a fonte não "
+                           f"respondeu e os números vêm do cache da última coleta (ver avisos).")
             else:
-                out.append(f"Estagio '{nome}' passou a FUNCIONAR normalmente.")
+                out.append(f"Estágio '{nome}' passou a FUNCIONAR normalmente.")
     for nome in at_est.keys() - ant_est.keys():
-        out.append(f"Estagio novo no pipeline: '{nome}'.")
+        out.append(f"Estágio novo no pipeline: '{nome}'.")
 
     novas = set(atual.get("vencidas", [])) - set(anterior.get("vencidas", []))
     for f in sorted(novas):
-        out.append(f"A fonte '{f}' VENCEU: a ultima observacao dela perdeu lastro e o "
-                   f"trecho final da serie fica vazio.")
+        out.append(f"A fonte '{f}' VENCEU: a última observação dela perdeu lastro e o "
+                   f"trecho final da série fica vazio.")
     voltou = set(anterior.get("vencidas", [])) - set(atual.get("vencidas", []))
     for f in sorted(voltou):
-        out.append(f"A fonte '{f}' voltou a ter observacao vigente.")
+        out.append(f"A fonte '{f}' voltou a ter observação vigente.")
 
     sumiram = set(atual.get("series_vazias", [])) - set(anterior.get("series_vazias", []))
     for s in sorted(sumiram):
-        out.append(f"A serie '{s}' ficou SEM valor publicavel nesta execucao.")
+        out.append(f"A série '{s}' ficou SEM valor publicável nesta execução.")
     voltaram = set(anterior.get("series_vazias", [])) - set(atual.get("series_vazias", []))
     for s in sorted(voltaram):
-        out.append(f"A serie '{s}' voltou a ter valor publicavel.")
+        out.append(f"A série '{s}' voltou a ter valor publicável.")
 
     rotulo = {"alta": f"acima do percentil {FAIXA_ALTA:.0f}",
               "baixa": f"abaixo do percentil {FAIXA_BAIXA:.0f}",
-              "intermediaria": "na faixa intermediaria",
+              "intermediaria": "na faixa intermediária",
               "sem_dado": "sem dado"}
     a, b = anterior.get("sinal_premio_cape"), atual.get("sinal_premio_cape")
     if a in ("positivo", "negativo") and b in ("positivo", "negativo") and a != b:
         out.append("S&P 500: o rendimento do lucro normalizado (1/CAPE) passou a ficar "
                    + ("ABAIXO" if b == "negativo" else "ACIMA")
-                   + " do juro real de 10 anos (TIPS). E leitura de valuation relativo a "
-                     "juros, nao sinal de compra ou venda.")
+                   + " do juro real de 10 anos (TIPS). É leitura de valuation relativo a "
+                     "juros, não sinal de compra ou venda.")
     for chave, nome in (("faixa_spx", "S&P 500"), ("faixa_ibov", "Ibovespa")):
         a, b = anterior.get(chave), atual.get(chave)
         if a and b and a != b:
             out.append(f"{nome}: o percentil saiu de '{rotulo.get(a, a)}' para "
-                       f"'{rotulo.get(b, b)}'. E mudanca de posicao na propria "
-                       f"distribuicao, nao sinal de compra ou venda.")
+                       f"'{rotulo.get(b, b)}'. É mudança de posição na própria "
+                       f"distribuição, não sinal de compra ou venda.")
     return out
 
 
@@ -267,6 +270,8 @@ def _linha_delta(m: dict) -> str:
     if m["delta"] is None:
         return "-"
     sinal = "+" if m["delta"] > 0 else ""
+    if m.get("em_pontos"):
+        return f"{sinal}{_num(m['delta'])} pp"
     if m["delta_pct"] is None:
         return f"{sinal}{_num(m['delta'])}"
     return f"{sinal}{_num(m['delta'])} ({sinal}{_num(m['delta_pct'])}%)"
@@ -286,7 +291,7 @@ def assunto(d: dict, muds: list[str]) -> str:
     for chave, rotulo in (("spx_pe", "S&P P/E"), ibov):
         m = d["metricas"].get(chave, (None, None, None))[2]
         if not m:
-            partes.append(f"{rotulo} indisponivel")
+            partes.append(f"{rotulo} indisponível")
         elif m["vencido"]:
             partes.append(f"{rotulo} sem lastro")
         else:
@@ -303,31 +308,31 @@ def historia_longa_linhas(d: dict) -> list[str]:
     if "pe" in h:
         x = h["pe"]
         L.append(f"P/E {_num(x['atual'])} no percentil {_num(x['percentil'], 0)} desde "
-                 f"{x['inicio'][:4]} (mediana historica {_num(x['mediana'], 1)})")
+                 f"{x['inicio'][:4]} (mediana histórica {_num(x['mediana'], 1)})")
     if "cape" in h:
         x = h["cape"]
         L.append(f"CAPE {_num(x['atual'])} no percentil {_num(x['percentil'], 0)} desde "
-                 f"{x['inicio'][:4]} (mediana {_num(x['mediana'], 1)}; maximo "
+                 f"{x['inicio'][:4]} (mediana {_num(x['mediana'], 1)}; máximo "
                  f"{_num(x['maximo'], 1)} em {x['data_maximo'][:7]})")
     if not L:
         return []
-    return ["HISTORIA LONGA (planilha de Shiller)"] + [f"  {x}" for x in L]
+    return ["HISTÓRIA LONGA (planilha de Shiller)"] + [f"  {x}" for x in L]
 
 
 def texto(d: dict, muds: list[str]) -> str:
-    L = [f"P/E Ibovespa x S&P 500 - dados ate {d['referencia']}", ""]
+    L = [f"P/E Ibovespa x S&P 500 - dados até {d['referencia']}", ""]
     if muds:
-        L.append("MUDOU DESDE A EXECUCAO ANTERIOR")
+        L.append("MUDOU DESDE A EXECUÇÃO ANTERIOR")
         L += [f"  - {m}" for m in muds]
         L.append("")
     else:
-        L += ["Nada mudou de estado desde a execucao anterior.", ""]
-    L.append("NUMEROS")
+        L += ["Nada mudou de estado desde a execução anterior.", ""]
+    L.append("NÚMEROS")
     for chave, (rotulo, suf, m) in d["metricas"].items():
         if not m:
-            L.append(f"  {rotulo}: indisponivel (fonte nao retornou dado)")
+            L.append(f"  {rotulo}: indisponível (fonte não retornou dado)")
             continue
-        marca = f"  [sem atualizacao ha {m['idade_dias']} dias]" if m["vencido"] else ""
+        marca = f"  [sem atualização há {m['idade_dias']} dias]" if m["vencido"] else ""
         L.append(f"  {rotulo}: {_num(m['valor'])}{suf}  "
                  f"vs anterior {_linha_delta(m)}  (em {m['data']}){marca}")
         ins = (d.get("insumos") or {}).get(chave)
@@ -337,7 +342,7 @@ def texto(d: dict, muds: list[str]) -> str:
     L += [""] + historia_longa_linhas(d)
     falhos = [n for n, e in d["estagios"].items() if _normalizar_estado(e) == FALHA]
     degradados = [n for n, e in d["estagios"].items() if _normalizar_estado(e) == DEGRADADO]
-    L += ["", f"COLETA: {len(d['estagios']) - len(falhos)}/{len(d['estagios'])} estagios ok"]
+    L += ["", f"COLETA: {len(d['estagios']) - len(falhos)}/{len(d['estagios'])} estágios ok"]
     if falhos:
         L.append("  falharam: " + ", ".join(falhos))
     if degradados:
@@ -346,11 +351,11 @@ def texto(d: dict, muds: list[str]) -> str:
     if d["avisos"]:
         L += ["", "AVISOS DO PIPELINE"]
         L += [f"  - {a}" for a in d["avisos"]]
-    L += ["", f"Dashboard: {DASHBOARD_URL}", f"Repositorio: {REPO_URL}", "",
-          "Material informativo. Nao e recomendacao de investimento.",
-          "O P/L do Ibovespa e o da carteira atual (vies de sobrevivencia no historico).",
-          "Comparar os dois indices em nivel e fragil: setores, contabilidade e moeda",
-          "explicam boa parte da diferenca. Ver LIMITACOES.md."]
+    L += ["", f"Dashboard: {DASHBOARD_URL}", f"Repositório: {REPO_URL}", "",
+          "Material informativo. Não é recomendação de investimento.",
+          "O P/L do Ibovespa é o da carteira atual (viés de sobrevivência no histórico).",
+          "Comparar os dois índices em nível é frágil: setores, contabilidade e moeda",
+          "explicam boa parte da diferença. Ver LIMITACOES.md."]
     return "\n".join(L)
 
 
@@ -364,13 +369,13 @@ def html(d: dict, muds: list[str]) -> str:
         if not m:
             linhas.append(
                 f'<tr><td style="{_CSS_TD}">{rotulo}</td>'
-                f'<td style="{_CSS_TD};text-align:right;color:#B4442E">indisponivel</td>'
+                f'<td style="{_CSS_TD};text-align:right;color:#B4442E">indisponível</td>'
                 f'<td style="{_CSS_TD};text-align:right;color:#6E8087">-</td>'
-                f'<td style="{_CSS_TD};color:#6E8087">fonte nao retornou dado</td></tr>')
+                f'<td style="{_CSS_TD};color:#6E8087">fonte não retornou dado</td></tr>')
             continue
         cor = "#2E7D52" if (m["delta"] or 0) > 0 else ("#B4442E" if (m["delta"] or 0) < 0
                                                        else "#6E8087")
-        obs = (f'<span style="color:#8A5A12">sem atualizacao ha {m["idade_dias"]} dias</span>'
+        obs = (f'<span style="color:#8A5A12">sem atualização há {m["idade_dias"]} dias</span>'
                if m["vencido"] else f'em {m["data"]}')
         # A idade do insumo vai na MESMA celula da data, e nao numa coluna
         # nova: coluna extra em e-mail quebra no telefone, e o que importa e
@@ -393,18 +398,18 @@ def html(d: dict, muds: list[str]) -> str:
     if muds:
         bloco = ('<div style="border:1px solid #E0A458;background:#FDF6EC;border-radius:6px;'
                  'padding:12px 16px;margin:0 0 18px">'
-                 '<b style="color:#11324A">Mudou desde a execucao anterior</b>'
+                 '<b style="color:#11324A">Mudou desde a execução anterior</b>'
                  '<ul style="margin:8px 0 0;padding-left:20px">'
                  + "".join(f"<li style='font-size:13.5px;margin:3px 0'>{m}</li>" for m in muds)
                  + "</ul></div>")
     else:
         bloco = ('<p style="font-size:13.5px;color:#6E8087;margin:0 0 18px">'
-                 'Nada mudou de estado desde a execucao anterior: mesmas fontes vigentes, '
-                 'mesmos estagios funcionando, percentis na mesma faixa.</p>')
+                 'Nada mudou de estado desde a execução anterior: mesmas fontes vigentes, '
+                 'mesmos estágios funcionando, percentis na mesma faixa.</p>')
 
     falhos = [n for n, e in d["estagios"].items() if _normalizar_estado(e) == FALHA]
     degradados = [n for n, e in d["estagios"].items() if _normalizar_estado(e) == DEGRADADO]
-    coleta = (f'{len(d["estagios"]) - len(falhos)}/{len(d["estagios"])} estagios ok'
+    coleta = (f'{len(d["estagios"]) - len(falhos)}/{len(d["estagios"])} estágios ok'
               + (f' &middot; <b style="color:#B4442E">falharam: {", ".join(falhos)}</b>'
                  if falhos else "")
               + (f' &middot; <b style="color:#8A5A12">degradados (cache/fonte substituta): {", ".join(degradados)}</b>'
@@ -420,7 +425,7 @@ def html(d: dict, muds: list[str]) -> str:
     historia_html = ""
     if hl:
         historia_html = ('<p style="font-size:13px;color:#11324A;margin:16px 0 4px"><b>'
-                         'Historia longa (planilha de Shiller)</b></p>'
+                         'História longa (planilha de Shiller)</b></p>'
                          '<ul style="margin:0;padding-left:20px">'
                          + "".join(f"<li style='font-size:13px;margin:3px 0'>{x}</li>"
                                    for x in hl[1:]) + "</ul>")
@@ -432,16 +437,16 @@ def html(d: dict, muds: list[str]) -> str:
   <div style="background:#0E2A3B;color:#fff;padding:22px 26px">
     <div style="font-size:20px;font-weight:700">P/E do Ibovespa e do S&amp;P 500</div>
     <div style="font-size:13px;color:#CADCEC;margin-top:4px">
-      Dados ate {d['referencia']} &middot; execucao de {d['gerado_em_utc'] or '-'}</div>
+      Dados até {d['referencia']} &middot; execução de {d['gerado_em_utc'] or '-'}</div>
   </div>
   <div style="padding:22px 26px">
     {bloco}
     <table style="width:100%;border-collapse:collapse">
       <thead><tr>
-        <th style="{_CSS_TD};background:#EAF1F5;text-align:left;color:#11324A">Metrica</th>
+        <th style="{_CSS_TD};background:#EAF1F5;text-align:left;color:#11324A">Métrica</th>
         <th style="{_CSS_TD};background:#EAF1F5;text-align:right;color:#11324A">Valor</th>
         <th style="{_CSS_TD};background:#EAF1F5;text-align:right;color:#11324A">vs. anterior</th>
-        <th style="{_CSS_TD};background:#EAF1F5;text-align:left;color:#11324A">Referencia</th>
+        <th style="{_CSS_TD};background:#EAF1F5;text-align:left;color:#11324A">Referência</th>
       </tr></thead>
       <tbody>{"".join(linhas)}</tbody>
     </table>
@@ -453,11 +458,11 @@ def html(d: dict, muds: list[str]) -> str:
          padding:10px 18px;border-radius:5px;font-size:14px;display:inline-block">
          Abrir o dashboard</a></p>
     <p style="font-size:12px;color:#6E8087;margin:16px 0 0;line-height:1.6">
-      O P/L do Ibovespa e o da carteira atual da B3 (quantidade teorica x preco sobre o
-      lucro de 12 meses de cada companhia, na fracao que o indice carrega); o historico e o
-      que esta carteira teria tido. Comparar os dois indices em nivel e fragil: setores,
-      contabilidade e moeda explicam boa parte da diferenca. Material informativo; nao e
-      recomendacao de investimento. <a href="{REPO_URL}" style="color:#065A82">Metodologia e limitacoes</a>.
+      O P/L do Ibovespa é o da carteira atual da B3 (quantidade teórica x preço sobre o
+      lucro de 12 meses de cada companhia, na fração que o índice carrega); o histórico é o
+      que esta carteira teria tido. Comparar os dois índices em nível é frágil: setores,
+      contabilidade e moeda explicam boa parte da diferença. Material informativo; não é
+      recomendação de investimento. <a href="{REPO_URL}" style="color:#065A82">Metodologia e limitações</a>.
     </p>
   </div>
 </div></body></html>"""

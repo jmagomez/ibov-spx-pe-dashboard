@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from .config import DOCS, PROCESSED, RAW_BASE
-from .safra import insumo_do_cartao, motivo_da_ausencia, safras
+from .safra import EM_PONTOS, insumo_do_cartao, motivo_da_ausencia, safras
 
 log = logging.getLogger("render")
 
@@ -157,6 +157,7 @@ def main() -> int:
             if motivo:
                 ausencias[chave] = motivo
             continue
+        cartao["em_pontos"] = chave in EM_PONTOS
         ins = insumo_do_cartao(chave, safras_por_fonte)
         if ins:
             cartao["insumo"] = ins
@@ -567,7 +568,8 @@ function deltaHtml(v){
   if (v.delta === null || v.delta === undefined) return '';
   const cls = v.delta > 0 ? 'up' : (v.delta < 0 ? 'down' : 'flat');
   const sinal = v.delta > 0 ? '+' : '';
-  const pct = (v.delta_pct === null || v.delta_pct === undefined)
+  // Taxa, spread e percentil variam em pontos; ver EM_PONTOS em src/safra.py.
+  const pct = v.em_pontos ? ' pp' : (v.delta_pct === null || v.delta_pct === undefined)
       ? '' : ' ('+sinal+num(v.delta_pct, 2)+'%)';
   return '<span class="delta '+cls+'">'+sinal+num(v.delta, 2)+pct+'</span>';
 }
