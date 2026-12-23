@@ -24,7 +24,7 @@ def test_rotulo_do_cape_diz_que_e_mensal_e_de_preco_medio():
     s = safras(_status(), pd.Timestamp("2026-12-22"))
     ins = insumo_do_cartao("spx_cape", s)
     assert "mensal" in ins["rotulo"]
-    assert "preco medio do mes" in ins["rotulo"]
+    assert "preço médio do mês" in ins["rotulo"]
     assert ins["data"] == "01/12/2026"
 
 
