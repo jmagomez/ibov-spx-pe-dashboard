@@ -295,13 +295,23 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   barra de hoje com o último preço negociado, e `fetch_index_close` a aceitava como qualquer outra.
   Em 22/12/2026 as execuções disparadas por push entre 15h e 19h UTC gravaram **7.302, 7.309, 7.310,
   7.306 e 7.312** como o "fechamento" do S&P 500 em `spx.csv` — um número diferente a cada
-  execução, porque o pregão estava aberto. O pipeline agendado (12h UTC) nunca foi atingido, e o
-  erro se corrigia sozinho no dia seguinte, mas o painel e o e-mail de teste publicaram preço
-  intradiário. `prices.somente_consolidado` descarta toda barra cuja data ainda não passou no
+  execução, porque o pregão estava aberto. **E não era só push:** o
+  cron é 12h UTC, mas o GitHub o dispara com horas de atraso, e a execução agendada caía com Nova
+  York aberta com frequência. Em 18/12/2026 rodou às 17h20 UTC e publicou **7.312,90**; o
+  fechamento foi **7.301,33**. Em 04/12, 7.284,77 contra 7.297,07. Cada valor se corrigia na
+  execução seguinte, mas painel e e-mail saíram com preço intradiário (uma versão anterior deste
+  parágrafo dizia que o agendado nunca foi atingido; era falso). `prices.somente_consolidado` descarta toda barra cuja data ainda não passou no
   fuso da bolsa (`FUSO_DA_PRACA`). O critério é a data, não o horário de fechamento: o
   fechamento de D só entra a partir da meia-noite local de D+1, que é o contrato do projeto
   ("cada execução fecha o pregão anterior"). Consequência a saber: uma execução manual às
   19h de Nova York ainda mostra o pregão **anterior**.
+- **O último fechamento às vezes não vem do Yahoo.** Em 16/12/2026 (05h32 UTC) a série parou em
+  14/12; em 23/12, às 00h12, só o S&P perdeu 22/12, e às 12h44 os dois estavam em 21/12. É
+  intermitente e anterior às atualizações de dependência de 22/12; a causa não foi determinada.
+  `src/sources/precos_cauda.py` compara o fim da série com o último dia de semana encerrado e, se
+  faltar, busca **só a ponta**: janela curta do yfinance, depois os outros provedores. Só emenda
+  fonte que coincide nas datas em comum, declara a origem e nunca repete preço. Se ninguém tem a
+  barra, sai aviso — que também aparece depois de feriado, porque não há calendário de bolsa aqui.
 - **Cache da CVM servido como `ok` limpo.** O estágio `lucros_cvm` montava o
   aviso de cache e mesmo assim não marcava `degradado` — o painel mostrava
   pastilha verde para número vindo de coleta antiga. Corrigido junto com o item
