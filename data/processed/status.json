@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-12-23T12:34:22+00:00",
+  "gerado_em_utc": "2026-12-23T12:41:34+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
@@ -76,11 +76,11 @@
     {
       "nome": "cadastro_b3",
       "ok": true,
-      "detalhe": "CACHE de 2026-12-23T01:17:31+00:00 (0 dias); fonte indisponivel: cadastro da B3 devolveu lista vazia na pagina 1; page={'pageNumber': 1, 'pageSize': 100, 'totalRecords': 0, 'totalPages': 0}, chaves=['page', 'results']",
-      "obs": 3583,
+      "detalhe": "ponte codigo de negociacao -> CNPJ",
+      "obs": 3585,
       "inicio": "",
       "fim": "",
-      "degradado": true
+      "degradado": false
     },
     {
       "nome": "conciliacao_ibov",
@@ -112,7 +112,6 @@
   ],
   "avisos": [
     "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA 12m interpolado do trimestral, dado ate 2026-09-01): a fonte primaria (S&P Dow Jones Indices) nao respondeu -- spdji: planilha de LPA indisponivel (HTTPError 403) e a pagina publica do indice tambem falhou (HTTPError 403): o runner nao enxerga o dominio, causa nao det. O P/E publicado e o P/E desse LPA, nao o da administradora do indice.",
-    "Cadastro de listadas da B3 indisponivel: a conciliacao usou a ultima coleta real, de 0 dia(s) atras. Um ticker que tenha entrado no indice depois disso nao sera reconhecido -- e a cobertura por peso, abaixo, mostra o efeito.",
     "6 CNPJ(s) apontam para mais de um codigo CVM e foram RECUSADOS em vez de desempatados por criterio arbitrario."
   ],
   "vigencias": [
