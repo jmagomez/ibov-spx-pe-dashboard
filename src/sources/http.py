@@ -64,7 +64,8 @@ class SourceUnavailable(RuntimeError):
         return str(self)[:120]
 
 
-def diagnosticar(url: str, *, connect_timeout: int = 10) -> dict:
+def diagnosticar(url: str, *, connect_timeout: int = 10,
+                 headers: Optional[dict] = None) -> dict:
     """Separa os estagios de uma conexao para dizer ONDE ela quebra.
 
     "HTTPSConnectionPool ... Max retries exceeded" e um diagnostico inutil: cabe
@@ -103,8 +104,8 @@ def diagnosticar(url: str, *, connect_timeout: int = 10) -> dict:
         d["tls"] = f"FALHA: {type(exc).__name__}: {exc}"
         return d
     try:
-        r = requests.get(url, headers={"User-Agent": UA}, timeout=(connect_timeout, 30),
-                         stream=True)
+        r = requests.get(url, headers=headers or {"User-Agent": UA},
+                         timeout=(connect_timeout, 30), stream=True)
         d["http"] = r.status_code
         d["content_type"] = r.headers.get("Content-Type", "")
         r.close()

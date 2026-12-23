@@ -20,7 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.sources import juros                                 # noqa: E402
 from src.sources.http import SourceUnavailable, diagnosticar  # noqa: E402
-from src.sources.prices import FRED_CSV                       # noqa: E402
+from src.sources.prices import (FRED_CSV, FRED_HEADERS,       # noqa: E402
+                                _BROWSER_HEADERS)
 
 
 def _medir(rotulo: str, func) -> None:
@@ -42,7 +43,16 @@ def main() -> int:
     urls = [FRED_CSV.format(series=sid) + f"&cosd={desde:%Y-%m-%d}" for sid in juros.SERIES.values()]
     urls += [juros.TREASURY_CSV.format(ano=ano, tipo=t) for t in juros.TREASURY_TIPO.values()]
     for u in urls:
-        print(f"  {diagnosticar(u)}")
+        fred = u.startswith("https://fred.")
+        print(f"  {diagnosticar(u, headers=FRED_HEADERS if fred else None)}")
+
+    # Mesma URL, mesma maquina, so o cabecalho muda. Propria OK e navegador em
+    # timeout confirma que a causa era a identificacao; as duas iguais, derruba.
+    print("=" * 72 + "\nFRED -- a identificacao muda a resposta?\n" + "=" * 72)
+    for rotulo, cab in (("propria", FRED_HEADERS), ("navegador", _BROWSER_HEADERS)):
+        t0 = time.monotonic()
+        d = diagnosticar(urls[0], headers=cab)
+        print(f"  {rotulo}: http={d.get('http')} ({time.monotonic() - t0:.1f}s)")
 
     print("=" * 72 + "\nJUROS -- coleta com os timeouts de producao\n" + "=" * 72)
     import pandas as pd
