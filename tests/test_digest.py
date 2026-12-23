@@ -201,3 +201,10 @@ def test_estado_antigo_em_bool_e_lido_sem_falso_alarme():
     voltou = digest.mudancas(_estado(estagios={"precos_spx": "ok", "eps_spx": "ok"}),
                              _estado(estagios={"precos_spx": True, "eps_spx": False}))
     assert any("eps_spx" in x and "FUNCIONAR" in x for x in voltou)
+
+
+def test_taxa_spread_e_percentil_variam_em_pontos_e_nunca_com_dois_sinais():
+    premio = {"delta": 0.01, "delta_pct": -3.83, "em_pontos": True}
+    assert digest._linha_delta(premio) == "+0,01 pp"
+    preco = {"delta": -0.11, "delta_pct": -0.42, "em_pontos": False}
+    assert digest._linha_delta(preco) == "-0,11 (-0,42%)"

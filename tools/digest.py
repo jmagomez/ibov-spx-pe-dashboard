@@ -33,7 +33,7 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.safra import insumo_do_cartao, safras  # noqa: E402
+from src.safra import EM_PONTOS, insumo_do_cartao, safras  # noqa: E402
 
 PROCESSED = ROOT / "data" / "processed"
 ESTADO = PROCESSED / "digest_estado.json"
@@ -136,6 +136,9 @@ def coletar(spx: pd.DataFrame, ibov: pd.DataFrame, status: dict) -> dict:
         "spx_cape_real": ("S&P 500 - 1/CAPE menos juro real 10a", " pp",
                           ultimo(spx, "cape_yield_menos_real", referencia)),
     }
+    for chave, (_, _, m) in metricas.items():
+        if m:
+            m["em_pontos"] = chave in EM_PONTOS
     estagios = {e["nome"]: estado_do_estagio(e) for e in status.get("estagios", [])}
     vencidas = sorted(v["fonte"] for v in status.get("vigencias", []) if v.get("vencida"))
     # Safra do insumo: a data grande de cada linha e a do preco. Sem esta, o
@@ -267,6 +270,8 @@ def _linha_delta(m: dict) -> str:
     if m["delta"] is None:
         return "-"
     sinal = "+" if m["delta"] > 0 else ""
+    if m.get("em_pontos"):
+        return f"{sinal}{_num(m['delta'])} pp"
     if m["delta_pct"] is None:
         return f"{sinal}{_num(m['delta'])}"
     return f"{sinal}{_num(m['delta'])} ({sinal}{_num(m['delta_pct'])}%)"
@@ -322,7 +327,7 @@ def texto(d: dict, muds: list[str]) -> str:
         L.append("")
     else:
         L += ["Nada mudou de estado desde a execução anterior.", ""]
-    L.append("NUMEROS")
+    L.append("NÚMEROS")
     for chave, (rotulo, suf, m) in d["metricas"].items():
         if not m:
             L.append(f"  {rotulo}: indisponível (fonte não retornou dado)")
