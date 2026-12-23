@@ -43,6 +43,25 @@ import diagnostico_spdji  # noqa: E402
 import diagnostico_yfinance  # noqa: E402
 
 
+class _Copia(io.StringIO):
+    """Guarda o que e impresso e repassa na hora para o stdout de verdade.
+
+    So guardar, para reimprimir no fim, perderia o log inteiro se um dos
+    diagnosticos levantasse excecao -- justo quando ele mais importa.
+    """
+
+    def __init__(self, destino) -> None:
+        super().__init__()
+        self._destino = destino
+
+    def write(self, s: str) -> int:
+        self._destino.write(s)
+        return super().write(s)
+
+    def flush(self) -> None:
+        self._destino.flush()
+
+
 def _espelhar_conclusoes(saida: str) -> None:
     """Copia os blocos CONCLUSAO para o Step Summary da execucao.
 
@@ -81,7 +100,8 @@ def _espelhar_conclusoes(saida: str) -> None:
         return
     with open(dest, "a", encoding="utf-8") as fh:
         fh.write("\n## Diagnostico das fontes - conclusoes\n\n```\n"
-                 + "\n".join(blocos).strip() + "\n```\n")
+                 + "\n".join(blocos).strip("\n") + "\n```\n")
+
 
 if __name__ == "__main__":
     # Soma dos codigos de saida: um diagnostico que falha nao impede o outro de
@@ -93,15 +113,12 @@ if __name__ == "__main__":
     # sem que nenhum arquivo de workflow precise mudar. Ele instala a candidata
     # num diretorio temporario -- os outros dois so fazem GET --, e por isso
     # custa alguns minutos a mais quando o disparo pede diagnostico.
-    # A saida e capturada para que as conclusoes possam ser espelhadas no Step
-    # Summary, e reimpressa inteira em seguida: o log continua sendo a medicao
-    # completa, o resumo vira o indice dela.
-    buffer = io.StringIO()
-    with contextlib.redirect_stdout(buffer):
-        codigo = (diagnostico_juros.main()
-                  + diagnostico_spdji.main()
-                  + diagnostico_yfinance.main())
-    saida = buffer.getvalue()
-    print(saida)
-    _espelhar_conclusoes(saida)
+    copia = _Copia(sys.stdout)
+    try:
+        with contextlib.redirect_stdout(copia):
+            codigo = (diagnostico_juros.main()
+                      + diagnostico_spdji.main()
+                      + diagnostico_yfinance.main())
+    finally:
+        _espelhar_conclusoes(copia.getvalue())
     sys.exit(codigo)
