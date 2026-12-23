@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-12-23T20:58:45+00:00",
+  "gerado_em_utc": "2026-12-23T22:55:51+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
@@ -111,7 +111,7 @@
     }
   ],
   "avisos": [
-    "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA 12m interpolado do trimestral, dado ate 2026-09-01): a fonte primaria (S&P Dow Jones Indices) nao respondeu -- spdji: planilha de LPA indisponivel (HTTPError 403) e a pagina publica do indice tambem falhou (HTTPError 403): o runner nao enxerga o dominio, causa nao det. O P/E publicado e o P/E desse LPA, nao o da administradora do indice.",
+    "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA 12m interpolado do trimestral, dado até 2026-09-01): a fonte primária (S&P Dow Jones Indices) não respondeu -- spdji: planilha de LPA indisponivel (HTTPError 403) e a pagina publica do indice tambem falhou (HTTPError 403): o runner nao enxerga o dominio, causa nao det. O P/E publicado é o P/E desse LPA, não o da administradora do índice.",
     "6 CNPJ(s) apontam para mais de um codigo CVM e foram RECUSADOS em vez de desempatados por criterio arbitrario."
   ],
   "vigencias": [
