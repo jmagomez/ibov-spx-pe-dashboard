@@ -56,10 +56,10 @@ def secao_do_diagnostico() -> list[str]:
     else:
         out.append(f"**Nao rodou**: esta execucao foi disparada por `{evento}`, e o "
                    "diagnostico so roda em disparo manual.\n")
-    out.append("Para obter: **Actions -> Atualizar dados -> Run workflow**, com "
-               "`diagnostico` igual a `sim`. A execucao resultante leva alguns "
-               "minutos a mais, porque o diagnostico do yfinance instala a versao "
-               "candidata para comparar.\n")
+    # Os nomes sao os que a tela mostra: o `name:` do workflow e a DESCRICAO da
+    # entrada, porque o formulario do GitHub nao exibe o id `diagnostico`.
+    out.append("Para obter: **Actions -> Atualizacao diaria -> Run workflow** e, no "
+               "campo **Rodar tools/diagnostico.py e imprimir o resultado**, `sim`.\n")
     return out
 
 

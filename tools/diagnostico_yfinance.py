@@ -47,7 +47,7 @@ garante que a diferenca medida venha da biblioteca, e nao de duas medicoes
 diferentes.
 
 Uso:
-    python tools/diagnostico_yfinance.py            # candidata padrao (1.9.0)
+    python tools/diagnostico_yfinance.py            # candidata = a mais nova do PyPI
     YFINANCE_CANDIDATA=1.8.3 python tools/diagnostico_yfinance.py
     python tools/diagnostico_yfinance.py --sonda    # so a sonda, em JSON
 
@@ -65,6 +65,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+import pandas as pd
+
 # Os cinco argumentos que a coleta de fato passa, em prices.py:_via_yfinance.
 # Qualquer um que suma da candidata e quebra imediata, com TypeError.
 ARGUMENTOS_USADOS = ("period", "interval", "auto_adjust", "actions", "timeout",
@@ -74,7 +76,9 @@ ARGUMENTOS_USADOS = ("period", "interval", "auto_adjust", "actions", "timeout",
 # brasileiro com fuso e feriado proprios, e ja houve divergencia so nele.
 SIMBOLOS = ("^GSPC", "^BVSP")
 
-CANDIDATA_PADRAO = "1.9.0"
+# Vazia = a mais nova do PyPI. Era "1.9.0" fixo, e no dia em que a 1.9.0 entrou no
+# requirements.txt o diagnostico passou a compara-la com ela mesma e a "aprovar".
+CANDIDATA_PADRAO = ""
 
 
 def _cabecalho(titulo: str) -> None:
@@ -125,6 +129,10 @@ def sondar() -> dict:
             out["retorno"][simbolo] = {"erro": "vazio"}
             continue
         idx = df.index
+        # So barras de dias ja encerrados na praca: a do dia em curso muda entre
+        # uma sonda e outra e acusaria divergencia que e do pregao, nao da versao.
+        hoje = pd.Timestamp.now(tz=idx.tz).normalize()
+        fechado = df["Close"][idx < hoje].dropna() if "Close" in df.columns else []
         out["retorno"][simbolo] = {
             "linhas": int(len(df)),
             "colunas": [str(c) for c in df.columns],
@@ -132,11 +140,11 @@ def sondar() -> dict:
             "tz": str(getattr(idx, "tz", None)),
             "primeira": str(idx.min())[:10],
             "ultima": str(idx.max())[:10],
-            # O fechamento mais recente: e o numero que vira preco no painel.
+            # O ultimo fechamento consolidado: e o numero que vira preco no painel.
             # Duas versoes que devolvem o mesmo numero aqui concordam no que
             # importa; divergencia aqui e divergencia de dado publicado.
-            "ultimo_close": (round(float(df["Close"].iloc[-1]), 4)
-                             if "Close" in df.columns else None),
+            "ultimo_close": (round(float(fechado.iloc[-1]), 4)
+                             if len(fechado) else None),
         }
     return out
 
@@ -157,11 +165,11 @@ def sondar_candidata(versao: str) -> dict:
     try:
         inst = subprocess.run(
             [sys.executable, "-m", "pip", "install", "--quiet", "--target", alvo,
-             f"yfinance=={versao}"],
+             f"yfinance=={versao}" if versao else "yfinance"],
             capture_output=True, text=True, timeout=900)
         if inst.returncode != 0:
             cauda = (inst.stderr or inst.stdout or "").strip().splitlines()[-3:]
-            return {"erros": [f"pip install yfinance=={versao} falhou: "
+            return {"erros": [f"pip install yfinance {versao or '(mais nova)'} falhou: "
                               + " | ".join(cauda)]}
         env = dict(os.environ)
         env["PYTHONPATH"] = alvo + os.pathsep + env.get("PYTHONPATH", "")
@@ -199,6 +207,23 @@ def _imprimir_assinatura(inst: dict, cand: dict) -> list[str]:
     return faltando
 
 
+def lacunas_da_medicao(inst: dict, cand: dict) -> list[str]:
+    """O que NAO foi medido. Qualquer item aqui impede aprovar.
+
+    Sem isto, as duas versoes falhando na rede nao geravam divergencia nenhuma, e
+    a conclusao saia "as duas camadas batem, medido com rede" sem medicao.
+    """
+    faltas = []
+    for nome, lado in (("instalada", inst), ("candidata", cand)):
+        if not lado.get("assinatura"):
+            faltas.append(f"{nome}: assinatura nao lida")
+        for simbolo in SIMBOLOS:
+            r = lado.get("retorno", {}).get(simbolo) or {"erro": "sem medicao"}
+            if "erro" in r:
+                faltas.append(f"{nome} {simbolo}: {r['erro']}")
+    return faltas
+
+
 def _imprimir_retorno(inst: dict, cand: dict) -> list[str]:
     _cabecalho("CAMADA 2 - forma do retorno (precisa de rede)")
     divergencias = []
@@ -233,6 +258,8 @@ def _imprimir_retorno(inst: dict, cand: dict) -> list[str]:
               "publicado:")
         for d in divergencias:
             print(f"    - {d}")
+    elif lacunas_da_medicao(inst, cand):
+        print("  VEREDITO: sem veredito, a medicao ficou incompleta.")
     else:
         print("  VEREDITO: estrutura e ultimo fechamento identicos nos dois "
               "indices.")
@@ -241,7 +268,7 @@ def _imprimir_retorno(inst: dict, cand: dict) -> list[str]:
 
 def main() -> int:
     versao = os.environ.get("YFINANCE_CANDIDATA", CANDIDATA_PADRAO)
-    _cabecalho(f"yfinance: instalada vs candidata {versao}")
+    _cabecalho(f"yfinance: instalada vs candidata {versao or '(mais nova do PyPI)'}")
     print("  Criterio do CLAUDE.md: subir o teto exige uma execucao COM REDE")
     print("  comparando as duas camadas. E esta execucao.")
     print()
@@ -258,18 +285,35 @@ def main() -> int:
     print()
 
     if candidata.get("erros") and not candidata.get("versao"):
-        print("  Sem a candidata instalada nao ha comparacao. Nada a concluir.")
+        _cabecalho("CONCLUSAO")
+        print("  yfinance: INCONCLUSIVO. A candidata nao foi sondada:")
+        for e in candidata["erros"]:
+            print(f"    - {e}")
         return 1
+    versao = candidata.get("versao")
+    if versao == instalada.get("versao"):
+        _cabecalho("CONCLUSAO")
+        print(f"  yfinance: NADA A COMPARAR. Instalada e candidata sao a mesma {versao}.")
+        return 0
 
     faltando = _imprimir_assinatura(instalada, candidata)
     divergencias = _imprimir_retorno(instalada, candidata)
 
+    lacunas = lacunas_da_medicao(instalada, candidata)
     _cabecalho("CONCLUSAO")
+    print(f"  yfinance {instalada.get('versao')} -> {versao}")
+    if lacunas:
+        print("  INCONCLUSIVO: medicao incompleta, nao serve para aprovar o bump.")
+        for item in lacunas:
+            print(f"    - {item}")
+        return 1
     if faltando or divergencias:
+        for item in [f"argumento removido: {a}" for a in faltando] + divergencias:
+            print(f"    - {item}")
         print(f"  NAO subir para {versao} sem tratar o que esta acima.")
         print("  Registre o motivo no PR em vez de fechar sem explicacao.")
         return 1
-    print(f"  As duas camadas batem. O criterio do CLAUDE.md esta cumprido para")
+    print("  As duas camadas batem. O criterio do CLAUDE.md esta cumprido para")
     print(f"  a {versao}: assinatura preservada e retorno identico em estrutura")
     print("  e no ultimo fechamento, medido com rede, nos dois indices.")
     print("  Cole esta saida no PR do bump -- e a evidencia que o criterio pede.")
