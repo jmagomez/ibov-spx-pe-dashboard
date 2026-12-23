@@ -4,6 +4,8 @@ Pipeline reprodutível que constrói e publica, a cada pregão, a evolução do 
 preço/lucro do **S&P 500** e do **Ibovespa** a partir de 01/01/2010, usando exclusivamente
 fontes primárias e gratuitas.
 
+**Painel no ar: https://jmagomez.github.io/ibov-spx-pe-dashboard/**
+
 **Atualização automática: de terça a sábado, às 9h (horário de Brasília), com resumo
 por e-mail a cada execução.** Cada rodada fecha o pregão do dia anterior — terça cobre
 segunda, sábado cobre sexta. Cinco execuções por semana, uma por pregão.

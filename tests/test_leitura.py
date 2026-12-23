@@ -203,3 +203,14 @@ def test_grafico_interrompe_a_linha_onde_a_serie_some():
     # pregao a pregao (fim de semana, feriado) nao e lacuna
     assert render._serie(pd.DataFrame({"pl": pd.Series(1.0, index=idx)}), "pl")[1][1] == 1.0
     assert all(p[1] is not None for p in render._serie(pd.DataFrame({"pl": pd.Series(1.0, index=idx)}), "pl"))
+
+
+def test_pagina_publica_em_portugues_com_numero_brasileiro():
+    """A pagina saiu meses sem acento e com ponto decimal (24.76)."""
+    from src import render
+    corpo = render.TEMPLATE
+    assert ".toFixed(" not in corpo.replace("toFixed() ignora", "")
+    assert '<meta name="description"' in corpo
+    for sem_acento in ("Situacao", "Diagnostico", "execucao", "indisponivel", " nao "):
+        visivel = "\n".join(ln for ln in corpo.split("\n") if not ln.strip().startswith("//"))
+        assert sem_acento not in visivel, sem_acento

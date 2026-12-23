@@ -24,7 +24,7 @@ ROTULO_INSUMO = {
     # medio do mes, e repetido em todos os pregoes do mes. Em 12/2026 ficou em
     # 38,33 de 01 a 22/12 com o S&P 500 entre 6.893 e 7.406: o rotulo antigo
     # ("lucro medio de 10 anos") nao dizia que o preco tambem e do mes.
-    "cape_shiller": "CAPE mensal da Shiller (preco medio do mes)",
+    "cape_shiller": "CAPE mensal da Shiller (preço médio do mês)",
     "lucro_cvm": "lucro 12m (CVM)",
     "ust10": "juro nominal de 10 anos",
     "tips10": "juro real de 10 anos",
@@ -114,10 +114,10 @@ def motivo_da_ausencia(chave: str, safras_por_fonte: dict) -> str | None:
             rotulo = ROTULO_INSUMO.get(fonte, fonte)
             ate = info.get("vigente_ate")
             data = info.get("data")
-            quando = f", vigente ate {pd.Timestamp(ate).strftime('%d/%m/%Y')}" if ate else ""
+            quando = f", vigente até {pd.Timestamp(ate).strftime('%d/%m/%Y')}" if ate else ""
             de = f" de {pd.Timestamp(data).strftime('%d/%m/%Y')}" if data else ""
             return (f"insumo vencido: {rotulo}{de}{quando}. A fonte respondeu; "
-                    f"o dado e que passou do teto de validade.")
+                    f"o dado é que passou do teto de validade.")
     return None
 
 
