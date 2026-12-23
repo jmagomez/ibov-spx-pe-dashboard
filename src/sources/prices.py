@@ -74,6 +74,13 @@ _BROWSER_HEADERS = {
     "Connection": "keep-alive",
 }
 
+# O FRED recebe a identificacao da propria biblioteca, e nao a de navegador. De
+# 11/2026 a 23/12/2026 ele deu ReadTimeout em toda execucao, e o registro dizia que
+# bloqueava a faixa de IP dos runners. Em 23/12, do mesmo tipo de runner, o
+# b3-derivatives-dashboard leu SP500 e NASDAQCOM com o cabecalho padrao do requests.
+# tools/diagnostico_juros.py mede as duas formas.
+FRED_HEADERS = {"User-Agent": requests.utils.default_user_agent(), "Accept": "*/*"}
+
 
 # ---------------------------------------------------------------------------
 # Parsers (puros, testaveis offline)
@@ -189,7 +196,7 @@ def _via_fred(indice: str) -> pd.Series:
     series_id = SYMBOLS[indice].get("fred")
     if not series_id:
         raise SourceUnavailable(f"FRED nao publica serie diaria para {indice}")
-    raw = get(FRED_CSV.format(series=series_id), headers=_BROWSER_HEADERS)
+    raw = get(FRED_CSV.format(series=series_id), headers=FRED_HEADERS)
     return _parse_fred_csv(raw.decode("utf-8", errors="replace"), series_id)
 
 
@@ -240,11 +247,11 @@ def _via_b3(indice: str, agora: pd.Timestamp) -> pd.Series:
 
 
 def _via_fred_curto(indice: str) -> pd.Series:
-    """FRED com uma tentativa curta: ele costuma nao responder ao runner."""
+    """FRED com uma tentativa curta: e reforco, nao vale segurar a execucao."""
     series_id = SYMBOLS[indice].get("fred")
     if not series_id:
         raise SourceUnavailable("o FRED nao tem este indice")
-    raw = get(FRED_CSV.format(series=series_id), headers=_BROWSER_HEADERS,
+    raw = get(FRED_CSV.format(series=series_id), headers=FRED_HEADERS,
               timeout=20, retries=1)
     return _parse_fred_csv(raw.decode("utf-8", errors="replace"), series_id)
 

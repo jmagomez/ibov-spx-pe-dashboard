@@ -32,7 +32,7 @@ import pandas as pd
 from ..config import (JUROS_CACHE, JUROS_CACHE_META, JUROS_JANELA_INCREMENTAL_DIAS,
                       START_DATE)
 from .http import SourceUnavailable, get
-from .prices import FRED_CSV, _BROWSER_HEADERS, _parse_fred_csv
+from .prices import FRED_CSV, FRED_HEADERS, _BROWSER_HEADERS, _parse_fred_csv
 
 log = logging.getLogger(__name__)
 
@@ -118,7 +118,7 @@ def _via_fred(nome: str, desde: Optional[pd.Timestamp] = None) -> pd.Series:
     series_id = SERIES[nome]
     inicio = START_DATE if desde is None else desde.strftime("%Y-%m-%d")
     url = FRED_CSV.format(series=series_id) + f"&cosd={inicio}"
-    raw = get(url, headers=_BROWSER_HEADERS, retries=2, timeout=30)
+    raw = get(url, headers=FRED_HEADERS, retries=2, timeout=30)
     s = _parse_fred_csv(raw.decode("utf-8", errors="replace"), series_id)
     s.attrs["fonte"] = f"FRED {series_id}"
     return s
@@ -127,8 +127,9 @@ def _via_fred(nome: str, desde: Optional[pd.Timestamp] = None) -> pd.Series:
 # Disjuntor do FRED dentro de uma execucao. Medido no runner em 06/12/2026
 # (tools/diagnostico_juros.py): DNS, TCP e TLS ok, e a resposta HTTP nao vem --
 # ReadTimeout de 63 s por serie, com o pedido de 45 dias tanto quanto com o de 17
-# anos. Nao e tamanho de resposta; o FRED segura conexao da faixa de IP dos
-# runners. Depois da primeira falha, a segunda serie nao repete a espera.
+# anos. A conclusao de entao, bloqueio da faixa de IP dos runners, caiu em
+# 23/12/2026: ver FRED_HEADERS em prices.py. O disjuntor fica para qualquer queda:
+# depois da primeira falha, a segunda serie nao repete a espera.
 _FRED_FORA_NESTA_EXECUCAO = False
 
 
@@ -139,7 +140,7 @@ def fetch_serie(nome: str, desde: Optional[pd.Timestamp] = None) -> pd.Series:
     a fonte primaria que o FRED republica -- DGS10 e DFII10 sao copia das curvas
     diarias dele, e os valores conferem (DFII10 = 2,78 / 2,88 / 2,91 em 30/11,
     01/12 e 02/12/2026 nos dois). A ordem antiga custava ~2 minutos por execucao
-    esperando o ReadTimeout do FRED, que desde 11/2026 nao responde ao runner.
+    esperando o ReadTimeout do FRED (causa provavel em FRED_HEADERS, prices.py).
     O atributo `fonte` diz qual respondeu. Com `desde`, so a janela recente.
     """
     global _FRED_FORA_NESTA_EXECUCAO
