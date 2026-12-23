@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-12-23T01:14:21+00:00",
+  "gerado_em_utc": "2026-12-23T12:34:22+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
@@ -76,11 +76,11 @@
     {
       "nome": "cadastro_b3",
       "ok": true,
-      "detalhe": "ponte codigo de negociacao -> CNPJ",
+      "detalhe": "CACHE de 2026-12-23T01:17:31+00:00 (0 dias); fonte indisponivel: cadastro da B3 devolveu lista vazia na pagina 1; page={'pageNumber': 1, 'pageSize': 100, 'totalRecords': 0, 'totalPages': 0}, chaves=['page', 'results']",
       "obs": 3583,
       "inicio": "",
       "fim": "",
-      "degradado": false
+      "degradado": true
     },
     {
       "nome": "conciliacao_ibov",
@@ -94,7 +94,7 @@
     {
       "nome": "pe_ibov",
       "ok": true,
-      "detalhe": "cobertura da carteira 100.0%; 4072 linhas de lucro de 74 companhias; exigido >= 80% do PESO em cada data (coberto: min 85.6%, mediana 96.0%); indicador normalizado (base 100), NAO e P/E em nivel -- ver METODOLOGIA.md secao 4",
+      "detalhe": "cobertura da carteira 100.0%; 4072 linhas de lucro de 74 companhias; exigido >= 80% do PESO em cada data (coberto: min 85.7%, mediana 96.0%); indicador normalizado (base 100), NAO e P/E em nivel -- ver METODOLOGIA.md secao 4",
       "obs": 3898,
       "inicio": "",
       "fim": "",
@@ -103,7 +103,7 @@
     {
       "nome": "pl_ibov_nivel",
       "ok": true,
-      "detalhe": "P/L 12m 9.49x em 2026-12-21 (indice x redutor; cobertura 98.5% do peso); serie por papel 2011-04-04..2026-12-21, ultimo 9.52x; numerador por papel x B3: +0.32%",
+      "detalhe": "P/L 12m 9.49x em 2026-12-21 (indice x redutor; cobertura 98.5% do peso); serie por papel 2011-04-04..2026-12-21, ultimo 9.52x; numerador por papel x B3: +0.35%",
       "obs": 3721,
       "inicio": "",
       "fim": "",
@@ -112,6 +112,7 @@
   ],
   "avisos": [
     "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA 12m interpolado do trimestral, dado ate 2026-09-01): a fonte primaria (S&P Dow Jones Indices) nao respondeu -- spdji: planilha de LPA indisponivel (HTTPError 403) e a pagina publica do indice tambem falhou (HTTPError 403): o runner nao enxerga o dominio, causa nao det. O P/E publicado e o P/E desse LPA, nao o da administradora do indice.",
+    "Cadastro de listadas da B3 indisponivel: a conciliacao usou a ultima coleta real, de 0 dia(s) atras. Um ticker que tenha entrado no indice depois disso nao sera reconhecido -- e a cobertura por peso, abaixo, mostra o efeito.",
     "6 CNPJ(s) apontam para mais de um codigo CVM e foram RECUSADOS em vez de desempatados por criterio arbitrario."
   ],
   "vigencias": [
@@ -246,20 +247,20 @@
     }
   },
   "pl_ibov": {
-    "pl": 9.4927,
-    "valor_carteira": 2318397428019.422,
-    "valor_coberto": 2283343258907.7676,
+    "pl": 9.4904,
+    "valor_carteira": 2317593507008.8906,
+    "valor_coberto": 2282783252533.616,
     "lucro_coberto": 240535882340.8816,
-    "cobertura_pct": 98.488,
+    "cobertura_pct": 98.498,
     "data": "2026-12-21",
-    "data_carteira": "2026-12-22",
+    "data_carteira": "2026-12-23",
     "indice": 167388.0,
-    "redutor": 13850439.86438348,
+    "redutor": 13845637.12457817,
     "serie_inicio": "2011-04-04",
     "serie_fim": "2026-12-21",
     "serie_ultimo": 9.523,
     "papeis_sem_preco": [],
-    "checagem_numerador_pct": 0.32,
+    "checagem_numerador_pct": 0.35,
     "excluidas": [],
     "peso_excluido_pct": 0.0
   },
