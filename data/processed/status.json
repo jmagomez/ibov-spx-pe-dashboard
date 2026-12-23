@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-12-23T00:55:15+00:00",
+  "gerado_em_utc": "2026-12-23T00:59:04+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
@@ -76,7 +76,7 @@
     {
       "nome": "cadastro_b3",
       "ok": true,
-      "detalhe": "CACHE de 2026-12-22T18:43:38+00:00 (0 dias); fonte indisponivel: cadastro da B3 devolveu lista vazia na pagina 1; page={'pageNumber': 1, 'pageSize': 100, 'totalRecords': 0, 'totalPages': 0}, chaves=['page', 'results']",
+      "detalhe": "CACHE de 2026-12-22T18:43:38+00:00 (0 dias); fonte indisponivel: https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetInitialCompanies/eyJsYW5ndWFnZSI6ICJwdC1iciIsICJwYWdlTnVtYmVyIjogMSwgInBhZ2VTaXplIjogMTAwfQ== indisponivel apos 3 tentativa",
       "obs": 3583,
       "inicio": "",
       "fim": "",
