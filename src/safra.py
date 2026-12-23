@@ -95,6 +95,15 @@ def safras(status: dict, ultimo_pregao) -> dict:
     return out
 
 
+# Metricas que ja sao taxa, spread ou percentil. A variacao delas se le em pontos:
+# "percentil 32,8, -1,9%" nao quer dizer nada, e sobre base negativa o relativo
+# troca de sinal -- o e-mail chegou a publicar "+0,01 (+-3,83%)" no premio.
+EM_PONTOS = frozenset({
+    "spx_ey", "spx_pct", "ibov_pct", "ibov_pl_pct", "eps_yoy", "spx_eps_yoy",
+    "ey_menos_real", "spx_ey_real", "cape_yield_menos_real", "spx_cape_real",
+})
+
+
 def motivo_da_ausencia(chave: str, safras_por_fonte: dict) -> str | None:
     """Por que este cartao nao tem numero -- quando da para saber.
 
