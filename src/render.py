@@ -207,7 +207,8 @@ TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P/E Ibovespa x S&P 500 - desde 2010</title>
+<title>P/E do Ibovespa e do S&amp;P 500 — base diária desde 2010</title>
+<meta name="description" content="P/L do Ibovespa e P/E do S&amp;P 500 em base diária desde 2010: CAPE, percentil histórico e prêmio sobre o juro real, só com fontes primárias.">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.4/build/global/luxon.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.3.1/dist/chartjs-adapter-luxon.umd.min.js"></script>
@@ -232,7 +233,7 @@ h2{font-size:18px;margin:34px 0 12px;color:var(--navy2)}
 .card .delta{font-size:12.5px;font-weight:600;margin-left:7px;vertical-align:3px}
 .card .delta.up{color:var(--ok)} .card .delta.down{color:var(--bad)}
 .card .delta.flat{color:var(--gray)}
-/* Valor sem lastro recente nao pode ter a mesma aparencia de valor de hoje. */
+/* Valor sem lastro recente não pode ter a mesma aparencia de valor de hoje. */
 .card.stale{border-color:var(--gold);background:#FDF9F2}
 .card.stale .val{color:var(--gray)}
 .card .insumo{font-size:11.5px;color:var(--gray);margin-top:3px;border-top:1px dotted var(--line);
@@ -263,185 +264,185 @@ code{background:var(--tint);padding:1px 5px;border-radius:3px;font-size:12.5px}
 </head>
 <body>
 <header>
-  <h1>P/E do Ibovespa e do S&amp;P 500 - base diaria desde 2010</h1>
-  <p>Pipeline reprodutivel, fontes primarias e nenhum numero estimado. Onde a fonte nao cobre o periodo,
-     a serie fica vazia em vez de preenchida. Metodologia, limitacoes e referencias no repositorio.</p>
+  <h1>P/E do Ibovespa e do S&amp;P 500 - base diária desde 2010</h1>
+  <p>Pipeline reprodutível, fontes primárias e nenhum número estimado. Onde a fonte não cobre o período,
+     a série fica vazia em vez de preenchida. Metodologia, limitações e referências no repositório.</p>
   <p style="margin-top:10px;color:#8FB7D4;font-size:13px">
-     Dados ate <b style="color:#fff">__DADOS_ATE__</b> &middot; execucao de __GERADO__</p>
+     Dados até <b style="color:#fff">__DADOS_ATE__</b> &middot; execução de __GERADO__</p>
 </header>
 <div class="wrap">
 
 <div class="alert">
-  <b>Leia antes de usar.</b> As duas series nao sao diretamente comparaveis em nivel.
-  O S&amp;P 500 tem P/E em nivel verdadeiro, calculado com o LPA contabil (GAAP, "as reported") do
-  indice: o da S&amp;P Dow Jones Indices quando ela responde, e o da planilha de Shiller -- mesma
-  linhagem -- quando nao; o painel de diagnostico diz qual foi usado. O Ibovespa nao tem serie
-  publica de LPA do indice: o P/L dele e calculado aqui, com a <i>carteira vigente</i> da B3
-  (quantidade teorica de cada papel) e o lucro de 12 meses de cada companhia na CVM. O valor de hoje e
-  o P/L da carteira de hoje; o historico e o P/L que <i>esta</i> carteira teria tido, e nao o do indice
-  na epoca (vies de sobrevivencia). Mesmo em nivel, comparar os dois P/L e fragil: setores, contabilidade
-  (IFRS x US GAAP) e moeda explicam boa parte da diferenca. Ver <code>METODOLOGIA.md</code> e
+  <b>Leia antes de usar.</b> As duas séries não são diretamente comparáveis em nível.
+  O S&amp;P 500 tem P/E em nível verdadeiro, calculado com o LPA contábil (GAAP, "as reported") do
+  índice: o da S&amp;P Dow Jones Indices quando ela responde, e o da planilha de Shiller -- mesma
+  linhagem -- quando não; o painel de diagnóstico diz qual foi usado. O Ibovespa não tem série
+  pública de LPA do índice: o P/L dele é calculado aqui, com a <i>carteira vigente</i> da B3
+  (quantidade teórica de cada papel) e o lucro de 12 meses de cada companhia na CVM. O valor de hoje é
+  o P/L da carteira de hoje; o histórico é o P/L que <i>esta</i> carteira teria tido, e não o do índice
+  na época (viés de sobrevivência). Mesmo em nível, comparar os dois P/L é frágil: setores, contabilidade
+  (IFRS x US GAAP) e moeda explicam boa parte da diferença. Ver <code>METODOLOGIA.md</code> e
   <code>LIMITACOES.md</code>.
 </div>
 
-<h2>Situacao atual</h2>
-<p class="sub">A data em cinza, sob cada numero, e a do ultimo ponto da serie -- na pratica, a do
-  <i>preco</i>. A linha de baixo diz de quando e o <i>insumo</i> que esta no denominador: o LPA de
-  12 meses, o lucro medio de 10 anos do CAPE ou o lucro da CVM. As duas datas raramente coincidem,
-  e essa distancia nao e defeito -- lucro e trimestral e chega com atraso regulatorio. O que seria
-  defeito e nao dizer. Quando o insumo passa do teto de validade da fonte, o cartao e marcado; ate
-  la, a leitura e de quem le.</p>
+<h2>Situação atual</h2>
+<p class="sub">A data em cinza, sob cada número, é a do último ponto da série -- na prática, a do
+  <i>preço</i>. A linha de baixo diz de quando é o <i>insumo</i> que está no denominador: o LPA de
+  12 meses, o lucro médio de 10 anos do CAPE ou o lucro da CVM. As duas datas raramente coincidem,
+  e essa distância não é defeito -- lucro é trimestral e chega com atraso regulatório. O que seria
+  defeito é não dizer. Quando o insumo passa do teto de validade da fonte, o cartão é marcado; até
+  lá, a leitura é de quem lê.</p>
 <div class="cards" id="cards"></div>
 
-<h2>S&amp;P 500 - P/E em nivel</h2>
+<h2>S&amp;P 500 - P/E em nível</h2>
 <div class="chartbox">
   <h3>P/E trailing 12 meses</h3>
-  <p class="sub">Preco de fechamento dividido pelo LPA contabil (GAAP) acumulado em 12 meses.
+  <p class="sub">Preço de fechamento dividido pelo LPA contábil (GAAP) acumulado em 12 meses.
      A linha tracejada aplica defasagem de 75 dias entre o fim do trimestre e a data em que o lucro
-     era efetivamente conhecido - a diferenca entre as duas e o quanto a convencao de indice antecipa informacao.
-     <b>Nao e o P/E que a imprensa cita.</b> O numero de manchete costuma ser o P/E <i>projetado</i>
-     (preco sobre o lucro esperado para os proximos 12 meses), mais baixo sempre que se espera
-     crescimento de lucro. E o LPA GAAP inclui itens nao recorrentes: quando eles sao ganhos -- como a
-     marcacao a mercado de participacoes em empresas de IA em 2025-26 --, o P/E daqui fica
+     era efetivamente conhecido - a diferença entre as duas é o quanto a convenção de índice antecipa informação.
+     <b>Não é o P/E que a imprensa cita.</b> O número de manchete costuma ser o P/E <i>projetado</i>
+     (preço sobre o lucro esperado para os próximos 12 meses), mais baixo sempre que se espera
+     crescimento de lucro. E o LPA GAAP inclui itens não recorrentes: quando eles são ganhos -- como a
+     marcação a mercado de participações em empresas de IA em 2025-26 --, o P/E daqui fica
      <i>abaixo</i> do que seria sobre lucro recorrente. Ver <code>LIMITACOES.md</code>, secao 9.</p>
   <div id="w-spxpe"><canvas id="c-spxpe"></canvas></div>
 </div>
 <div class="grid2">
   <div class="chartbox">
     <h3>CAPE (Shiller P/E)</h3>
-    <p class="sub">Lucro real medio de 10 anos no denominador. Imune ao colapso mecanico do
-       lucro em recessao, que e o que distorce o P/E trailing justamente no fundo do ciclo.</p>
+    <p class="sub">Lucro real médio de 10 anos no denominador. Imune ao colapso mecânico do
+       lucro em recessão, que é o que distorce o P/E trailing justamente no fundo do ciclo.</p>
     <div id="w-cape"><canvas id="c-cape"></canvas></div>
   </div>
   <div class="chartbox">
     <h3>Earnings yield (% a.a.)</h3>
-    <p class="sub">Inverso do P/E. E a forma comparavel a juros - e a unica em que
-       a pergunta "caro em relacao a que?" tem resposta.</p>
+    <p class="sub">Inverso do P/E. É a forma comparável a juros - e a única em que
+       a pergunta "caro em relação a quê?" tem resposta.</p>
     <div id="w-ey"><canvas id="c-ey"></canvas></div>
   </div>
 </div>
 <div class="chartbox">
-  <h3>Posicao do P/E na propria historia (percentil, janela de 10 anos)</h3>
-  <p class="sub">Percentil contra a propria distribuicao. Nivel absoluto de P/E diz pouco;
-     posicao relativa ao proprio historico diz mais - e ainda assim nao e sinal de compra ou venda.</p>
+  <h3>Posição do P/E na própria história (percentil, janela de 10 anos)</h3>
+  <p class="sub">Percentil contra a própria distribuição. Nível absoluto de P/E diz pouco;
+     posição relativa ao próprio histórico diz mais - e ainda assim não é sinal de compra ou venda.</p>
   <div id="w-pct"><canvas id="c-pct"></canvas></div>
 </div>
 
-<h2>Caro em relacao a que? O rendimento do lucro contra os juros</h2>
+<h2>Caro em relação a quê? O rendimento do lucro contra os juros</h2>
 <div class="chartbox">
   <h3>Rendimento do lucro (1/P/E e 1/CAPE) e juros de 10 anos dos EUA, % a.a.</h3>
-  <p class="sub">O lucro de uma empresa cresce com a inflacao; por isso o comparavel ao rendimento
-     do lucro e o juro <i>real</i> (TIPS), e nao o nominal. Quando 1/CAPE - o rendimento do lucro
-     medio de 10 anos - fica abaixo do TIPS, o investidor recebe menos de lucro normalizado por
-     dolar aplicado em acoes do que recebe, sem risco de credito e protegido da inflacao, em
-     titulo do Tesouro. Fonte dos juros: o CSV diario do Tesouro dos EUA (a fonte primaria) ou,
-     se ele nao responder, o FRED (DGS10 e DFII10, que republicam a mesma curva). Se nenhum dos dois responder, o painel usa as
-     observacoes da ultima coleta (cache) por no maximo 10 dias corridos e marca o estagio
-     como <i>degradado</i> -- o diagnostico diz qual foi usado.</p>
+  <p class="sub">O lucro de uma empresa cresce com a inflação; por isso o comparável ao rendimento
+     do lucro é o juro <i>real</i> (TIPS), e não o nominal. Quando 1/CAPE - o rendimento do lucro
+     médio de 10 anos - fica abaixo do TIPS, o investidor recebe menos de lucro normalizado por
+     dolar aplicado em ações do que recebe, sem risco de crédito e protegido da inflação, em
+     título do Tesouro. Fonte dos juros: o CSV diário do Tesouro dos EUA (a fonte primária) ou,
+     se ele não responder, o FRED (DGS10 e DFII10, que republicam a mesma curva). Se nenhum dos dois responder, o painel usa as
+     observações da última coleta (cache) por no máximo 10 dias corridos e marca o estágio
+     como <i>degradado</i> -- o diagnóstico diz qual foi usado.</p>
   <div id="w-juros"><canvas id="c-juros"></canvas></div>
 </div>
 <div class="chartbox">
-  <h3>Premio do rendimento do lucro sobre o juro real de 10 anos, pontos percentuais</h3>
-  <p class="sub">Proxy grosseira do premio de risco de acoes: nao desconta crescimento esperado nem
-     recompras, e usa lucro contabil. Serve para ler <b>direcao e nivel relativo</b>. Abaixo de
-     zero, o lucro normalizado rende menos que o titulo real sem risco. A posicao do valor atual
-     dentro da propria serie (desde 2010) esta na tabela de historia longa, logo abaixo.</p>
+  <h3>Prêmio do rendimento do lucro sobre o juro real de 10 anos, pontos percentuais</h3>
+  <p class="sub">Proxy grosseira do prêmio de risco de ações: não desconta crescimento esperado nem
+     recompras, e usa lucro contábil. Serve para ler <b>direção e nível relativo</b>. Abaixo de
+     zero, o lucro normalizado rende menos que o título real sem risco. A posição do valor atual
+     dentro da própria série (desde 2010) está na tabela de história longa, logo abaixo.</p>
   <div id="w-premio"><canvas id="c-premio"></canvas></div>
 </div>
 
-<h2>Posicao na historia longa (planilha de Shiller)</h2>
+<h2>Posição na história longa (planilha de Shiller)</h2>
 <p style="font-size:13.5px;color:var(--gray);margin-top:-4px">
-  O percentil dos cartoes e dos graficos acima e medido contra os ultimos 10 anos - uma decada
-  que foi, ela propria, das mais caras ja registradas. Esta tabela mede contra toda a historia
-  disponivel. 150 anos de lucro nao sao homogeneos (norma contabil, payout, setores mudaram), entao
-  o percentil longo mede distancia da historia; nao prova reversao a ela.</p>
+  O percentil dos cartões e dos gráficos acima é medido contra os últimos 10 anos - uma década
+  que foi, ela própria, das mais caras já registradas. Esta tabela mede contra toda a história
+  disponível. 150 anos de lucro não são homogêneos (norma contábil, payout, setores mudaram), então
+  o percentil longo mede distância da história; não prova reversão a ela.</p>
 <table id="t-hist"><thead><tr>
-  <th>Metrica</th><th class="num">Atual</th><th class="num">Percentil</th><th class="num">Mediana</th>
-  <th class="num">Faixa p10-p90</th><th class="num">Maximo</th><th>Serie</th>
+  <th>Métrica</th><th class="num">Atual</th><th class="num">Percentil</th><th class="num">Mediana</th>
+  <th class="num">Faixa p10-p90</th><th class="num">Máximo</th><th>Série</th>
 </tr></thead><tbody></tbody></table>
 
-<h2>Ibovespa - P/L em nivel (carteira vigente)</h2>
+<h2>Ibovespa - P/L em nível (carteira vigente)</h2>
 <div class="chartbox">
   <h3>P/L trailing 12 meses da carteira atual do Ibovespa</h3>
-  <p class="sub">soma(quantidade teorica x preco) / soma(fracao da companhia no indice x lucro de 12 meses
-     atribuivel a controladora). A fracao e a quantidade teorica da B3 sobre as acoes em circulacao da
-     CVM: o indice carrega so parte de cada companhia, e o lucro entra na mesma proporcao. Lucro
-     point-in-time (75 dias apos o trimestre, 92 apos o exercicio). O historico mantem a carteira de
-     hoje congelada: e o P/L que ela teria tido, nao o do indice na epoca. Preco dos papeis: yfinance.
-     Escala logaritmica: quando o lucro agregado se aproxima de zero o P/L explode (~140x entre 12/2016
-     e 03/2017, apos as baixas de Petrobras e Vale no 4T15), e com lucro negativo (04/2016 a meados de 12/2016) ele
-     nao existe - o grafico fica vazio.</p>
+  <p class="sub">soma(quantidade teórica x preço) / soma(fração da companhia no índice x lucro de 12 meses
+     atribuível à controladora). A fração é a quantidade teórica da B3 sobre as ações em circulação da
+     CVM: o índice carrega só parte de cada companhia, e o lucro entra na mesma proporção. Lucro
+     point-in-time (75 dias após o trimestre, 92 após o exercício). O histórico mantém a carteira de
+     hoje congelada: é o P/L que ela teria tido, não o do índice na época. Preço dos papéis: yfinance.
+     Escala logarítmica: quando o lucro agregado se aproxima de zero o P/L explode (~140x entre 12/2016
+     e 03/2017, após as baixas de Petrobras e Vale no 4T15), e com lucro negativo (04/2016 a meados de 12/2016) ele
+     não existe - o gráfico fica vazio.</p>
   <p class="sub" id="pl-b3"></p>
   <div id="w-ibov"><canvas id="c-ibov"></canvas></div>
 </div>
 <div class="chartbox">
-  <h3>Posicao do P/L na propria historia (z-score, janela de 10 anos)</h3>
+  <h3>Posição do P/L na própria história (z-score, janela de 10 anos)</h3>
   <p class="sub">Calculado sobre o rendimento de lucro (L/P), com o sinal invertido: positivo = mais caro
-     que a media de 10 anos. Sobre o proprio P/L o z-score nao serve - os meses de lucro perto de zero
-     levam a media a ~18x e o desvio-padrao a ~22x (09/2026). O percentil (cartao e grafico comparativo) usa o
-     mesmo L/P, o que inclui os meses de prejuizo como os mais caros da janela. Zero e a media da
-     janela; nao ha nivel "certo".</p>
+     que a média de 10 anos. Sobre o próprio P/L o z-score não serve - os meses de lucro perto de zero
+     levam a média a ~18x e o desvio-padrão a ~22x (09/2026). O percentil (cartão e gráfico comparativo) usa o
+     mesmo L/P, o que inclui os meses de prejuízo como os mais caros da janela. Zero é a média da
+     janela; não há nível "certo".</p>
   <div id="w-ibovz"><canvas id="c-ibovz"></canvas></div>
 </div>
-<h3 style="font-size:15px;color:var(--navy2);margin:22px 0 4px">De onde vem o lucro: as 20 maiores posicoes</h3>
+<h3 style="font-size:15px;color:var(--navy2);margin:22px 0 4px">De onde vem o lucro: as 20 maiores posições</h3>
 <p style="font-size:13.5px;color:var(--gray);margin:0 0 10px">
-  P/L implicito = valor da companhia na carteira (peso x indice x redutor) / (fracao x lucro de 12 meses).
+  P/L implícito = valor da companhia na carteira (peso x índice x redutor) / (fração x lucro de 12 meses).
   Serve para conferir o agregado contra o que se sabe de cada companhia. Lucro negativo entra na soma
   (reduz o denominador) e aparece sem P/L.</p>
 <table id="t-plemp"><thead><tr>
-  <th>Papeis</th><th class="num">Peso (%)</th><th class="num">Fracao no indice</th>
-  <th class="num">Lucro 12m (R$ bi)</th><th class="num">P/L implicito</th><th>Observacao</th>
+  <th>Papéis</th><th class="num">Peso (%)</th><th class="num">Fração no índice</th>
+  <th class="num">Lucro 12m (R$ bi)</th><th class="num">P/L implícito</th><th>Observação</th>
 </tr></thead><tbody></tbody></table>
 <div class="chartbox" style="margin-top:18px">
-  <h3>Serie anterior: indice de valuation (base 100)</h3>
-  <p class="sub">Preco do indice sobre o lucro TOTAL das companhias (sem ponderar pela fracao de cada uma
-     no indice), normalizado em 100 na primeira data. Mantida para comparacao; o P/L em nivel acima a
+  <h3>Série anterior: índice de valuation (base 100)</h3>
+  <p class="sub">Preço do índice sobre o lucro TOTAL das companhias (sem ponderar pela fração de cada uma
+     no índice), normalizado em 100 na primeira data. Mantida para comparação; o P/L em nível acima a
      substitui.</p>
   <div id="w-ibovold"><canvas id="c-ibovold"></canvas></div>
 </div>
 
-<h2>A unica comparacao que os dois indices admitem</h2>
+<h2>A única comparação que os dois índices admitem</h2>
 <div class="chartbox">
-  <h3>Percentil de cada indice contra a propria historia (janela de 10 anos)</h3>
-  <p class="sub">Aqui as duas linhas podem ficar no mesmo eixo, e so aqui. Nao se compara o
-     P/E do S&amp;P com o indicador do Ibovespa - compara-se onde CADA UM esta dentro da
-     propria distribuicao dos ultimos dez anos. Uma linha em 90 quer dizer "caro para o
-     proprio padrao", nao "caro em relacao ao outro indice". As janelas podem comecar em
-     datas diferentes, conforme o inicio de cada serie.</p>
+  <h3>Percentil de cada índice contra a própria história (janela de 10 anos)</h3>
+  <p class="sub">Aqui as duas linhas podem ficar no mesmo eixo, e só aqui. Não se compara o
+     P/E do S&amp;P com o indicador do Ibovespa - compara-se onde CADA UM está dentro da
+     própria distribuição dos últimos dez anos. Uma linha em 90 quer dizer "caro para o
+     próprio padrão", não "caro em relação ao outro índice". As janelas podem começar em
+     datas diferentes, conforme o início de cada série.</p>
   <div id="w-cmp"><canvas id="c-cmp"></canvas></div>
 </div>
 
-<h2>Diagnostico da coleta</h2>
+<h2>Diagnóstico da coleta</h2>
 <p style="font-size:13.5px;color:var(--gray);margin-top:-4px">
-  Estado real de cada fonte na ultima execucao. Um estagio com falha significa grafico vazio,
-  nunca grafico preenchido por estimativa.</p>
+  Estado real de cada fonte na última execução. Um estágio com falha significa gráfico vazio,
+  nunca gráfico preenchido por estimativa.</p>
 <table id="t-status"><thead><tr>
-  <th>Estagio</th><th>Situacao</th><th class="num">Observacoes</th><th>Periodo</th><th>Detalhe</th>
+  <th>Estágio</th><th>Situação</th><th class="num">Observações</th><th>Período</th><th>Detalhe</th>
 </tr></thead><tbody></tbody></table>
 
-<h3 style="font-size:15px;color:var(--navy2);margin:26px 0 4px">Validade da ultima observacao de cada fonte</h3>
+<h3 style="font-size:15px;color:var(--navy2);margin:26px 0 4px">Validade da última observação de cada fonte</h3>
 <p style="font-size:13.5px;color:var(--gray);margin:0 0 10px">
-  Uma fonte que para de ser atualizada nao muda de aparencia no grafico - a linha
-  simplesmente continua. Esta tabela diz ate quando cada uma tem lastro.</p>
+  Uma fonte que para de ser atualizada não muda de aparência no gráfico - a linha
+  simplesmente continua. Esta tabela diz até quando cada uma tem lastro.</p>
 <table id="t-vig"><thead><tr>
-  <th>Fonte</th><th>Ultima observacao</th><th>Vigente ate</th>
-  <th class="num">Defasagem (dias)</th><th>Situacao</th>
+  <th>Fonte</th><th>Última observação</th><th>Vigente até</th>
+  <th class="num">Defasagem (dias)</th><th>Situação</th>
 </tr></thead><tbody></tbody></table>
 
 <div id="avisos"></div>
 
 <h2>Carteira vigente do Ibovespa (30 maiores pesos)</h2>
 <p style="font-size:13.5px;color:var(--gray);margin-top:-4px">
-  Composicao atual, obtida da B3. A B3 nao publica em formato aberto o historico de composicao
-  desde 2010 - e essa ausencia que gera o vies de sobrevivencia descrito nas limitacoes.</p>
+  Composição atual, obtida da B3. A B3 não publica em formato aberto o histórico de composição
+  desde 2010 - é essa ausência que gera o viés de sobrevivência descrito nas limitações.</p>
 <table id="t-comp"><thead><tr>
-  <th>Codigo</th><th>Empresa</th><th>Tipo</th><th class="num">Participacao (%)</th>
+  <th>Código</th><th>Empresa</th><th>Tipo</th><th class="num">Participação (%)</th>
 </tr></thead><tbody></tbody></table>
 
 <h2>Dados brutos</h2>
 <p style="font-size:13.5px;color:var(--gray);margin-top:-4px">
-  Os CSVs tem a mesma granularidade dos graficos - nada foi agregado ou suavizado para a tela.
-  O <code>status.json</code> e o diagnostico completo desta execucao, incluindo o que esta
+  Os CSVs têm a mesma granularidade dos gráficos - nada foi agregado ou suavizado para a tela.
+  O <code>status.json</code> é o diagnóstico completo desta execução, incluindo o que está
   resumido acima.</p>
 <p style="font-size:13.5px">
   <a href="__RAW__/spx.csv">spx.csv</a> &middot;
@@ -454,8 +455,8 @@ code{background:var(--tint);padding:1px 5px;border-radius:3px;font-size:12.5px}
 </p>
 
 <footer>
-  Execucao de __GERADO__ - dados ate __DADOS_ATE__ - atualizacao automatica em dias uteis,
-  as 9h (BRT) - Este material e informativo e nao constitui recomendacao de investimento.
+  Execução de __GERADO__ - dados até __DADOS_ATE__ - atualização automática em dias úteis,
+  às 9h (BRT) - Este material é informativo e não constitui recomendação de investimento.
 </footer>
 </div>
 
@@ -468,6 +469,9 @@ const COMPOSICAO = __COMPOSICAO__;
 
 const CSS = getComputedStyle(document.documentElement);
 const c = n => CSS.getPropertyValue(n).trim();
+// Pagina em portugues: 24,76 e nao 24.76. toFixed() ignora a localidade.
+const num = (v, casas) => Number(v).toLocaleString('pt-BR',
+  {minimumFractionDigits: casas, maximumFractionDigits: casas});
 
 function pts(arr){ return arr.map(([d,v]) => ({x:d, y:v})); }
 
@@ -486,13 +490,13 @@ function aviso(wrapId, texto){
 function linha(canvasId, wrapId, series, opts){
   const vazio = series.every(s => !s.data || s.data.length === 0);
   if (vazio){
-    aviso(wrapId, 'Sem dados publicaveis para este grafico nesta execucao.<br>' +
-                  'Consulte o diagnostico da coleta abaixo para a causa.');
+    aviso(wrapId, 'Sem dados publicáveis para este gráfico nesta execução.<br>' +
+                  'Consulte o diagnóstico da coleta abaixo para a causa.');
     return;
   }
   if (!TEM_CHART){
-    aviso(wrapId, 'A biblioteca de graficos (Chart.js, via CDN) nao carregou.<br>' +
-                  'Os dados existem e estao nos CSVs linkados no fim da pagina.');
+    aviso(wrapId, 'A biblioteca de gráficos (Chart.js, via CDN) não carregou.<br>' +
+                  'Os dados existem e estão nos CSVs linkados no fim da página.');
     return;
   }
   try {
@@ -508,20 +512,21 @@ function linha(canvasId, wrapId, series, opts){
       plugins:{
         legend:{display:series.length>1, labels:{boxWidth:12, font:{size:11.5}}},
         tooltip:{filter:x => x.parsed.y !== null && isFinite(x.parsed.y),
-                 callbacks:{label:x => x.dataset.label + ': ' + Number(x.parsed.y).toFixed(2)}}
+                 callbacks:{label:x => x.dataset.label + ': ' + num(x.parsed.y, 2)}}
       },
       scales:{
         x:{type:'time', time:{unit:'year'}, grid:{display:false},
            ticks:{font:{size:11}, color:c('--gray')}},
         y:{type:(opts&&opts.log)?'logarithmic':'linear',
-           grid:{color:c('--line')}, ticks:{font:{size:11}, color:c('--gray')},
+           grid:{color:c('--line')}, ticks:{font:{size:11}, color:c('--gray'),
+                  callback:v => Number(v).toLocaleString('pt-BR')},
            title:{display:!!(opts&&opts.y), text:(opts&&opts.y)||'',
                   font:{size:11}, color:c('--gray')}}
       }
     }
   });
   } catch (e) {
-    aviso(wrapId, 'Falha ao desenhar este grafico: ' + e.message);
+    aviso(wrapId, 'Falha ao desenhar este gráfico: ' + e.message);
   }
 }
 
@@ -531,10 +536,10 @@ const defs = [
   ['spx_ey','S&P 500 - Earnings yield','%'],
   ['spx_pct','S&P 500 - Percentil do P/E',''],
   (CARTOES.ibov_pl ? ['ibov_pl','Ibovespa - P/L 12m (carteira atual)','x']
-                    : ['ibov_val','Ibovespa - Indice de valuation (base 100)','']),
+                    : ['ibov_val','Ibovespa - Índice de valuation (base 100)','']),
   (CARTOES.ibov_pl_pct ? ['ibov_pl_pct','Ibovespa - Percentil do P/L (10a)','']
                        : ['ibov_pct','Ibovespa - Percentil','']),
-  ['eps_yoy','S&P 500 - LPA 12m, variacao a/a','%'],
+  ['eps_yoy','S&P 500 - LPA 12m, variação a/a','%'],
   ['ey_menos_real','Earnings yield - juro real 10a',' pp'],
   ['cape_yield_menos_real','1/CAPE - juro real 10a',' pp'],
 ];
@@ -542,9 +547,9 @@ const defs = [
 // sao avisos de LEITURA.
 function aviso_cartao(k, v){
   if (k === 'eps_yoy' && Math.abs(v.valor) >= 20)
-    return 'variacao atipica do lucro: conferir itens nao recorrentes';
+    return 'variação atípica do lucro: conferir itens não recorrentes';
   if ((k === 'ey_menos_real' || k === 'cape_yield_menos_real') && v.valor < 0)
-    return 'lucro rende menos que o titulo real sem risco';
+    return 'lucro rende menos que o título real sem risco';
   return '';
 }
 // A data grande do cartao e a do ULTIMO PONTO DA SERIE -- isto e, do preco.
@@ -563,8 +568,8 @@ function deltaHtml(v){
   const cls = v.delta > 0 ? 'up' : (v.delta < 0 ? 'down' : 'flat');
   const sinal = v.delta > 0 ? '+' : '';
   const pct = (v.delta_pct === null || v.delta_pct === undefined)
-      ? '' : ' ('+sinal+v.delta_pct.toFixed(2)+'%)';
-  return '<span class="delta '+cls+'">'+sinal+v.delta.toFixed(2)+pct+'</span>';
+      ? '' : ' ('+sinal+num(v.delta_pct, 2)+'%)';
+  return '<span class="delta '+cls+'">'+sinal+num(v.delta, 2)+pct+'</span>';
 }
 
 document.getElementById('cards').innerHTML = defs.map(function(d){
@@ -573,25 +578,25 @@ document.getElementById('cards').innerHTML = defs.map(function(d){
   if (!v){
     // "fonte nao retornou dados" so vale quando e verdade. Quando o insumo
     // venceu, o painel diz isso -- sao causas opostas.
-    const motivo = AUSENCIAS[k] || 'fonte nao retornou dados';
+    const motivo = AUSENCIAS[k] || 'fonte não retornou dados';
     return '<div class="card"><div class="lbl">'+lbl+'</div>' +
-      '<div class="na">indisponivel</div>' +
+      '<div class="na">indisponível</div>' +
       '<div class="dt">'+motivo+'</div></div>';
   }
   // A comparacao e com a observacao anterior DA PROPRIA SERIE, que nem sempre e
   // o pregao anterior: o CAPE e mensal. Por isso o rotulo diz "vs. anterior".
   return '<div class="card'+(v.vencido ? ' stale' : '')+'">' +
     '<div class="lbl">'+lbl+'</div>' +
-    '<div class="val">'+v.valor+suf+deltaHtml(v)+'</div>' +
+    '<div class="val">'+num(v.valor, 2)+suf+deltaHtml(v)+'</div>' +
     '<div class="dt">em '+v.data+' &middot; vs. anterior</div>' +
-    (v.vencido ? '<div class="stale-tag">sem atualizacao ha '+v.idade_dias+' dias</div>' : '') +
+    (v.vencido ? '<div class="stale-tag">sem atualização há '+v.idade_dias+' dias</div>' : '') +
     insumoHtml(v) +
     (aviso_cartao(k, v) ? '<div class="stale-tag">'+aviso_cartao(k, v)+'</div>' : '') +
     '</div>';
 }).join('');
 
 linha('c-spxpe','w-spxpe',[
-  {label:'P/E trailing (convencao de indice)', data:DADOS.spx_pe, cor:c('--deep'), w:1.8},
+  {label:'P/E trailing (convenção de índice)', data:DADOS.spx_pe, cor:c('--deep'), w:1.8},
   {label:'P/E trailing (point-in-time, 75d)', data:DADOS.spx_pe_pit, cor:c('--teal'), dash:[5,4]},
   {label:'P/E operating', data:DADOS.spx_pe_operating, cor:c('--gold'), w:1.2},
 ], {y:'vezes'});
@@ -612,13 +617,13 @@ linha('c-premio','w-premio',[
 ], {y:'pontos percentuais'});
 linha('c-ibov','w-ibov',[
   {label:'Ibovespa - P/L 12m da carteira atual', data:DADOS.ibov_pl, cor:c('--gold'), w:1.8},
-], {y:'vezes (escala logaritmica)', log:true});
+], {y:'vezes (escala logarítmica)', log:true});
 linha('c-ibovz','w-ibovz',[
   {label:'Ibovespa - z-score (sobre L/P, sinal invertido)', data:(DADOS.ibov_pl_z.length ? DADOS.ibov_pl_z : DADOS.ibov_z),
    cor:c('--gold'), w:1.8},
 ], {y:'desvios-padrao'});
 linha('c-ibovold','w-ibovold',[
-  {label:'Ibovespa - indice de valuation (base 100)', data:DADOS.ibov_val, cor:c('--gray'), w:1.4},
+  {label:'Ibovespa - índice de valuation (base 100)', data:DADOS.ibov_val, cor:c('--gray'), w:1.4},
 ], {y:'base 100'});
 linha('c-cmp','w-cmp',[
   {label:'S&P 500 - percentil do P/E', data:DADOS.spx_pct, cor:c('--deep'), w:1.8},
@@ -629,28 +634,28 @@ linha('c-cmp','w-cmp',[
 const PL = STATUS.pl_ibov || {};
 if (typeof PL.pl === 'number' && isFinite(PL.pl)){
   document.getElementById('pl-b3').innerHTML =
-    'Pelo numerador da propria B3 (indice x redutor da carteira de ' + (PL.data_carteira||'?') +
-    '): <b>P/L ' + PL.pl.toFixed(2) + 'x</b> em ' + PL.data + ', com ' + PL.cobertura_pct.toFixed(1) +
+    'Pelo numerador da própria B3 (índice x redutor da carteira de ' + (PL.data_carteira||'?') +
+    '): <b>P/L ' + num(PL.pl, 2) + 'x</b> em ' + PL.data + ', com ' + num(PL.cobertura_pct, 1) +
     '% do peso coberto' +
     (typeof PL.checagem_numerador_pct === 'number'
-      ? '; soma(quantidade x preco) pelos precos do yfinance difere ' +
-        PL.checagem_numerador_pct.toFixed(2) + '% desse valor' : '') + '.';
+      ? '; soma(quantidade x preço) pelos preços do yfinance difere ' +
+        num(PL.checagem_numerador_pct, 2) + '% desse valor' : '') + '.';
 }
 const PLEMP = __PLEMP__;
 const tpe = document.querySelector('#t-plemp tbody');
 if (PLEMP.length){
   PLEMP.forEach(function(r){
-    const f = v => (v === null ? '-' : v);
+    const f = v => (v === null ? '-' : num(v, 2));
     const tr = document.createElement('tr');
-    tr.innerHTML = '<td><b>'+r[0]+'</b></td><td class="num">'+r[1].toFixed(3)+'</td>' +
-      '<td class="num">'+(r[2]===null?'-':(r[2]*100).toFixed(1)+'%')+'</td>' +
-      '<td class="num">'+f(r[3])+'</td><td class="num">'+(r[4]===null?'-':r[4].toFixed(1)+'x')+'</td>' +
+    tr.innerHTML = '<td><b>'+r[0]+'</b></td><td class="num">'+num(r[1], 3)+'</td>' +
+      '<td class="num">'+(r[2]===null?'-':num(r[2]*100, 1)+'%')+'</td>' +
+      '<td class="num">'+f(r[3])+'</td><td class="num">'+(r[4]===null?'-':num(r[4], 1)+'x')+'</td>' +
       '<td style="font-size:12px;color:var(--gray)">'+(r[5]||'')+'</td>';
     tpe.appendChild(tr);
   });
 } else {
-  tpe.innerHTML = '<tr><td colspan="6" class="empty">P/L por companhia indisponivel nesta execucao ' +
-    '(ver estagio pl_ibov_nivel no diagnostico).</td></tr>';
+  tpe.innerHTML = '<tr><td colspan="6" class="empty">P/L por companhia indisponível nesta execução ' +
+    '(ver estágio pl_ibov_nivel no diagnóstico).</td></tr>';
 }
 
 const tb = document.querySelector('#t-status tbody');
@@ -670,25 +675,25 @@ const tb = document.querySelector('#t-status tbody');
 const th = document.querySelector('#t-hist tbody');
 const HL = STATUS.historico_longo || {};
 const rotHL = {pe:'S&P 500 - P/E trailing (GAAP)', cape:'S&P 500 - CAPE',
-               premio_cape:'1/CAPE - TIPS 10a, pp (aqui, percentil BAIXO = acoes caras)'};
+               premio_cape:'1/CAPE - TIPS 10a, pp (aqui, percentil BAIXO = ações caras)'};
 const linhasHL = ['pe','cape','premio_cape'].filter(function(k){ return HL[k]; });
 if (linhasHL.length){
   linhasHL.forEach(function(k){
     const h = HL[k];
     const tr = document.createElement('tr');
     tr.innerHTML = '<td>'+rotHL[k]+'</td>' +
-      '<td class="num"><b>'+h.atual.toFixed(2)+'</b></td>' +
-      '<td class="num"><b>'+h.percentil.toFixed(1)+'</b></td>' +
-      '<td class="num">'+h.mediana.toFixed(2)+'</td>' +
-      '<td class="num">'+h.p10.toFixed(1)+' - '+h.p90.toFixed(1)+'</td>' +
-      '<td class="num">'+h.maximo.toFixed(2)+' ('+h.data_maximo.slice(0,7)+')</td>' +
+      '<td class="num"><b>'+num(h.atual, 2)+'</b></td>' +
+      '<td class="num"><b>'+num(h.percentil, 1)+'</b></td>' +
+      '<td class="num">'+num(h.mediana, 2)+'</td>' +
+      '<td class="num">'+num(h.p10, 1)+' a '+num(h.p90, 1)+'</td>' +
+      '<td class="num">'+num(h.maximo, 2)+' ('+h.data_maximo.slice(0,7)+')</td>' +
       '<td style="font-size:12px;color:var(--gray)">'+h.inicio.slice(0,7)+' a '+h.fim.slice(0,7)+
         ', '+h.n+' obs.; '+h.acima_do_atual+' acima do atual</td>';
     th.appendChild(tr);
   });
 } else {
-  th.innerHTML = '<tr><td colspan="7" class="empty">Historia longa indisponivel nesta execucao ' +
-    '(ver estagio historia_longa_shiller no diagnostico).</td></tr>';
+  th.innerHTML = '<tr><td colspan="7" class="empty">História longa indisponível nesta execução ' +
+    '(ver estágio historia_longa_shiller no diagnóstico).</td></tr>';
 }
 
 const tv = document.querySelector('#t-vig tbody');
@@ -707,7 +712,7 @@ if (vigs.length){
   });
 } else {
   tv.innerHTML = '<tr><td colspan="5" class="empty">' +
-    'Nenhuma fonte com teto de validade aplicavel nesta execucao.</td></tr>';
+    'Nenhuma fonte com teto de validade aplicável nesta execução.</td></tr>';
 }
 
 if ((STATUS.avisos||[]).length){
@@ -720,11 +725,11 @@ if (COMPOSICAO.length){
   COMPOSICAO.forEach(function(r){
     const tr = document.createElement('tr');
     tr.innerHTML = '<td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td>' +
-                   '<td class="num">'+(typeof r[3]==='number' ? r[3].toFixed(3) : r[3])+'</td>';
+                   '<td class="num">'+(typeof r[3]==='number' ? num(r[3], 3) : r[3])+'</td>';
     tc.appendChild(tr);
   });
 } else {
-  tc.innerHTML = '<tr><td colspan="4" class="empty">Composicao nao obtida nesta execucao.</td></tr>';
+  tc.innerHTML = '<tr><td colspan="4" class="empty">Composição não obtida nesta execução.</td></tr>';
 }
 </script>
 </body></html>
