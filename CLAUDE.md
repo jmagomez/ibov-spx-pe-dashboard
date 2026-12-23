@@ -291,6 +291,17 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   **base de lucro** (LPA de 295,52 aqui contra ~318,4 implícito lá; o painel usa GAAP), não de
   trimestre. Os "112 dias" do cartão contam a partir do 1º dia do mês do 3T26 (01/09), então
   superestimam em 29 dias a idade desde o fim do trimestre.
+- **A barra do dia em curso entrava como fechamento.** `yfinance` devolve, durante o pregão, a
+  barra de hoje com o último preço negociado, e `fetch_index_close` a aceitava como qualquer outra.
+  Em 22/12/2026 as execuções disparadas por push entre 15h e 19h UTC gravaram **7.302, 7.309, 7.310,
+  7.306 e 7.312** como o "fechamento" do S&P 500 em `spx.csv` — um número diferente a cada
+  execução, porque o pregão estava aberto. O pipeline agendado (12h UTC) nunca foi atingido, e o
+  erro se corrigia sozinho no dia seguinte, mas o painel e o e-mail de teste publicaram preço
+  intradiário. `prices.somente_consolidado` descarta toda barra cuja data ainda não passou no
+  fuso da bolsa (`FUSO_DA_PRACA`). O critério é a data, não o horário de fechamento: o
+  fechamento de D só entra a partir da meia-noite local de D+1, que é o contrato do projeto
+  ("cada execução fecha o pregão anterior"). Consequência a saber: uma execução manual às
+  19h de Nova York ainda mostra o pregão **anterior**.
 - **Cache da CVM servido como `ok` limpo.** O estágio `lucros_cvm` montava o
   aviso de cache e mesmo assim não marcava `degradado` — o painel mostrava
   pastilha verde para número vindo de coleta antiga. Corrigido junto com o item
