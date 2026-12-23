@@ -150,9 +150,11 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   06/12/2026, com a janela de 45 dias, DNS, TCP e TLS ok e 63 s sem resposta
   HTTP. **Não era bloqueio de IP**, como este arquivo dizia: em 23/12 o
   `b3-derivatives-dashboard` leu o FRED do mesmo tipo de runner, com o cabeçalho
-  padrão do `requests`. Aqui a chamada se apresentava como Chrome. Hoje usa
-  `FRED_HEADERS`; é a causa provável, e `tools/diagnostico_juros.py` compara as duas
-  formas. O estágio aparecia "ok" porque o Tesouro respondia, e cada execução
+  padrão do `requests`. Aqui a chamada se apresentava como Chrome. **Causa medida**
+  no run #150 (23/12/2026), mesma máquina e mesma URL: HTTP 200 em 3,2 s com
+  `FRED_HEADERS` e ReadTimeout em 30 s com o cabeçalho de navegador. Não volte a
+  mandar `_BROWSER_HEADERS` ao FRED (`tests/test_fred_identificacao.py`). O FRED sai
+  um dia depois do Tesouro, mais um motivo para continuar como reserva. O estágio aparecia "ok" porque o Tesouro respondia, e cada execução
   queimava ~2 minutos esperando o FRED. Hoje o **Tesouro vem primeiro** (é a
   fonte primária; o FRED republica a mesma curva) e o FRED tem disjuntor por
   execução (`_FRED_FORA_NESTA_EXECUCAO`, rearmado por teste em `conftest.py`). Em 02-03/12/2026 o Tesouro
