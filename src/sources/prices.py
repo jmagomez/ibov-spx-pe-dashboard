@@ -40,6 +40,7 @@ import pandas as pd
 import requests
 
 from ..config import START_DATE, STOOQ_TEMPLATE
+from . import b3
 from .http import UA, SourceUnavailable, get
 
 log = logging.getLogger(__name__)
@@ -220,6 +221,34 @@ def _dia_util_esperado(indice: str, agora: pd.Timestamp) -> pd.Timestamp:
     return hoje - pd.offsets.BDay(1)
 
 
+def _via_b3(indice: str, agora: pd.Timestamp) -> pd.Series:
+    """Fechamento oficial do Ibovespa. Em janeiro traz tambem o ano anterior."""
+    if indice != "ibov":
+        raise SourceUnavailable("a B3 so publica os proprios indices")
+    hoje = agora.tz_convert(ZoneInfo(FUSO_DA_PRACA[indice]))
+    anos = [hoje.year - 1, hoje.year] if hoje.month == 1 else [hoje.year]
+    partes = []
+    for ano in anos:
+        try:
+            partes.append(b3.fetch_ibov_fechamento(ano))
+        except SourceUnavailable as exc:
+            # No primeiro pregao do ano a grade nova ainda esta vazia.
+            log.warning("%s", exc)
+    if not partes:
+        raise SourceUnavailable("B3 sem fechamento do indice")
+    return _limpar(pd.concat(partes))
+
+
+def _via_fred_curto(indice: str) -> pd.Series:
+    """FRED com uma tentativa curta: ele costuma nao responder ao runner."""
+    series_id = SYMBOLS[indice].get("fred")
+    if not series_id:
+        raise SourceUnavailable("o FRED nao tem este indice")
+    raw = get(FRED_CSV.format(series=series_id), headers=_BROWSER_HEADERS,
+              timeout=20, retries=1)
+    return _parse_fred_csv(raw.decode("utf-8", errors="replace"), series_id)
+
+
 def completar_ponta(s: pd.Series, indice: str,
                     agora: pd.Timestamp | None = None) -> tuple[pd.Series, str]:
     """Busca os pregoes que faltam no fim da serie. Devolve (serie, nota).
@@ -238,24 +267,33 @@ def completar_ponta(s: pd.Series, indice: str,
     atraso = len(pd.bdate_range(ultima, esperado)) - 1
     if ultima >= esperado or atraso > ATRASO_MAX_COMPLETAVEL:
         return s, ""
-    for nome, buscar in (("yfinance 5d", lambda: _via_yfinance(indice, "5d")),
+    oficial = (("B3", lambda: _via_b3(indice, agora)) if indice == "ibov"
+               else ("FRED", lambda: _via_fred_curto(indice)))
+    motivos = []
+    for nome, buscar in (oficial,
+                         ("yfinance 5d", lambda: _via_yfinance(indice, "5d")),
                          ("stooq", lambda: PROVEDORES["stooq"](indice))):
         try:
             extra = somente_consolidado(_limpar(buscar()), indice, agora)
         except Exception as exc:  # noqa: BLE001
             log.warning("reforco %s falhou em %s: %s", nome, indice, str(exc)[:160])
+            motivos.append(f"{nome} falhou ({type(exc).__name__}: {str(exc)[:70]})")
             continue
         comuns = s.index.intersection(extra.index)[-5:]
         if len(comuns) < 2:
+            motivos.append(f"{nome} sem dias em comum para conferir")
             continue
         if ((s[comuns] - extra[comuns]).abs() / s[comuns]).max() > TOLERANCIA_SOBREPOSICAO:
             log.warning("reforco %s diverge de %s nos dias em comum; ignorado", nome, indice)
+            motivos.append(f"{nome} diverge nos dias em comum")
             continue
         novas = extra[extra.index > ultima]
         if len(novas):
             dias = ", ".join(str(d.date()) for d in novas.index)
             return pd.concat([s, novas]), f"; {dias} completado por {nome}"
-    return s, f"; SEM barra de {esperado.date()} (feriado na praca ou atraso do provedor)"
+        motivos.append(f"{nome} vai so ate {extra.index.max().date()}")
+    return s, (f"; SEM barra de {esperado.date()} (feriado na praca ou atraso): "
+               + ", ".join(motivos))
 
 
 def fetch_index_close(indice: str):
