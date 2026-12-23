@@ -30,6 +30,9 @@ contrato -- so le, imprime, nao grava em `data/processed` -- e chame-o daqui.
 """
 from __future__ import annotations
 
+import contextlib
+import io
+import os
 import sys
 from pathlib import Path
 
@@ -38,6 +41,47 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import diagnostico_juros  # noqa: E402
 import diagnostico_spdji  # noqa: E402
 import diagnostico_yfinance  # noqa: E402
+
+
+def _espelhar_conclusoes(saida: str) -> None:
+    """Copia os blocos CONCLUSAO para o Step Summary da execucao.
+
+    O log completo do diagnostico tem centenas de linhas, e a conclusao fica no
+    fim de cada bloco -- tres cliques e um olho treinado para achar. O veredito
+    e justamente a parte que alguem precisa copiar para um PR. No Step Summary
+    ele aparece na PRIMEIRA tela da execucao, ja renderizado.
+
+    Nao substitui o log: o texto continua inteiro no passo, para quem quiser a
+    medicao completa. Isto e um indice do que importa.
+    """
+    dest = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not dest:
+        return
+    # `_cabecalho` imprime a moldura em tres linhas: separador, titulo,
+    # separador. Entao, depois de achar o titulo CONCLUSAO, a PRIMEIRA linha de
+    # separador ainda e moldura -- e o fim do bloco e a seguinte.
+    blocos: list[str] = []
+    guardando = False
+    moldura_pendente = False
+    for linha in saida.splitlines():
+        if linha.strip() == "CONCLUSAO":
+            guardando, moldura_pendente = True, True
+            blocos.append("")
+            continue
+        if guardando:
+            if linha.startswith("=" * 20):
+                if moldura_pendente:
+                    moldura_pendente = False
+                    continue
+                guardando = False
+                continue
+            moldura_pendente = False
+            blocos.append(linha)
+    if not blocos:
+        return
+    with open(dest, "a", encoding="utf-8") as fh:
+        fh.write("\n## Diagnostico das fontes - conclusoes\n\n```\n"
+                 + "\n".join(blocos).strip() + "\n```\n")
 
 if __name__ == "__main__":
     # Soma dos codigos de saida: um diagnostico que falha nao impede o outro de
@@ -49,6 +93,15 @@ if __name__ == "__main__":
     # sem que nenhum arquivo de workflow precise mudar. Ele instala a candidata
     # num diretorio temporario -- os outros dois so fazem GET --, e por isso
     # custa alguns minutos a mais quando o disparo pede diagnostico.
-    sys.exit(diagnostico_juros.main()
-             + diagnostico_spdji.main()
-             + diagnostico_yfinance.main())
+    # A saida e capturada para que as conclusoes possam ser espelhadas no Step
+    # Summary, e reimpressa inteira em seguida: o log continua sendo a medicao
+    # completa, o resumo vira o indice dela.
+    buffer = io.StringIO()
+    with contextlib.redirect_stdout(buffer):
+        codigo = (diagnostico_juros.main()
+                  + diagnostico_spdji.main()
+                  + diagnostico_yfinance.main())
+    saida = buffer.getvalue()
+    print(saida)
+    _espelhar_conclusoes(saida)
+    sys.exit(codigo)
