@@ -82,6 +82,11 @@ B3_INDEX_PORTFOLIO = (
     "https://sistemaswebb3-listados.b3.com.br/indexProxy/indexCall/GetPortfolioDay/"
 )
 
+# B3 - fechamento diario oficial do indice, um ano por chamada. Nao documentado.
+B3_INDEX_CLOSE = (
+    "https://sistemaswebb3-listados.b3.com.br/indexStatisticsProxy/IndexCall/GetPortfolioDay/"
+)
+
 # B3 - cadastro de companhias listadas. E a ponte entre o codigo de negociacao
 # (unico identificador que a carteira do indice traz) e o CNPJ (unico
 # identificador que a CVM aceita). Sem ela a conciliacao volta a depender de
