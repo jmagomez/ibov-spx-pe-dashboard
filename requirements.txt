@@ -3,7 +3,7 @@ numpy==2.1.3
 requests==2.32.3
 openpyxl==3.1.5
 xlrd==2.0.2
-pytest==8.3.4
+pytest==9.2.0
 # yfinance traz curl_cffi, que faz o handshake TLS se apresentar como navegador.
 # E essa camada, e nao o User-Agent, que costuma derrubar o 429 do Yahoo em CI.
 yfinance==1.5.2
