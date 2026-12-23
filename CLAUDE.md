@@ -295,9 +295,12 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   barra de hoje com o último preço negociado, e `fetch_index_close` a aceitava como qualquer outra.
   Em 22/12/2026 as execuções disparadas por push entre 15h e 19h UTC gravaram **7.302, 7.309, 7.310,
   7.306 e 7.312** como o "fechamento" do S&P 500 em `spx.csv` — um número diferente a cada
-  execução, porque o pregão estava aberto. O pipeline agendado (12h UTC) nunca foi atingido, e o
-  erro se corrigia sozinho no dia seguinte, mas o painel e o e-mail de teste publicaram preço
-  intradiário. `prices.somente_consolidado` descarta toda barra cuja data ainda não passou no
+  execução, porque o pregão estava aberto. **E não era só push** (uma versão anterior deste item
+  dizia que o agendado nunca foi atingido; era falso). O cron é 12h UTC, mas o GitHub o dispara com
+  horas de atraso, já com o pregão aberto. Medido no histórico do git contra o fechamento final: de
+  22/09 a 22/12/2026, **40 pregões do S&P 500 e 42 do Ibovespa** foram publicados com preço
+  provisório (desvio médio de 0,17% e 0,34%; máximo de 0,65% em 30/09 e 1,57% em 02/10). A execução
+  seguinte corrigia a série, mas painel e e-mail do dia saíram com o número provisório. `prices.somente_consolidado` descarta toda barra cuja data ainda não passou no
   fuso da bolsa (`FUSO_DA_PRACA`). O critério é a data, não o horário de fechamento: o
   fechamento de D só entra a partir da meia-noite local de D+1, que é o contrato do projeto
   ("cada execução fecha o pregão anterior"). Consequência a saber: uma execução manual às
