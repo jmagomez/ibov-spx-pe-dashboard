@@ -146,9 +146,13 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   é estável; o que é estável é a **página**. Fixar endereço é adiar o mesmo
   defeito, não corrigi-lo.
 - **Juros: a reserva virou a fonte e ninguém viu.** O FRED dá ReadTimeout no
-  runner em toda execução desde 11/2026 — e não é tamanho de pedido: em
+  runner em toda execução de 11/2026 a 23/12/2026 — e não é tamanho de pedido: em
   06/12/2026, com a janela de 45 dias, DNS, TCP e TLS ok e 63 s sem resposta
-  HTTP. O estágio aparecia "ok" porque o Tesouro respondia, e cada execução
+  HTTP. **Não era bloqueio de IP**, como este arquivo dizia: em 23/12 o
+  `b3-derivatives-dashboard` leu o FRED do mesmo tipo de runner, com o cabeçalho
+  padrão do `requests`. Aqui a chamada se apresentava como Chrome. Hoje usa
+  `FRED_HEADERS`; é a causa provável, e `tools/diagnostico_juros.py` compara as duas
+  formas. O estágio aparecia "ok" porque o Tesouro respondia, e cada execução
   queimava ~2 minutos esperando o FRED. Hoje o **Tesouro vem primeiro** (é a
   fonte primária; o FRED republica a mesma curva) e o FRED tem disjuntor por
   execução (`_FRED_FORA_NESTA_EXECUCAO`, rearmado por teste em `conftest.py`). Em 02-03/12/2026 o Tesouro
@@ -312,8 +316,8 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   em dois pregões em comum. O `detalhe` diz quem completou ou por que cada fonte não completou. O
   último negócio de um pregão já encerrado **serve** de fechamento: em 22/12 o Yahoo dava
   165.944,875 para o Ibovespa e a B3 publicou 165.944,87. (A primeira redação deste item dizia o
-  contrário, porque os fechamentos recentes da série eram inteiros.) No runner, FRED e stooq não
-  respondem. As versões 1.5.2 e 1.9.0 do yfinance tratam igual a barra nula: não foi o bump.
+  contrário, porque os fechamentos recentes da série eram inteiros.) No runner, o stooq não
+  responde; o FRED não respondia (ver o item dos juros). As versões 1.5.2 e 1.9.0 do yfinance tratam igual a barra nula: não foi o bump.
 - **Cache da CVM servido como `ok` limpo.** O estágio `lucros_cvm` montava o
   aviso de cache e mesmo assim não marcava `degradado` — o painel mostrava
   pastilha verde para número vindo de coleta antiga. Corrigido junto com o item
