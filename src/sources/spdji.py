@@ -93,6 +93,12 @@ def planilhas_da_pagina(html: str, base: str = SPDJI_PAGINA_INDICE) -> list[str]
     return vistas
 
 
+def _resumo(exc: Exception) -> str:
+    """\"HTTPError 403\" quando a excecao carrega isso; senao, o nome da classe."""
+    f = getattr(exc, "resumo", None)
+    return f() if callable(f) else type(exc).__name__
+
+
 def _baixar_com_diagnostico(exc_original: SourceUnavailable) -> bytes:
     """A planilha de producao falhou: consulta a pagina publica antes de desistir.
 
@@ -106,7 +112,8 @@ def _baixar_com_diagnostico(exc_original: SourceUnavailable) -> bytes:
     except Exception as exc_pagina:  # noqa: BLE001
         raise SourceUnavailable(
             f"planilha de LPA indisponivel ({exc_original.resumo()}) e a pagina publica do "
-            f"indice tambem falhou ({type(exc_pagina).__name__}): causa nao determinada",
+            f"indice tambem falhou ({_resumo(exc_pagina)}): o runner nao enxerga o dominio, "
+            f"causa nao determinada",
             causa=exc_original.causa, http_status=exc_original.http_status) from exc_original
     links = planilhas_da_pagina(html)
     de_lpa = [u for u in links if _PISTA_DE_LPA.search(u)]
