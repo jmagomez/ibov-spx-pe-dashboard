@@ -158,6 +158,7 @@ def build_spx(status: Status) -> pd.DataFrame:
         out["preco"] = px
         st.ok, st.obs = True, len(px)
         st.detalhe = provedor
+        _avisar_barra_faltando(status, st.nome, provedor)
         st.inicio, st.fim = str(px.index.min().date()), str(px.index.max().date())
     except Exception as exc:  # noqa: BLE001
         st.detalhe = str(exc)
@@ -281,6 +282,17 @@ _AVISO_PIN = (
     "sobre a copia de 02/09/2026. Se este aviso persistir, o layout da pagina mudou "
     "e o resolvedor precisa de conserto -- o dado abaixo pode estar congelado."
 )
+
+
+def _avisar_barra_faltando(status: Status, estagio: str, detalhe: str) -> None:
+    """Leva para os avisos o pregao que nenhuma fonte trouxe.
+
+    So no detalhe, o painel fica um pregao atras com o estagio `ok` e ninguem ve.
+    Em feriado o aviso tambem sai: aqui nao ha calendario de bolsa, e o texto diz.
+    """
+    marca = "SEM barra de"
+    if marca in detalhe:
+        status.avisos.append(f"{estagio}: {detalhe[detalhe.index(marca):]}")
 
 
 def _avisar_se_veio_do_pin(status: Status, attrs: dict) -> None:
@@ -432,6 +444,7 @@ def build_ibov(status: Status):
         out["preco"] = px
         st.ok, st.obs = True, len(px)
         st.detalhe = provedor
+        _avisar_barra_faltando(status, st.nome, provedor)
         st.inicio, st.fim = str(px.index.min().date()), str(px.index.max().date())
     except Exception as exc:  # noqa: BLE001
         st.detalhe = str(exc)

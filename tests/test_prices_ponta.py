@@ -149,3 +149,14 @@ def test_negocio_so_vale_de_pregao_encerrado(monkeypatch, quando, ultimo):
     monkeypatch.setitem(prices.PROVEDORES, "stooq", lambda *_: (_ for _ in ()).throw(fora))
     s, _ = prices.completar_ponta(BASE, "spx", pd.Timestamp("2026-12-23 14:32", tz="UTC"))
     assert s.index.max() == pd.Timestamp(ultimo)
+
+
+def test_barra_faltando_vira_aviso(monkeypatch):
+    from src import build
+    _fontes(monkeypatch, _s(d18=101, d21=102), RuntimeError("html"))
+    _, nota = prices.completar_ponta(BASE, "spx", AGORA)
+    status = build.Status()
+    build._avisar_barra_faltando(status, "precos_spx", "provedor: yfinance" + nota)
+    build._avisar_barra_faltando(status, "precos_ibov", "provedor: yfinance; 4208 pregoes")
+    (aviso,) = status.avisos
+    assert aviso.startswith("precos_spx: SEM barra de 2026-12-22 (feriado")
