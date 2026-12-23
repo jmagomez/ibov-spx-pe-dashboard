@@ -86,7 +86,9 @@ def test_pagina_que_lista_endereco_novo_e_usada(monkeypatch):
 def test_pagina_tambem_fora_do_ar_nao_afirma_causa(monkeypatch):
     monkeypatch.setattr(spdji, "get", _get_falso({
         SPDJI_EPS_XLSX: _ERRO_403,
-        spdji.SPDJI_PAGINA_INDICE: SourceUnavailable("timeout", causa="ReadTimeout")}))
+        spdji.SPDJI_PAGINA_INDICE: SourceUnavailable("403", causa="HTTPError", http_status=403)}))
     with pytest.raises(SourceUnavailable) as exc:
         spdji.fetch_sp500_quarterly_eps()
-    assert "causa nao determinada" in str(exc.value)
+    msg = str(exc.value)
+    assert "causa nao determinada" in msg
+    assert "HTTPError 403" in msg  # o status da pagina vai no aviso, nao so a classe
