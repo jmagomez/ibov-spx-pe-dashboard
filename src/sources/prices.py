@@ -118,14 +118,14 @@ def _limpar(s: pd.Series) -> pd.Series:
 # Provedores
 # ---------------------------------------------------------------------------
 
-def _via_yfinance(indice: str) -> pd.Series:
+def _via_yfinance(indice: str, periodo: str = "max") -> pd.Series:
     """Biblioteca yfinance: cuida de cookie, crumb, sessao e impersonacao TLS."""
     try:
         import yfinance as yf
     except ImportError as exc:  # pragma: no cover
         raise SourceUnavailable(f"yfinance nao instalado: {exc}") from exc
     simbolo = SYMBOLS[indice]["yahoo"]
-    df = yf.Ticker(simbolo).history(period="max", interval="1d", auto_adjust=False,
+    df = yf.Ticker(simbolo).history(period=periodo, interval="1d", auto_adjust=False,
                                     actions=False, timeout=45, raise_errors=True)
     if df is None or df.empty or "Close" not in df.columns:
         raise SourceUnavailable(f"yfinance devolveu vazio para {simbolo}")
@@ -208,6 +208,56 @@ def somente_consolidado(s: pd.Series, indice: str, agora: pd.Timestamp | None = 
     return s[s.index < hoje_local]
 
 
+# Completa a ponta so em atraso curto: a janela de reforco e de cinco pregoes.
+ATRASO_MAX_COMPLETAVEL = 4
+# Diferenca relativa tolerada nos dias em comum (arredondamento entre fontes).
+TOLERANCIA_SOBREPOSICAO = 1e-4
+
+
+def _dia_util_esperado(indice: str, agora: pd.Timestamp) -> pd.Timestamp:
+    """Ultimo dia de semana ja encerrado na praca. Nao conhece feriado."""
+    hoje = agora.tz_convert(ZoneInfo(FUSO_DA_PRACA[indice])).tz_localize(None).normalize()
+    return hoje - pd.offsets.BDay(1)
+
+
+def completar_ponta(s: pd.Series, indice: str,
+                    agora: pd.Timestamp | None = None) -> tuple[pd.Series, str]:
+    """Busca os pregoes que faltam no fim da serie. Devolve (serie, nota).
+
+    Em 23/12/2026, as 12h UTC, o historico longo do Yahoo veio sem o fechamento de
+    22/12 nos dois indices, e o painel ficou um pregao atras com o estagio `ok`: a
+    ordem de reserva so troca de provedor quando ele FALHA, nao quando atrasa.
+
+    Nada e estimado. A barra so entra se a fonte de reforco concordar com a serie
+    em pelo menos dois pregoes em comum; senao a serie fica como estava, e a nota
+    diz que falta o dia. Em feriado a nota tambem aparece: aqui nao ha calendario.
+    """
+    agora = pd.Timestamp.now(tz="UTC") if agora is None else agora
+    esperado = _dia_util_esperado(indice, agora)
+    ultima = s.index.max()
+    atraso = len(pd.bdate_range(ultima, esperado)) - 1
+    if ultima >= esperado or atraso > ATRASO_MAX_COMPLETAVEL:
+        return s, ""
+    for nome, buscar in (("yfinance 5d", lambda: _via_yfinance(indice, "5d")),
+                         ("stooq", lambda: PROVEDORES["stooq"](indice))):
+        try:
+            extra = somente_consolidado(_limpar(buscar()), indice, agora)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("reforco %s falhou em %s: %s", nome, indice, str(exc)[:160])
+            continue
+        comuns = s.index.intersection(extra.index)[-5:]
+        if len(comuns) < 2:
+            continue
+        if ((s[comuns] - extra[comuns]).abs() / s[comuns]).max() > TOLERANCIA_SOBREPOSICAO:
+            log.warning("reforco %s diverge de %s nos dias em comum; ignorado", nome, indice)
+            continue
+        novas = extra[extra.index > ultima]
+        if len(novas):
+            dias = ", ".join(str(d.date()) for d in novas.index)
+            return pd.concat([s, novas]), f"; {dias} completado por {nome}"
+    return s, f"; SEM barra de {esperado.date()} (feriado na praca ou atraso do provedor)"
+
+
 def fetch_index_close(indice: str):
     """Devolve (serie, descricao_do_provedor).
 
@@ -225,16 +275,18 @@ def fetch_index_close(indice: str):
             s = somente_consolidado(bruta, indice).loc[START_DATE:]
             if s.empty:
                 raise SourceUnavailable(f"serie vazia apos {START_DATE}")
+            s, nota = completar_ponta(s, indice)
             s.name = indice
             anos = (s.index.max() - s.index.min()).days / 365.25
             desc = f"provedor: {nome}; horizonte: {anos:.1f} anos ({len(s)} pregoes)"
             # Sem isto, "o provedor nao mandou a barra" e "o filtro a cortou" saem iguais
             # no status.json (caso de 23/12/2026: serie parada em 21/12 as 12h UTC).
-            if bruta.index.max() != s.index.max():
+            if bruta.index.max() > s.index.max():
                 desc += (f"; ultima barra do provedor {bruta.index.max().date()} "
                          f"(descartada por nao consolidada)")
             else:
                 desc += f"; ultima barra do provedor {bruta.index.max().date()}"
+            desc += nota
             if s.index.min() > pd.Timestamp(START_DATE) + pd.Timedelta(days=200):
                 desc += f"; ATENCAO: cobertura comeca em {s.index.min().date()}, " \
                         f"nao em {START_DATE}"

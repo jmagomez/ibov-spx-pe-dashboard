@@ -302,6 +302,11 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   fechamento de D só entra a partir da meia-noite local de D+1, que é o contrato do projeto
   ("cada execução fecha o pregão anterior"). Consequência a saber: uma execução manual às
   19h de Nova York ainda mostra o pregão **anterior**.
+- **Provedor atrasado não é provedor que falhou.** Em 23/12/2026, às 12h UTC, o histórico longo do
+  Yahoo veio sem o fechamento de 22/12 e o painel ficou um pregão atrás com o estágio `ok`.
+  `prices.completar_ponta` busca só os dias que faltam (yfinance 5d, depois stooq) e só aceita a
+  barra se a fonte concordar em dois pregões em comum. O `detalhe` diz quem completou ou qual dia
+  falta. As versões 1.5.2 e 1.9.0 do yfinance tratam igual a barra nula: não foi o bump.
 - **Cache da CVM servido como `ok` limpo.** O estágio `lucros_cvm` montava o
   aviso de cache e mesmo assim não marcava `degradado` — o painel mostrava
   pastilha verde para número vindo de coleta antiga. Corrigido junto com o item
