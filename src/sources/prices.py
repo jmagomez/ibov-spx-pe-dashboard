@@ -34,6 +34,7 @@ import io
 import json
 import logging
 import time
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import requests
@@ -53,6 +54,17 @@ SYMBOLS = {
     "spx":  {"yahoo": "^GSPC", "stooq": "^spx", "fred": "SP500"},
     "ibov": {"yahoo": "^BVSP", "stooq": "^bvp", "fred": None},
 }
+
+# Fuso da praca de cada indice. Uma barra diaria so e FECHAMENTO quando a data dela
+# ja passou no fuso da bolsa: durante o pregao o Yahoo devolve a barra do dia com o
+# ultimo preco negociado, e ela e indistinguivel de um fechamento na serie. Em
+# 22/12/2026 execucoes disparadas por push entre 15h e 19h UTC gravaram 7.302 a 7.312
+# como "fechamento" do S&P 500 (o pregao ainda estava aberto). Regra do repositorio:
+# so fechamento consolidado. Criterio deliberadamente simples e sem horario de
+# fechamento: data da barra < data de hoje na praca. Custo: o fechamento de D so
+# aparece a partir da meia-noite local de D+1, o que ja e o contrato do projeto
+# ("cada execucao fecha o pregao anterior").
+FUSO_DA_PRACA = {"spx": "America/New_York", "ibov": "America/Sao_Paulo"}
 
 _BROWSER_HEADERS = {
     "User-Agent": UA,
@@ -189,6 +201,13 @@ PROVEDORES = {
 ORDEM = ("yfinance", "yahoo_crumb", "stooq", "fred")
 
 
+def somente_consolidado(s: pd.Series, indice: str, agora: pd.Timestamp | None = None) -> pd.Series:
+    """Descarta barras cuja data ainda nao passou no fuso da bolsa (pregao em curso)."""
+    agora = pd.Timestamp.now(tz="UTC") if agora is None else agora
+    hoje_local = agora.tz_convert(ZoneInfo(FUSO_DA_PRACA[indice])).tz_localize(None).normalize()
+    return s[s.index < hoje_local]
+
+
 def fetch_index_close(indice: str):
     """Devolve (serie, descricao_do_provedor).
 
@@ -202,7 +221,7 @@ def fetch_index_close(indice: str):
     erros = []
     for nome in ORDEM:
         try:
-            s = _limpar(PROVEDORES[nome](indice)).loc[START_DATE:]
+            s = somente_consolidado(_limpar(PROVEDORES[nome](indice)), indice).loc[START_DATE:]
             if s.empty:
                 raise SourceUnavailable(f"serie vazia apos {START_DATE}")
             s.name = indice
