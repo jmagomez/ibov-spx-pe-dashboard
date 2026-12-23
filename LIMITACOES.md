@@ -88,7 +88,7 @@ com viés próprio, não uma série melhor.
 | S&P DJI (`sp-500-eps-est.xlsx`) | Layout muda periodicamente. O parser busca por conteúdo, não por posição, mas uma mudança grande quebra. |
 | B3 (endpoint de carteira) | Endpoint interno do portal, sem contrato público de estabilidade. Pode mudar sem aviso. |
 | yfinance / Yahoo | Provedor de preço em uso desde 08/2026. Biblioteca de terceiros sobre endpoint não oficial; já respondeu 429 a IP de datacenter. |
-| Stooq | Agregador de terceiros, reserva do yfinance. Pode ter ajustes e falhas pontuais. |
+| Stooq | Agregador de terceiros, reserva do yfinance. Pode ter ajustes e falhas pontuais. Ao runner do GitHub devolve uma página HTML em vez do CSV (visto em 08/08 e 23/12/2026): na prática, só serve em execução local. |
 | Tesouro dos EUA e FRED (juros) | O CSV diário do Tesouro é a fonte primária e respondeu HTTP 404 para todos os anos em 02 e 03/12/2026, voltando em 04/12. O FRED, reserva, não responde ao runner desde 11/2026: DNS, TCP e TLS ok e ReadTimeout na resposta, com pedido de 45 dias ou de 17 anos (medido em 06/12/2026). Na prática há uma fonte só, e por isso o cache. Desde 12/2026 a coleta é incremental (janela de 45 dias) e, com as duas fontes fora, os juros vêm do cache da última coleta, por no máximo 10 dias corridos, com o estágio marcado como *degradado*. Fora por mais de 10 dias, o prêmio sobre o juro real some do painel. |
 | B3 (redutor) | Vem no cabeçalho do mesmo endpoint interno da carteira. Sem ele, o P/L de hoje sai só pela soma de quantidade × preço. |
 | yfinance (ações) | Preço de cada papel da carteira, para a série histórica do P/L. Papel sem histórico (renomeado, IPO recente) reduz a cobertura das datas antigas. |

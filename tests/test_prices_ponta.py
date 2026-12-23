@@ -20,7 +20,8 @@ def _s(**dias):
 BASE = _s(d17=100, d18=101, d21=102)
 
 
-def _fontes(monkeypatch, cinco_dias, stooq, oficial=RuntimeError("oficial fora")):
+def _fontes(monkeypatch, cinco_dias, stooq, oficial=RuntimeError("oficial fora"),
+            negocio=RuntimeError("sem negocio")):
     def fonte(valor):
         def f(*_a, **_k):
             if isinstance(valor, Exception):
@@ -30,6 +31,7 @@ def _fontes(monkeypatch, cinco_dias, stooq, oficial=RuntimeError("oficial fora")
     monkeypatch.setattr(prices, "_via_yfinance", fonte(cinco_dias))
     monkeypatch.setitem(prices.PROVEDORES, "stooq", fonte(stooq))
     monkeypatch.setattr(prices, "_via_b3", fonte(oficial))
+    monkeypatch.setattr(prices, "_via_ultimo_negocio", fonte(negocio))
     monkeypatch.setattr(prices, "_via_fred_curto", fonte(oficial))
 
 
@@ -109,3 +111,41 @@ def test_janeiro_sobrevive_a_grade_nova_vazia(monkeypatch):
     monkeypatch.setattr(prices.b3, "fetch_ibov_fechamento", anual)
     s = prices._via_b3("ibov", pd.Timestamp("2027-01-04 12:00", tz="UTC"))
     assert len(s) == 2
+
+
+def test_ultimo_negocio_antes_do_stooq(monkeypatch):
+    _fontes(monkeypatch, _s(d18=101, d21=102), AssertionError(),
+            negocio=_s(d18=101, d21=102, d22=103))
+    s, nota = prices.completar_ponta(BASE, "spx", AGORA)
+    assert s.iloc[-1] == 103 and "completado por ultimo negocio do Yahoo" in nota
+
+
+class _Papel:
+    """yfinance.Ticker com a barra de 22/12 nula, como veio em 23/12/2026."""
+
+    quando = pd.Timestamp("2026-12-22 16:50", tz="America/New_York")
+
+    def __init__(self, _simbolo):
+        self.history_metadata = {"regularMarketPrice": 103.0, "regularMarketTime": self.quando}
+
+    def history(self, **_k):
+        idx = pd.DatetimeIndex(["2026-12-18", "2026-12-21", "2026-12-22"],
+                               tz="America/New_York")
+        return pd.DataFrame({"Close": [101.0, 102.0, None]}, index=idx)
+
+
+@pytest.mark.parametrize("quando,ultimo", [
+    (pd.Timestamp("2026-12-22 16:50", tz="America/New_York"), "2026-12-22"),
+    (int(pd.Timestamp("2026-12-22 16:50", tz="America/New_York").timestamp()), "2026-12-22"),
+    # Bolsa aberta: o negocio e de hoje, nao e fechamento, e nao pode entrar.
+    (pd.Timestamp("2026-12-23 09:31", tz="America/New_York"), "2026-12-21"),
+])
+def test_negocio_so_vale_de_pregao_encerrado(monkeypatch, quando, ultimo):
+    import yfinance
+    monkeypatch.setattr(_Papel, "quando", quando)
+    monkeypatch.setattr(yfinance, "Ticker", _Papel)
+    fora = RuntimeError("fora")
+    monkeypatch.setattr(prices, "_via_fred_curto", lambda *_: (_ for _ in ()).throw(fora))
+    monkeypatch.setitem(prices.PROVEDORES, "stooq", lambda *_: (_ for _ in ()).throw(fora))
+    s, _ = prices.completar_ponta(BASE, "spx", pd.Timestamp("2026-12-23 14:32", tz="UTC"))
+    assert s.index.max() == pd.Timestamp(ultimo)
