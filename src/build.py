@@ -31,7 +31,7 @@ from .config import (MAX_STALE_DAYS_CAPE, MAX_STALE_DAYS_EPS_MENSAL,
                      REPORTING_LAG_DAYS_INDEX, REPORTING_LAG_DAYS_PIT,
                      REPORTING_LAG_DAYS_PIT_DEZEMBRO, SHILLER_PAGINA,
                      STAT_WINDOW, ITR_INICIO)
-from .sources import ativos, b3, cvm, juros, prices, shiller, spdji
+from .sources import ativos, b3, cvm, juros, precos_cauda, shiller, spdji
 
 logging.basicConfig(level=logging.INFO,
                     format="%(asctime)s %(levelname)-7s %(name)s :: %(message)s")
@@ -154,7 +154,9 @@ def build_spx(status: Status) -> pd.DataFrame:
 
     st = Stage("precos_spx")
     try:
-        px, provedor = prices.fetch_index_close("spx")
+        px, provedor, aviso, st.degradado = precos_cauda.fetch_index_close("spx")
+        if aviso:
+            status.avisos.append(aviso)
         out["preco"] = px
         st.ok, st.obs = True, len(px)
         st.detalhe = provedor
@@ -428,7 +430,9 @@ def build_ibov(status: Status):
 
     st = Stage("precos_ibov")
     try:
-        px, provedor = prices.fetch_index_close("ibov")
+        px, provedor, aviso, st.degradado = precos_cauda.fetch_index_close("ibov")
+        if aviso:
+            status.avisos.append(aviso)
         out["preco"] = px
         st.ok, st.obs = True, len(px)
         st.detalhe = provedor
