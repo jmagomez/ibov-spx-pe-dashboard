@@ -221,12 +221,20 @@ def fetch_index_close(indice: str):
     erros = []
     for nome in ORDEM:
         try:
-            s = somente_consolidado(_limpar(PROVEDORES[nome](indice)), indice).loc[START_DATE:]
+            bruta = _limpar(PROVEDORES[nome](indice))
+            s = somente_consolidado(bruta, indice).loc[START_DATE:]
             if s.empty:
                 raise SourceUnavailable(f"serie vazia apos {START_DATE}")
             s.name = indice
             anos = (s.index.max() - s.index.min()).days / 365.25
             desc = f"provedor: {nome}; horizonte: {anos:.1f} anos ({len(s)} pregoes)"
+            # Sem isto, "o provedor nao mandou a barra" e "o filtro a cortou" saem iguais
+            # no status.json (caso de 23/12/2026: serie parada em 21/12 as 12h UTC).
+            if bruta.index.max() != s.index.max():
+                desc += (f"; ultima barra do provedor {bruta.index.max().date()} "
+                         f"(descartada por nao consolidada)")
+            else:
+                desc += f"; ultima barra do provedor {bruta.index.max().date()}"
             if s.index.min() > pd.Timestamp(START_DATE) + pd.Timedelta(days=200):
                 desc += f"; ATENCAO: cobertura comeca em {s.index.min().date()}, " \
                         f"nao em {START_DATE}"
