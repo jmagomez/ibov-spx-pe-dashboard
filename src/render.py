@@ -38,7 +38,9 @@ def _serie(df: pd.DataFrame, col: str) -> list:
     """
     if df.empty or col not in df.columns:
         return []
-    s = df[col].dropna().iloc[::PASSO_PLOT]
+    # Conta a partir do fim: o ultimo pregao entra sempre. Contando do inicio, o
+    # grafico podia parar ate dois pregoes antes do numero mostrado no cartao.
+    s = df[col].dropna().iloc[::-PASSO_PLOT].iloc[::-1]
     out = []
     anterior = None
     for d, v in s.items():
