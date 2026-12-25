@@ -214,3 +214,15 @@ def test_pagina_publica_em_portugues_com_numero_brasileiro():
     for sem_acento in ("Situacao", "Diagnostico", "execucao", "indisponivel", " nao "):
         visivel = "\n".join(ln for ln in corpo.split("\n") if not ln.strip().startswith("//"))
         assert sem_acento not in visivel, sem_acento
+
+
+def test_grafico_termina_no_ultimo_pregao():
+    """25/12/2026: o cartao mostrava 24/12 e o grafico terminava em 23/12, porque a
+    amostragem contava do inicio da serie."""
+    from src import render
+
+    for n in (10, 11, 12):
+        idx = pd.bdate_range(end="2026-12-24", periods=n)
+        pontos = render._serie(pd.DataFrame({"pe": range(n)}, index=idx), "pe")
+        assert pontos[-1] == ["2026-12-24", float(n - 1)]
+        assert len(pontos) == 4

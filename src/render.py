@@ -38,7 +38,9 @@ def _serie(df: pd.DataFrame, col: str) -> list:
     """
     if df.empty or col not in df.columns:
         return []
-    s = df[col].dropna().iloc[::PASSO_PLOT]
+    # Conta a partir do fim: o ultimo pregao entra sempre. Contando do inicio, o
+    # grafico podia parar ate dois pregoes antes do numero mostrado no cartao.
+    s = df[col].dropna().iloc[::-PASSO_PLOT].iloc[::-1]
     out = []
     anterior = None
     for d, v in s.items():
@@ -215,7 +217,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.3.1/dist/chartjs-adapter-luxon.umd.min.js"></script>
 <style>
 :root{--navy:#0E2A3B;--navy2:#11324A;--teal:#1C7293;--deep:#065A82;--gold:#E0A458;
---tint:#EAF1F5;--line:#DCE6EB;--gray:#6E8087;--ink:#1E2933;--bad:#B4442E;--ok:#2E7D52;}
+--tint:#EAF1F5;--line:#DCE6EB;--gray:#5C6D74;--ink:#1E2933;--bad:#B4442E;--ok:#2A764D;}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.55 "Segoe UI",Calibri,system-ui,sans-serif;color:var(--ink);background:#fff}
 header{background:var(--navy);color:#fff;padding:28px 32px}
