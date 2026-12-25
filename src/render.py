@@ -248,6 +248,8 @@ h2{font-size:18px;margin:34px 0 12px;color:var(--navy2)}
 .chartbox .sub{margin:0 0 12px;font-size:12.5px;color:var(--gray)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}}
+/* Sem isto o grafico (300px por padrao) mais a borda passam de uma tela de 360px. */
+.grid2>*{min-width:0}
 canvas{max-height:330px}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
