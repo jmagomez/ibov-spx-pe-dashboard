@@ -24,6 +24,7 @@ no CSV, ele nao aparece no e-mail -- nao ha "ultimo valor conhecido" aqui.
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import sys
 from datetime import datetime, timezone
@@ -485,7 +486,16 @@ def main() -> int:
     PROCESSED.mkdir(parents=True, exist_ok=True)
     (PROCESSED / "digest.html").write_text(html(d, muds), encoding="utf-8")
     (PROCESSED / "digest.txt").write_text(texto(d, muds), encoding="utf-8")
-    (PROCESSED / "digest_assunto.txt").write_text(assunto(d, muds), encoding="utf-8")
+    linha_assunto = PROCESSED / "digest_assunto.txt"
+    if os.environ.get("GITHUB_EVENT_NAME") == "push":
+        # Merge de codigo roda o pipeline, mas nao ha fechamento novo a anunciar:
+        # em 23/12/2026 o mesmo pregao foi por e-mail varias vezes. Sem a linha
+        # de assunto, update.yml nao envia. O estado tambem fica como estava,
+        # senao a mudanca vista agora sumiria do e-mail de amanha.
+        linha_assunto.unlink(missing_ok=True)
+        print(texto(d, muds))
+        return 0
+    linha_assunto.write_text(assunto(d, muds), encoding="utf-8")
     atual["escrito_em_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     ESTADO.write_text(json.dumps(atual, ensure_ascii=False, indent=2), encoding="utf-8")
 
