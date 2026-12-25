@@ -208,3 +208,24 @@ def test_taxa_spread_e_percentil_variam_em_pontos_e_nunca_com_dois_sinais():
     assert digest._linha_delta(premio) == "+0,01 pp"
     preco = {"delta": -0.11, "delta_pct": -0.42, "em_pontos": False}
     assert digest._linha_delta(preco) == "-0,11 (-0,42%)"
+
+
+# ---------------------------------------------------------------------------
+# Um e-mail por fechamento, nao um por merge
+# ---------------------------------------------------------------------------
+
+def test_merge_de_codigo_nao_gera_email_nem_consome_a_mudanca(tmp_path, monkeypatch):
+    _serie([24.0, 24.5]).to_csv(tmp_path / "spx.csv")
+    monkeypatch.setattr(digest, "PROCESSED", tmp_path)
+    monkeypatch.setattr(digest, "ESTADO", tmp_path / "digest_estado.json")
+    linha = tmp_path / "digest_assunto.txt"
+
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    assert digest.main() == 0
+    assert linha.exists()
+    estado = digest.ESTADO.read_text(encoding="utf-8")
+
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "push")
+    assert digest.main() == 0
+    assert not linha.exists()
+    assert digest.ESTADO.read_text(encoding="utf-8") == estado

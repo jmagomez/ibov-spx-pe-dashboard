@@ -253,6 +253,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
 th{background:var(--tint);color:var(--navy2);font-weight:600}
 td.num,th.num{text-align:right}
+/* A tabela rola dentro da propria caixa; sem isto o celular encolhe a pagina toda. */
+.rolavel{overflow-x:auto}
+.rolavel:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
 .pill{display:inline-block;padding:2px 9px;border-radius:11px;font-size:11.5px;font-weight:600}
 .pill.ok{background:#E4F2EA;color:var(--ok)}
 .pill.fail{background:#FBE9E5;color:var(--bad)}
@@ -357,10 +360,10 @@ code{background:var(--tint);padding:1px 5px;border-radius:3px;font-size:12.5px}
   que foi, ela própria, das mais caras já registradas. Esta tabela mede contra toda a história
   disponível. 150 anos de lucro não são homogêneos (norma contábil, payout, setores mudaram), então
   o percentil longo mede distância da história; não prova reversão a ela.</p>
-<table id="t-hist"><thead><tr>
+<div class="rolavel" role="region" tabindex="0" aria-label="Posição na história longa"><table id="t-hist"><thead><tr>
   <th>Métrica</th><th class="num">Atual</th><th class="num">Percentil</th><th class="num">Mediana</th>
   <th class="num">Faixa p10-p90</th><th class="num">Máximo</th><th>Série</th>
-</tr></thead><tbody></tbody></table>
+</tr></thead><tbody></tbody></table></div>
 
 <h2>Ibovespa - P/L em nível (carteira vigente)</h2>
 <div class="chartbox">
@@ -390,10 +393,10 @@ code{background:var(--tint);padding:1px 5px;border-radius:3px;font-size:12.5px}
   P/L implícito = valor da companhia na carteira (peso x índice x redutor) / (fração x lucro de 12 meses).
   Serve para conferir o agregado contra o que se sabe de cada companhia. Lucro negativo entra na soma
   (reduz o denominador) e aparece sem P/L.</p>
-<table id="t-plemp"><thead><tr>
+<div class="rolavel" role="region" tabindex="0" aria-label="P/L por companhia"><table id="t-plemp"><thead><tr>
   <th>Papéis</th><th class="num">Peso (%)</th><th class="num">Fração no índice</th>
   <th class="num">Lucro 12m (R$ bi)</th><th class="num">P/L implícito</th><th>Observação</th>
-</tr></thead><tbody></tbody></table>
+</tr></thead><tbody></tbody></table></div>
 <div class="chartbox" style="margin-top:18px">
   <h3>Série anterior: índice de valuation (base 100)</h3>
   <p class="sub">Preço do índice sobre o lucro TOTAL das companhias (sem ponderar pela fração de cada uma
@@ -417,18 +420,18 @@ code{background:var(--tint);padding:1px 5px;border-radius:3px;font-size:12.5px}
 <p style="font-size:13.5px;color:var(--gray);margin-top:-4px">
   Estado real de cada fonte na última execução. Um estágio com falha significa gráfico vazio,
   nunca gráfico preenchido por estimativa.</p>
-<table id="t-status"><thead><tr>
+<div class="rolavel" role="region" tabindex="0" aria-label="Diagnóstico da coleta"><table id="t-status"><thead><tr>
   <th>Estágio</th><th>Situação</th><th class="num">Observações</th><th>Período</th><th>Detalhe</th>
-</tr></thead><tbody></tbody></table>
+</tr></thead><tbody></tbody></table></div>
 
 <h3 style="font-size:15px;color:var(--navy2);margin:26px 0 4px">Validade da última observação de cada fonte</h3>
 <p style="font-size:13.5px;color:var(--gray);margin:0 0 10px">
   Uma fonte que para de ser atualizada não muda de aparência no gráfico - a linha
   simplesmente continua. Esta tabela diz até quando cada uma tem lastro.</p>
-<table id="t-vig"><thead><tr>
+<div class="rolavel" role="region" tabindex="0" aria-label="Validade da última observação"><table id="t-vig"><thead><tr>
   <th>Fonte</th><th>Última observação</th><th>Vigente até</th>
   <th class="num">Defasagem (dias)</th><th>Situação</th>
-</tr></thead><tbody></tbody></table>
+</tr></thead><tbody></tbody></table></div>
 
 <div id="avisos"></div>
 
@@ -436,9 +439,9 @@ code{background:var(--tint);padding:1px 5px;border-radius:3px;font-size:12.5px}
 <p style="font-size:13.5px;color:var(--gray);margin-top:-4px">
   Composição atual, obtida da B3. A B3 não publica em formato aberto o histórico de composição
   desde 2010 - é essa ausência que gera o viés de sobrevivência descrito nas limitações.</p>
-<table id="t-comp"><thead><tr>
+<div class="rolavel" role="region" tabindex="0" aria-label="Composição do índice"><table id="t-comp"><thead><tr>
   <th>Código</th><th>Empresa</th><th>Tipo</th><th class="num">Participação (%)</th>
-</tr></thead><tbody></tbody></table>
+</tr></thead><tbody></tbody></table></div>
 
 <h2>Dados brutos</h2>
 <p style="font-size:13.5px;color:var(--gray);margin-top:-4px">
