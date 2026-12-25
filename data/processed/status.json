@@ -1,20 +1,20 @@
 {
-  "gerado_em_utc": "2026-12-24T18:15:38+00:00",
+  "gerado_em_utc": "2026-12-25T12:11:51+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 17.0 anos (4270 pregoes); ultima barra do provedor 2026-12-24 (descartada por nao consolidada)",
-      "obs": 4270,
+      "detalhe": "provedor: yfinance; horizonte: 17.0 anos (4271 pregoes); ultima barra do provedor 2026-12-24",
+      "obs": 4271,
       "inicio": "2010-01-04",
-      "fim": "2026-12-23",
+      "fim": "2026-12-24",
       "degradado": false
     },
     {
       "nome": "eps_spx",
       "ok": true,
       "detalhe": "fonte SUBSTITUTA: planilha Shiller (coluna E, LPA 12m mensal, interpolado do trimestral) -- a primaria, S&P DJI, nao respondeu; espelho: ...e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls?ver=1796408277969; dado ate 2026-09-01 | spdji: planilha de LPA indisponivel (HTTPError 403) e a pagina publica do indice tambem falhou (HTTPError 403): o runner nao enxerga o dominio, causa nao det",
-      "obs": 4270,
+      "obs": 4271,
       "inicio": "",
       "fim": "",
       "degradado": true
@@ -31,16 +31,16 @@
     {
       "nome": "juros_fred",
       "ok": true,
-      "detalhe": "ust10 5.03% em 2026-12-23 [fonte: Tesouro dos EUA (home.treasury.gov)] | tips10 2.86% em 2026-12-23 [fonte: Tesouro dos EUA (home.treasury.gov)]",
-      "obs": 4246,
+      "detalhe": "ust10 5.04% em 2026-12-24 [fonte: Tesouro dos EUA (home.treasury.gov)] | tips10 2.87% em 2026-12-24 [fonte: Tesouro dos EUA (home.treasury.gov)]",
+      "obs": 4247,
       "inicio": "2010-01-04",
-      "fim": "2026-12-23",
+      "fim": "2026-12-24",
       "degradado": false
     },
     {
       "nome": "historia_longa_shiller",
       "ok": true,
-      "detalhe": "P/E 25.0 no percentil 92 desde 1871 (mediana 15.1); CAPE 38.3 no percentil 98 desde 1881 (max 44.2 em 1999-12)",
+      "detalhe": "P/E 25.1 no percentil 92 desde 1871 (mediana 15.1); CAPE 38.3 no percentil 98 desde 1881 (max 44.2 em 1999-12)",
       "obs": 1869,
       "inicio": "1871-01-01",
       "fim": "2026-09-01",
@@ -49,7 +49,7 @@
     {
       "nome": "precos_ibov",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 17.0 anos (4209 pregoes); ultima barra do provedor 2026-12-23",
+      "detalhe": "provedor: yfinance; horizonte: 17.0 anos (4209 pregoes); ultima barra do provedor 2026-12-23; SEM barra de 2026-12-24 (feriado na praca ou atraso): B3 vai so ate 2026-12-23, yfinance 5d vai so ate 2026-12-23, ultimo negocio do Yahoo vai so ate 2026-12-23, stooq falhou (SourceUnavailable: layout inesperado do Stooq para ^bvp: colunas=['<!DOCTYPE html><html><)",
       "obs": 4209,
       "inicio": "2010-01-04",
       "fim": "2026-12-23",
@@ -112,6 +112,7 @@
   ],
   "avisos": [
     "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA 12m interpolado do trimestral, dado até 2026-09-01): a fonte primária (S&P Dow Jones Indices) não respondeu -- spdji: planilha de LPA indisponivel (HTTPError 403) e a pagina publica do indice tambem falhou (HTTPError 403): o runner nao enxerga o dominio, causa nao det. O P/E publicado é o P/E desse LPA, não o da administradora do índice.",
+    "precos_ibov: SEM barra de 2026-12-24 (feriado na praca ou atraso): B3 vai so ate 2026-12-23, yfinance 5d vai so ate 2026-12-23, ultimo negocio do Yahoo vai so ate 2026-12-23, stooq falhou (SourceUnavailable: layout inesperado do Stooq para ^bvp: colunas=['<!DOCTYPE html><html><)",
     "6 CNPJ(s) apontam para mais de um codigo CVM e foram RECUSADOS em vez de desempatados por criterio arbitrario."
   ],
   "vigencias": [
@@ -119,27 +120,27 @@
       "fonte": "eps_spx",
       "ultima_observacao": "2026-09-01",
       "vigente_ate": "2027-03-30",
-      "defasagem_dias": 113,
+      "defasagem_dias": 114,
       "vencida": false
     },
     {
       "fonte": "cape_shiller",
       "ultima_observacao": "2026-12-01",
       "vigente_ate": "2027-03-31",
-      "defasagem_dias": 22,
+      "defasagem_dias": 23,
       "vencida": false
     },
     {
       "fonte": "ust10",
-      "ultima_observacao": "2026-12-23",
-      "vigente_ate": "2027-01-02",
+      "ultima_observacao": "2026-12-24",
+      "vigente_ate": "2027-01-03",
       "defasagem_dias": 0,
       "vencida": false
     },
     {
       "fonte": "tips10",
-      "ultima_observacao": "2026-12-23",
-      "vigente_ate": "2027-01-02",
+      "ultima_observacao": "2026-12-24",
+      "vigente_ate": "2027-01-03",
       "defasagem_dias": 0,
       "vencida": false
     }
@@ -200,8 +201,8 @@
   "dfp_ausentes": [],
   "historico_longo": {
     "pe": {
-      "atual": 24.97,
-      "percentil": 92.1,
+      "atual": 25.15,
+      "percentil": 92.2,
       "mediana": 15.08,
       "media": 16.24,
       "p10": 9.21,
@@ -211,8 +212,8 @@
       "inicio": "1871-01-01",
       "fim": "2026-09-01",
       "n": 1869,
-      "acima_do_atual": 147,
-      "data_atual": "2026-12-23"
+      "acima_do_atual": 145,
+      "data_atual": "2026-12-24"
     },
     "cape": {
       "atual": 38.33,
@@ -227,11 +228,11 @@
       "fim": "2026-12-01",
       "n": 1752,
       "acima_do_atual": 38,
-      "data_atual": "2026-12-23"
+      "data_atual": "2026-12-24"
     },
     "premio_cape": {
-      "atual": -0.25,
-      "percentil": 0.9,
+      "atual": -0.26,
+      "percentil": 0.8,
       "mediana": 3.29,
       "media": 2.94,
       "p10": 0.77,
@@ -239,10 +240,10 @@
       "maximo": 5.64,
       "data_maximo": "2012-11-08",
       "inicio": "2010-01-04",
-      "fim": "2026-12-23",
-      "n": 4270,
-      "acima_do_atual": 4233,
-      "data_atual": "2026-12-23"
+      "fim": "2026-12-24",
+      "n": 4271,
+      "acima_do_atual": 4238,
+      "data_atual": "2026-12-24"
     }
   },
   "pl_ibov": {
