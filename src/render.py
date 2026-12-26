@@ -312,7 +312,7 @@ code{background:var(--tint);padding:1px 5px;border-radius:3px;font-size:12.5px}
      (preço sobre o lucro esperado para os próximos 12 meses), mais baixo sempre que se espera
      crescimento de lucro. E o LPA GAAP inclui itens não recorrentes: quando eles são ganhos -- como a
      marcação a mercado de participações em empresas de IA em 2025-26 --, o P/E daqui fica
-     <i>abaixo</i> do que seria sobre lucro recorrente. Ver <code>LIMITACOES.md</code>, secao 9.</p>
+     <i>abaixo</i> do que seria sobre lucro recorrente. Ver <code>LIMITACOES.md</code>, seção 9.</p>
   <div id="w-spxpe"><canvas id="c-spxpe"></canvas></div>
 </div>
 <div class="grid2">
@@ -342,7 +342,7 @@ code{background:var(--tint);padding:1px 5px;border-radius:3px;font-size:12.5px}
   <p class="sub">O lucro de uma empresa cresce com a inflação; por isso o comparável ao rendimento
      do lucro é o juro <i>real</i> (TIPS), e não o nominal. Quando 1/CAPE - o rendimento do lucro
      médio de 10 anos - fica abaixo do TIPS, o investidor recebe menos de lucro normalizado por
-     dolar aplicado em ações do que recebe, sem risco de crédito e protegido da inflação, em
+     dólar aplicado em ações do que recebe, sem risco de crédito e protegido da inflação, em
      título do Tesouro. Fonte dos juros: o CSV diário do Tesouro dos EUA (a fonte primária) ou,
      se ele não responder, o FRED (DGS10 e DFII10, que republicam a mesma curva). Se nenhum dos dois responder, o painel usa as
      observações da última coleta (cache) por no máximo 10 dias corridos e marca o estágio
