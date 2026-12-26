@@ -229,3 +229,9 @@ def test_merge_de_codigo_nao_gera_email_nem_consome_a_mudanca(tmp_path, monkeypa
     assert digest.main() == 0
     assert not linha.exists()
     assert digest.ESTADO.read_text(encoding="utf-8") == estado
+
+
+def test_momento_da_execucao_e_legivel():
+    """O e-mail dizia "execução de 2026-12-25T18:17:20+00:00"."""
+    assert digest._momento("2026-12-25T18:17:20+00:00") == "25/12/2026 18:17 UTC"
+    assert digest._momento("") == "-"

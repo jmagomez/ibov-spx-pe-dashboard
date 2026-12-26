@@ -264,6 +264,12 @@ def mudancas(atual: dict, anterior: dict | None) -> list[str]:
 # Formatacao
 # ---------------------------------------------------------------------------
 
+def _momento(iso: str) -> str:
+    """"2026-12-25T18:17:20+00:00" vira "25/12/2026 18:17 UTC"."""
+    t = pd.to_datetime(iso or None, utc=True, errors="coerce")
+    return "-" if pd.isna(t) else t.strftime("%d/%m/%Y %H:%M UTC")
+
+
 def _num(v: float, casas: int = 2) -> str:
     return f"{v:,.{casas}f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
@@ -439,7 +445,7 @@ def html(d: dict, muds: list[str]) -> str:
   <div style="background:#0E2A3B;color:#fff;padding:22px 26px">
     <div style="font-size:20px;font-weight:700">P/E do Ibovespa e do S&amp;P 500</div>
     <div style="font-size:13px;color:#CADCEC;margin-top:4px">
-      Dados até {d['referencia']} &middot; execução de {d['gerado_em_utc'] or '-'}</div>
+      Dados até {d['referencia']} &middot; execução de {_momento(d['gerado_em_utc'])}</div>
   </div>
   <div style="padding:22px 26px">
     {bloco}
