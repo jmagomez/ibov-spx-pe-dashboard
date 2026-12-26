@@ -217,7 +217,7 @@ def _ano(bases: tuple, arquivo: str, freq: str) -> tuple[pd.DataFrame, pd.DataFr
     try:
         acoes = _extract_acoes(_read_zip_csv(conteudo, "composicao_capital"))
     except Exception as exc:  # noqa: BLE001
-        log.warning("composicao do capital indisponivel em %s: %s", arquivo, str(exc)[:160])
+        log.warning("composição do capital indisponível em %s: %s", arquivo, str(exc)[:160])
         acoes = pd.DataFrame(columns=COLUNAS_ACOES)
     return df, acoes
 
@@ -264,17 +264,17 @@ def fetch_range(years: Iterable[int], kind: str,
             # existe" -- e leva a procurar defeito onde nao ha.
             if "404" in str(exc):
                 ausentes.append(y)
-                log.info("CVM %s %d: nao publicado no portal (404)", kind, y)
+                log.info("CVM %s %d: não publicado no portal (404)", kind, y)
             else:
                 falhas.append(f"{y}: {str(exc)[:120]}")
-                log.warning("CVM %s %d indisponivel: %s", kind, y, str(exc)[:200])
+                log.warning("CVM %s %d indisponível: %s", kind, y, str(exc)[:200])
                 if not frames and len(falhas) >= desistir_apos:
                     raise SourceUnavailable(
                         f"{kind}: os {len(falhas)} primeiros anos tentados falharam por erro "
-                        f"de rede; os demais nao foram tentados. {' | '.join(falhas[:2])}")
+                        f"de rede; os demais não foram tentados. {' | '.join(falhas[:2])}")
     if not frames:
         raise SourceUnavailable(
-            f"nenhum ano de {kind} obtido. nao publicados: {ausentes}; "
+            f"nenhum ano de {kind} obtido. não publicados: {ausentes}; "
             f"erros: {' | '.join(falhas[:3])}")
     df = pd.concat(frames, ignore_index=True)
     df.attrs["anos_falhos"] = falhas

@@ -151,9 +151,9 @@ def fetch_serie(nome: str, desde: Optional[pd.Timestamp] = None) -> pd.Series:
         motivo = exc.resumo() if isinstance(exc, SourceUnavailable) else type(exc).__name__
         if _FRED_FORA_NESTA_EXECUCAO:
             raise SourceUnavailable(
-                f"{series_id}: Tesouro {motivo}; FRED nao tentado (falhou antes nesta execucao)"
+                f"{series_id}: Tesouro {motivo}; FRED não tentado (falhou antes nesta execução)"
             ) from exc
-        log.warning("Tesouro %s indisponivel (%s); tentando o FRED", series_id, motivo)
+        log.warning("Tesouro %s indisponível (%s); tentando o FRED", series_id, motivo)
         try:
             s = _via_fred(nome, desde)
         except Exception as exc2:  # noqa: BLE001
@@ -161,17 +161,17 @@ def fetch_serie(nome: str, desde: Optional[pd.Timestamp] = None) -> pd.Series:
             motivo2 = exc2.resumo() if isinstance(exc2, SourceUnavailable) else type(exc2).__name__
             raise SourceUnavailable(f"{series_id}: Tesouro {exc}; FRED {motivo2}") from exc2
     if s.empty:
-        raise SourceUnavailable(f"{series_id}: serie vazia")
+        raise SourceUnavailable(f"{series_id}: série vazia")
     lo, hi = FAIXA_PLAUSIVEL
     fora = s[(s < lo) | (s > hi)]
     if len(fora) > 0.01 * len(s):
         raise SourceUnavailable(
-            f"{s.attrs.get('fonte', series_id)}: {len(fora)} observacoes fora de [{lo}, {hi}] -- "
+            f"{s.attrs.get('fonte', series_id)}: {len(fora)} observações fora de [{lo}, {hi}] -- "
             f"unidade ou coluna errada, recusado")
     fonte = s.attrs.get("fonte", "")
     s = s[(s >= lo) & (s <= hi)]
     s.attrs["fonte"] = fonte
-    log.info("%s: %d observacoes, %s a %s", fonte, len(s),
+    log.info("%s: %d observações, %s a %s", fonte, len(s),
              s.index.min().date(), s.index.max().date())
     return s
 
@@ -191,7 +191,7 @@ def carregar_cache() -> tuple[pd.DataFrame, dict]:
     try:
         df = pd.read_csv(JUROS_CACHE, parse_dates=["data"], index_col="data")
     except Exception as exc:  # noqa: BLE001
-        log.warning("cache de juros ilegivel, ignorado: %s", exc)
+        log.warning("cache de juros ilegível, ignorado: %s", exc)
         return pd.DataFrame(), {}
     df = df[[c for c in SERIES if c in df.columns]].sort_index()
     meta: dict = {}
@@ -258,7 +258,7 @@ def coletar(nome: str, cache: pd.DataFrame, meta: dict, buscar=None) -> tuple[pd
                 "coletado_em_utc": anterior.get("coletado_em_utc", "?")}
         serie = base.copy()
         serie.attrs["fonte"] = f"CACHE ({info['fonte']}, coletado em {info['coletado_em_utc']})"
-        log.warning("%s: fonte indisponivel, servindo o cache ate %s", nome, base.index.max().date())
+        log.warning("%s: fonte indisponível, servindo o cache até %s", nome, base.index.max().date())
         return serie, info
     serie = mesclar(base, novo)
     serie.attrs["fonte"] = novo.attrs.get("fonte", "")
