@@ -26,7 +26,7 @@ def fetch_ativos(codigos: list[str], inicio: str = START_DATE) -> pd.DataFrame:
     try:
         import yfinance as yf
     except ImportError as exc:  # pragma: no cover
-        raise SourceUnavailable(f"yfinance nao instalado: {exc}") from exc
+        raise SourceUnavailable(f"yfinance não instalado: {exc}") from exc
     simbolos = {f"{c}.SA": c for c in codigos}
     df = yf.download(list(simbolos), start=inicio, interval="1d", auto_adjust=False,
                      actions=False, progress=False, threads=True, group_by="column",
@@ -43,6 +43,6 @@ def fetch_ativos(codigos: list[str], inicio: str = START_DATE) -> pd.DataFrame:
     close = close[~close.index.duplicated(keep="last")].sort_index()
     close = close.dropna(axis=1, how="all").astype("float64")
     if close.empty:
-        raise SourceUnavailable("nenhum ativo do Ibovespa com preco no yfinance")
-    log.info("precos de %d/%d ativos do Ibovespa", close.shape[1], len(codigos))
+        raise SourceUnavailable("nenhum ativo do Ibovespa com preço no yfinance")
+    log.info("preços de %d/%d ativos do Ibovespa", close.shape[1], len(codigos))
     return close

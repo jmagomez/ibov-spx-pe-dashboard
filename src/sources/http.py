@@ -160,6 +160,6 @@ def get(url: str, *, timeout: int = 60, retries: int = 3,
                 time.sleep(backoff * attempt)
     status = getattr(getattr(last, "response", None), "status_code", None)
     raise SourceUnavailable(
-        f"{url} indisponivel apos {retries} tentativas: "
+        f"{url} indisponível após {retries} tentativas: "
         f"{type(last).__name__}: {last}",
         causa=type(last).__name__, http_status=status)
