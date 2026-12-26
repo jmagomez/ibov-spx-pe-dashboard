@@ -28,6 +28,11 @@ PASSO_PLOT = 3
 LACUNA_DIAS = 15
 
 
+def _js(obj) -> str:
+    """JSON para dentro de <script>: um "</script>" vindo da fonte fecharia a tag."""
+    return json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c")
+
+
 def _serie(df: pd.DataFrame, col: str) -> list:
     """Pontos [data, valor] para o grafico, com [data, None] onde a serie some.
 
@@ -185,12 +190,12 @@ def main() -> int:
             d = d.sort_values("participacao_pct", ascending=False)
         comp_rows = d.head(30).fillna("").values.tolist()
 
-    html = TEMPLATE.replace("__DADOS__", json.dumps(dados))
-    html = html.replace("__CARTOES__", json.dumps(cartoes, ensure_ascii=False))
-    html = html.replace("__AUSENCIAS__", json.dumps(ausencias, ensure_ascii=False))
-    html = html.replace("__STATUS__", json.dumps(status, ensure_ascii=False))
-    html = html.replace("__COMPOSICAO__", json.dumps(comp_rows, ensure_ascii=False))
-    html = html.replace("__PLEMP__", json.dumps(pl_emp, ensure_ascii=False))
+    html = TEMPLATE.replace("__DADOS__", _js(dados))
+    html = html.replace("__CARTOES__", _js(cartoes))
+    html = html.replace("__AUSENCIAS__", _js(ausencias))
+    html = html.replace("__STATUS__", _js(status))
+    html = html.replace("__COMPOSICAO__", _js(comp_rows))
+    html = html.replace("__PLEMP__", _js(pl_emp))
     html = html.replace("__GERADO__",
                         datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M UTC"))
     html = html.replace("__RAW__", RAW_BASE)
@@ -477,6 +482,13 @@ const COMPOSICAO = __COMPOSICAO__;
 
 const CSS = getComputedStyle(document.documentElement);
 const c = n => CSS.getPropertyValue(n).trim();
+// Texto de status e de aviso cita o que a fonte respondeu, e a fonte pode
+// responder HTML (Stooq, 26/12/2026). Tudo que nao e nosso passa por aqui.
+function esc(t){
+  return String(t === null || t === undefined ? '' : t).replace(/[&<>"']/g, function(ch){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+  });
+}
 // Pagina em portugues: 24,76 e nao 24.76. toFixed() ignora a localidade.
 const num = (v, casas) => Number(v).toLocaleString('pt-BR',
   {minimumFractionDigits: casas, maximumFractionDigits: casas});
@@ -630,7 +642,7 @@ linha('c-ibov','w-ibov',[
 linha('c-ibovz','w-ibovz',[
   {label:'Ibovespa - z-score (sobre L/P, sinal invertido)', data:(DADOS.ibov_pl_z.length ? DADOS.ibov_pl_z : DADOS.ibov_z),
    cor:c('--gold'), w:1.8},
-], {y:'desvios-padrao'});
+], {y:'desvios-padrão'});
 linha('c-ibovold','w-ibovold',[
   {label:'Ibovespa - índice de valuation (base 100)', data:DADOS.ibov_val, cor:c('--gray'), w:1.4},
 ], {y:'base 100'});
@@ -643,7 +655,7 @@ linha('c-cmp','w-cmp',[
 const PL = STATUS.pl_ibov || {};
 if (typeof PL.pl === 'number' && isFinite(PL.pl)){
   document.getElementById('pl-b3').innerHTML =
-    'Pelo numerador da própria B3 (índice x redutor da carteira de ' + (PL.data_carteira||'?') +
+    'Pelo numerador da própria B3 (índice x redutor da carteira de ' + esc(PL.data_carteira||'?') +
     '): <b>P/L ' + num(PL.pl, 2) + 'x</b> em ' + PL.data + ', com ' + num(PL.cobertura_pct, 1) +
     '% do peso coberto' +
     (typeof PL.checagem_numerador_pct === 'number'
@@ -656,10 +668,10 @@ if (PLEMP.length){
   PLEMP.forEach(function(r){
     const f = v => (v === null ? '-' : num(v, 2));
     const tr = document.createElement('tr');
-    tr.innerHTML = '<td><b>'+r[0]+'</b></td><td class="num">'+num(r[1], 3)+'</td>' +
+    tr.innerHTML = '<td><b>'+esc(r[0])+'</b></td><td class="num">'+num(r[1], 3)+'</td>' +
       '<td class="num">'+(r[2]===null?'-':num(r[2]*100, 1)+'%')+'</td>' +
       '<td class="num">'+f(r[3])+'</td><td class="num">'+(r[4]===null?'-':num(r[4], 1)+'x')+'</td>' +
-      '<td style="font-size:12px;color:var(--gray)">'+(r[5]||'')+'</td>';
+      '<td style="font-size:12px;color:var(--gray)">'+esc(r[5])+'</td>';
     tpe.appendChild(tr);
   });
 } else {
@@ -678,7 +690,7 @@ const tb = document.querySelector('#t-status tbody');
       (!e.ok?'falhou':(e.degradado?'degradado':'ok'))+'</span></td>' +
     '<td class="num">'+(e.obs||0)+'</td>' +
     '<td>'+((e.inicio||e.fim) ? (e.inicio||'?')+' -> '+(e.fim||'?') : '-')+'</td>' +
-    '<td style="font-size:12px;color:var(--gray)">'+(e.detalhe||'')+'</td>';
+    '<td style="font-size:12px;color:var(--gray)">'+esc(e.detalhe)+'</td>';
   tb.appendChild(tr);
 });
 const th = document.querySelector('#t-hist tbody');
@@ -726,14 +738,14 @@ if (vigs.length){
 
 if ((STATUS.avisos||[]).length){
   document.getElementById('avisos').innerHTML =
-    STATUS.avisos.map(function(a){ return '<div class="alert">'+a+'</div>'; }).join('');
+    STATUS.avisos.map(function(a){ return '<div class="alert">'+esc(a)+'</div>'; }).join('');
 }
 
 const tc = document.querySelector('#t-comp tbody');
 if (COMPOSICAO.length){
   COMPOSICAO.forEach(function(r){
     const tr = document.createElement('tr');
-    tr.innerHTML = '<td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td>' +
+    tr.innerHTML = '<td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td>' +
                    '<td class="num">'+(typeof r[3]==='number' ? num(r[3], 3) : r[3])+'</td>';
     tc.appendChild(tr);
   });

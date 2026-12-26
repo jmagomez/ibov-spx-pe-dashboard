@@ -264,7 +264,7 @@ def test_fetch_range_desiste_cedo_quando_o_portal_esta_fora_do_ar():
         raise cvm.SourceUnavailable("Connection to dados.cvm.gov.br timed out")
 
     with mock.patch.object(cvm, "_baixar", side_effect=fora):
-        with pytest.raises(cvm.SourceUnavailable, match="nao foram tentados"):
+        with pytest.raises(cvm.SourceUnavailable, match="não foram tentados"):
             cvm.fetch_range(range(2010, 2027), "DFP")
     assert len(chamadas) == 3
 

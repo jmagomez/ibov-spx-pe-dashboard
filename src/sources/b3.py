@@ -39,7 +39,7 @@ def fetch_ibov_composition() -> pd.DataFrame:
     try:
         payload = json.loads(raw.decode("utf-8"))
     except Exception as exc:  # noqa: BLE001
-        raise SourceUnavailable(f"resposta da B3 nao e JSON valido: {exc}") from exc
+        raise SourceUnavailable(f"resposta da B3 não é JSON válido: {exc}") from exc
 
     results = payload.get("results")
     if not results:
@@ -56,7 +56,7 @@ def fetch_ibov_composition() -> pd.DataFrame:
                        .str.replace(",", ".", regex=False))
             df[col] = pd.to_numeric(df[col], errors="coerce")
     if "codigo" not in df.columns:
-        raise SourceUnavailable(f"payload da B3 sem coluna de codigo: {list(df.columns)}")
+        raise SourceUnavailable(f"payload da B3 sem coluna de código: {list(df.columns)}")
     df.attrs.update(ler_cabecalho(payload.get("header") or {}))
     log.info("Ibovespa: %d ativos na carteira vigente; redutor %s em %s", len(df),
              df.attrs.get("redutor"), df.attrs.get("data_carteira"))
@@ -101,7 +101,7 @@ def _parse_fechamento_indice(payload: dict, ano: int) -> pd.Series:
     """
     linhas = (payload or {}).get("results")
     if not linhas:
-        raise SourceUnavailable("B3: grade de fechamento do indice veio vazia")
+        raise SourceUnavailable("B3: grade de fechamento do índice veio vazia")
     valores = {}
     for linha in linhas:
         for mes in range(1, 13):
@@ -125,7 +125,7 @@ def fetch_ibov_fechamento(ano: int) -> pd.Series:
             return _parse_fechamento_indice(json.loads(raw), ano)
         except Exception as exc:  # noqa: BLE001
             ultimo = exc
-    raise SourceUnavailable(f"B3 fechamento do indice {ano}: {str(ultimo)[:160]}")
+    raise SourceUnavailable(f"B3 fechamento do índice {ano}: {str(ultimo)[:160]}")
 
 
 def fetch_empresas_listadas() -> pd.DataFrame:
@@ -167,7 +167,7 @@ def fetch_empresas_listadas() -> pd.DataFrame:
         try:
             payload = json.loads(raw.decode("utf-8"))
         except Exception as exc:  # noqa: BLE001
-            raise SourceUnavailable(f"cadastro da B3 nao e JSON valido: {exc}") from exc
+            raise SourceUnavailable(f"cadastro da B3 não é JSON válido: {exc}") from exc
 
         page_info = payload.get("page") or {}
         total_paginas = int(page_info.get("totalPages") or 1)
@@ -177,7 +177,7 @@ def fetch_empresas_listadas() -> pd.DataFrame:
         if not res:
             if pagina == 1:
                 raise SourceUnavailable(
-                    f"cadastro da B3 devolveu lista vazia na pagina 1; "
+                    f"cadastro da B3 devolveu lista vazia na página 1; "
                     f"page={page_info}, chaves={list(payload)}")
             break
         campos = list(res[0].keys())
@@ -211,7 +211,7 @@ def fetch_empresas_listadas() -> pd.DataFrame:
     col_cd = _escolher(("codecvm", "cvmcode"))
     if col_cnpj is None or col_raiz is None:
         raise SourceUnavailable(
-            f"cadastro da B3 sem campo de CNPJ ou de codigo; campos recebidos: {campos}")
+            f"cadastro da B3 sem campo de CNPJ ou de código; campos recebidos: {campos}")
 
     out = pd.DataFrame({
         "raiz": df[col_raiz].astype(str).str.upper().str.replace(r"[^A-Z]", "", regex=True).str[:4],
@@ -235,7 +235,7 @@ def fetch_empresas_listadas() -> pd.DataFrame:
         amostra = {c: str(df[c].iloc[0])[:40] for c in campos[:10]}
         raise SourceUnavailable(
             f"cadastro da B3: {len(df)} registros recebidos mas nenhum par "
-            f"(codigo, identificador) utilizavel. Campos={campos}; colunas "
+            f"(código, identificador) utilizável. Campos={campos}; colunas "
             f"escolhidas={col_raiz}/{col_cnpj}/{col_cd}; primeira linha={amostra}")
 
     # Se a B3 informa quantos registros existem, comparar com o que veio. Uma
@@ -245,12 +245,12 @@ def fetch_empresas_listadas() -> pd.DataFrame:
             esperado = int(total_informado)
             if len(df) < esperado:
                 log.warning("cadastro da B3 incompleto: %d de %d registros "
-                            "informados pela propria B3", len(df), esperado)
+                            "informados pela própria B3", len(df), esperado)
         except (TypeError, ValueError):
             pass
 
     log.info("B3: %d companhias listadas (%d registros brutos de %s informados) "
-             "em %d pagina(s) de %d; campos %s / %s / %s",
+             "em %d página(s) de %d; campos %s / %s / %s",
              len(out), len(df), total_informado, pagina - 1, total_paginas,
              col_raiz, col_cnpj, col_cd)
     return out
@@ -293,7 +293,7 @@ def carregar_cadastro_cache() -> tuple[pd.DataFrame, dict]:
     try:
         df = pd.read_csv(CADASTRO_B3_CACHE, dtype=str)
     except Exception as exc:  # noqa: BLE001
-        log.warning("cache do cadastro ilegivel, ignorado: %s", exc)
+        log.warning("cache do cadastro ilegível, ignorado: %s", exc)
         return pd.DataFrame(), {}
     if df.empty:
         return pd.DataFrame(), {}

@@ -1,0 +1,79 @@
+"""O texto do diagnostico: em portugues e sem marcacao de terceiro.
+
+Caso real (26/12/2026): o Stooq respondeu uma pagina HTML com HTTP 200. O erro
+citava "colunas=['<!DOCTYPE html><html>..." e o painel inseria isso com
+innerHTML, isto e, a pagina de outro site era interpretada dentro da nossa. O
+mesmo quadro saia como "85.7%" e "indisponivel".
+"""
+from __future__ import annotations
+
+import ast
+import json
+import pathlib
+import re
+
+import pytest
+
+from src import render
+from src.formato import br
+from src.sources import prices
+from src.sources.http import SourceUnavailable
+from tools import digest
+
+RAIZ = pathlib.Path(__file__).resolve().parents[1]
+
+
+def test_stooq_em_html_vira_mensagem_e_nao_marcacao(monkeypatch):
+    monkeypatch.setattr(prices, "get", lambda *a, **k: b"\n<!DOCTYPE html><html><body>x</body></html>")
+    with pytest.raises(SourceUnavailable, match="página HTML") as e:
+        prices._via_stooq("spx")
+    assert "<" not in str(e.value)
+
+
+def test_json_embutido_nao_fecha_a_tag_script():
+    malicioso = {"detalhe": "</script><script>alert(1)</script>"}
+    saida = render._js(malicioso)
+    assert "<" not in saida
+    assert json.loads(saida) == malicioso, "o dado chega inteiro ao navegador"
+
+
+def test_texto_da_fonte_passa_pelo_escape():
+    corpo = render.TEMPLATE
+    assert "function esc(" in corpo
+    for trecho in ("esc(e.detalhe)", "esc(a)", "esc(r[1])", "esc(r[5])"):
+        assert trecho in corpo, trecho
+    assert "(e.detalhe||" not in corpo
+
+
+def test_aviso_no_email_sai_escapado():
+    fonte = pathlib.Path(digest.__file__).read_text(encoding="utf-8")
+    assert "{escape(a)}</li>" in fonte and "{escape(m)}</li>" in fonte
+
+
+@pytest.mark.parametrize("valor, casas, sinal, esperado", [
+    (85.7, 1, False, "85,7"), (1234.5, 1, False, "1.234,5"),
+    (-0.004, 2, True, "-0,00"), (0.31, 2, True, "+0,31"),
+])
+def test_br(valor, casas, sinal, esperado):
+    assert br(valor, casas, sinal) == esperado
+
+
+SEM_ACENTO = re.compile(
+    r"\b(nao|sao|ate|ultim[oa]|indice|pregoes|indisponivel|primaria|pagina|serie|minimo|"
+    r"codigo|numero|[a-z]{3,}(cao|coes))\b", re.IGNORECASE)
+
+ARQUIVO_OU_CAMPO = re.compile(r"\w+\.\w+|\{\w+\}")
+
+
+@pytest.mark.parametrize("arquivo", ["build.py", *(
+    f"sources/{n}.py" for n in ("ativos", "b3", "cvm", "http", "juros", "prices", "shiller", "spdji"))])
+def test_mensagens_tem_acento(arquivo):
+    arvore = ast.parse((RAIZ / "src" / arquivo).read_text(encoding="utf-8"))
+    doc = {id(n.body[0].value) for n in ast.walk(arvore)
+           if isinstance(n, (ast.Module, ast.ClassDef, ast.FunctionDef)) and n.body
+           and isinstance(n.body[0], ast.Expr)}
+    achados = [f"{n.lineno}: {m.group(0)}" for n in ast.walk(arvore)
+               if isinstance(n, ast.Constant) and isinstance(n.value, str)
+               and id(n) not in doc and " " in n.value
+               for m in SEM_ACENTO.finditer(ARQUIVO_OU_CAMPO.sub("", n.value))]
+    assert not achados, achados

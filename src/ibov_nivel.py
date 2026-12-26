@@ -131,18 +131,18 @@ def montar_carteira(casadas: pd.DataFrame, acoes: pd.DataFrame,
         for _, r in g.iterrows():
             k = acoes_por_papel(r["codigo"])
             if k is None:
-                motivos.append(f"unit {r['codigo']} sem composicao conhecida")
+                motivos.append(f"unit {r['codigo']} sem composição conhecida")
                 q = np.nan
                 break
             q += float(r["qtd_teorica"]) * k
         n_bruto, data_ref = acoes_em_circulacao(acoes, cnpj_por_cd.get(str(cd), ""))
         f, escala = (np.nan, None)
         if np.isnan(n_bruto):
-            motivos.append("sem numero de acoes na CVM")
+            motivos.append("sem número de ações na CVM")
         elif not np.isnan(q):
             f, escala = fracao_na_carteira(q, n_bruto)
             if np.isnan(f):
-                motivos.append(f"f implausivel (q={q:,.0f}; acoes={n_bruto:,.0f})")
+                motivos.append(f"f implausível (q={q:,.0f}; acoes={n_bruto:,.0f})")
         linhas.append({
             "cd_cvm": str(cd),
             "codigos": " ".join(sorted(g["codigo"].astype(str))),

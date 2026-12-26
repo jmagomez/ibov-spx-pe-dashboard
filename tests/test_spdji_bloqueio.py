@@ -24,7 +24,7 @@ class TestCorpoQueNaoEPlanilha:
         with pytest.raises(SourceUnavailable) as exc:
             spdji.fetch_sp500_quarterly_eps()
         msg = str(exc.value)
-        assert "NAO sao planilha" in msg
+        assert "NÃO são planilha" in msg
         assert "bloqueio de borda" in msg
         # O tamanho e o inicio do corpo entram na mensagem: sem eles, quem le o
         # diagnostico nao sabe se veio pagina de erro, consentimento ou login.

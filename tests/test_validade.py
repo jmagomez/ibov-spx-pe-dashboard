@@ -126,7 +126,7 @@ def test_cape_rejeita_rotulo_certo_com_valor_absurdo():
     })
     with pytest.raises(Exception) as e:
         shiller._escolher_cape(df, df.iloc[1:], list(df.columns), 0)
-    assert "plausivel" in str(e.value)
+    assert "plausível" in str(e.value)
 
 
 def test_cape_plausivel_exige_amostra_minima_e_faixa():
@@ -167,7 +167,7 @@ def test_cape_ruim_nao_derruba_o_lucro_da_mesma_planilha():
         t = shiller.fetch_tabela()
         assert t["lucro_ttm"].notna().sum() > 0, "o lucro nao pode ser vitima do CAPE"
         assert t["cape"].notna().sum() == 0, "o CAPE implausivel tem de ficar vazio"
-        assert "plausivel" in t.attrs["cape_erro"]
+        assert "plausível" in t.attrs["cape_erro"]
         with pytest.raises(Exception):
             shiller.fetch_cape()
 

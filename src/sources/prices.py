@@ -40,6 +40,7 @@ import pandas as pd
 import requests
 
 from ..config import START_DATE, STOOQ_TEMPLATE
+from ..formato import br
 from . import b3
 from .http import UA, SourceUnavailable, get
 
@@ -131,7 +132,7 @@ def _via_yfinance(indice: str, periodo: str = "max") -> pd.Series:
     try:
         import yfinance as yf
     except ImportError as exc:  # pragma: no cover
-        raise SourceUnavailable(f"yfinance nao instalado: {exc}") from exc
+        raise SourceUnavailable(f"yfinance não instalado: {exc}") from exc
     simbolo = SYMBOLS[indice]["yahoo"]
     df = yf.Ticker(simbolo).history(period=periodo, interval="1d", auto_adjust=False,
                                     actions=False, timeout=45, raise_errors=True)
@@ -152,14 +153,14 @@ def _via_yahoo_crumb(indice: str) -> pd.Series:
     try:
         ses.get(YAHOO_COOKIE_URL, timeout=20)  # 404 e esperado; o que importa e o cookie
     except Exception as exc:  # noqa: BLE001
-        log.warning("cookie do Yahoo nao obtido: %s", exc)
+        log.warning("cookie do Yahoo não obtido: %s", exc)
     crumb = ""
     try:
         r = ses.get(YAHOO_CRUMB_URL, timeout=20)
         if r.ok and r.text and "<" not in r.text:
             crumb = r.text.strip()
     except Exception as exc:  # noqa: BLE001
-        log.warning("crumb do Yahoo nao obtido: %s", exc)
+        log.warning("crumb do Yahoo não obtido: %s", exc)
 
     url = YAHOO_CHART.format(symbol=requests.utils.quote(simbolo, safe=""))
     if crumb:
@@ -169,7 +170,7 @@ def _via_yahoo_crumb(indice: str) -> pd.Series:
         try:
             r = ses.get(url, timeout=45)
             if r.status_code == 429:
-                raise SourceUnavailable("429 (limite de requisicoes)")
+                raise SourceUnavailable("429 (limite de requisições)")
             r.raise_for_status()
             return _parse_yahoo_payload(json.loads(r.text), simbolo)
         except Exception as exc:  # noqa: BLE001
@@ -182,6 +183,10 @@ def _via_yahoo_crumb(indice: str) -> pd.Series:
 def _via_stooq(indice: str) -> pd.Series:
     simbolo = SYMBOLS[indice]["stooq"]
     raw = get(STOOQ_TEMPLATE.format(symbol=simbolo), headers=_BROWSER_HEADERS)
+    # O Stooq passou a responder uma pagina HTML com HTTP 200. Lida como CSV, ela
+    # virava "colunas=['<!DOCTYPE html>..." -- e essa marcacao ia parar no painel.
+    if raw.lstrip()[:1] == b"<":
+        raise SourceUnavailable("Stooq respondeu página HTML, não CSV")
     df = pd.read_csv(io.BytesIO(raw))
     if "Date" not in df.columns or "Close" not in df.columns:
         raise SourceUnavailable(
@@ -195,7 +200,7 @@ def _via_fred(indice: str) -> pd.Series:
     """Somente S&P 500, e com horizonte reduzido (~10 anos, por licenca do FRED)."""
     series_id = SYMBOLS[indice].get("fred")
     if not series_id:
-        raise SourceUnavailable(f"FRED nao publica serie diaria para {indice}")
+        raise SourceUnavailable(f"FRED não publica série diária para {indice}")
     raw = get(FRED_CSV.format(series=series_id), headers=FRED_HEADERS)
     return _parse_fred_csv(raw.decode("utf-8", errors="replace"), series_id)
 
@@ -231,7 +236,7 @@ def _dia_util_esperado(indice: str, agora: pd.Timestamp) -> pd.Timestamp:
 def _via_b3(indice: str, agora: pd.Timestamp) -> pd.Series:
     """Fechamento oficial do Ibovespa. Em janeiro traz tambem o ano anterior."""
     if indice != "ibov":
-        raise SourceUnavailable("a B3 so publica os proprios indices")
+        raise SourceUnavailable("a B3 só publica os próprios índices")
     hoje = agora.tz_convert(ZoneInfo(FUSO_DA_PRACA[indice]))
     anos = [hoje.year - 1, hoje.year] if hoje.month == 1 else [hoje.year]
     partes = []
@@ -242,7 +247,7 @@ def _via_b3(indice: str, agora: pd.Timestamp) -> pd.Series:
             # No primeiro pregao do ano a grade nova ainda esta vazia.
             log.warning("%s", exc)
     if not partes:
-        raise SourceUnavailable("B3 sem fechamento do indice")
+        raise SourceUnavailable("B3 sem fechamento do índice")
     return _limpar(pd.concat(partes))
 
 
@@ -250,7 +255,7 @@ def _via_fred_curto(indice: str) -> pd.Series:
     """FRED com uma tentativa curta: e reforco, nao vale segurar a execucao."""
     series_id = SYMBOLS[indice].get("fred")
     if not series_id:
-        raise SourceUnavailable("o FRED nao tem este indice")
+        raise SourceUnavailable("o FRED não tem este índice")
     raw = get(FRED_CSV.format(series=series_id), headers=FRED_HEADERS,
               timeout=20, retries=1)
     return _parse_fred_csv(raw.decode("utf-8", errors="replace"), series_id)
@@ -272,7 +277,7 @@ def _via_ultimo_negocio(indice: str) -> pd.Series:
     meta = papel.history_metadata
     preco, quando = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
     if not preco or quando is None:
-        raise SourceUnavailable("Yahoo sem ultimo negocio")
+        raise SourceUnavailable("Yahoo sem último negócio")
     quando = (pd.Timestamp(quando) if isinstance(quando, pd.Timestamp)
               else pd.Timestamp(quando, unit="s", tz="UTC"))
     dia = quando.tz_convert(ZoneInfo(FUSO_DA_PRACA[indice])).tz_localize(None).normalize()
@@ -306,7 +311,7 @@ def completar_ponta(s: pd.Series, indice: str,
     motivos = []
     for nome, buscar in (oficial,
                          ("yfinance 5d", lambda: _via_yfinance(indice, "5d")),
-                         ("ultimo negocio do Yahoo", lambda: _via_ultimo_negocio(indice)),
+                         ("último negócio do Yahoo", lambda: _via_ultimo_negocio(indice)),
                          ("stooq", lambda: PROVEDORES["stooq"](indice))):
         try:
             extra = somente_consolidado(_limpar(buscar()), indice, agora)
@@ -326,8 +331,8 @@ def completar_ponta(s: pd.Series, indice: str,
         if len(novas):
             dias = ", ".join(str(d.date()) for d in novas.index)
             return pd.concat([s, novas]), f"; {dias} completado por {nome}"
-        motivos.append(f"{nome} vai so ate {extra.index.max().date()}")
-    return s, (f"; SEM barra de {esperado.date()} (feriado na praca ou atraso): "
+        motivos.append(f"{nome} vai só até {extra.index.max().date()}")
+    return s, (f"; SEM barra de {esperado.date()} (feriado na praça ou atraso): "
                + ", ".join(motivos))
 
 
@@ -340,32 +345,32 @@ def fetch_index_close(indice: str):
     por dado nenhum.
     """
     if indice not in SYMBOLS:
-        raise ValueError(f"indice desconhecido: {indice}")
+        raise ValueError(f"índice desconhecido: {indice}")
     erros = []
     for nome in ORDEM:
         try:
             bruta = _limpar(PROVEDORES[nome](indice))
             s = somente_consolidado(bruta, indice).loc[START_DATE:]
             if s.empty:
-                raise SourceUnavailable(f"serie vazia apos {START_DATE}")
+                raise SourceUnavailable(f"série vazia após {START_DATE}")
             s, nota = completar_ponta(s, indice)
             s.name = indice
             anos = (s.index.max() - s.index.min()).days / 365.25
-            desc = f"provedor: {nome}; horizonte: {anos:.1f} anos ({len(s)} pregoes)"
+            desc = f"provedor: {nome}; horizonte: {br(anos)} anos ({len(s)} pregões)"
             # Sem isto, "o provedor nao mandou a barra" e "o filtro a cortou" saem iguais
             # no status.json (caso de 23/12/2026: serie parada em 21/12 as 12h UTC).
             if bruta.index.max() > s.index.max():
-                desc += (f"; ultima barra do provedor {bruta.index.max().date()} "
-                         f"(descartada por nao consolidada)")
+                desc += (f"; última barra do provedor {bruta.index.max().date()} "
+                         f"(descartada por não consolidada)")
             else:
-                desc += f"; ultima barra do provedor {bruta.index.max().date()}"
+                desc += f"; última barra do provedor {bruta.index.max().date()}"
             desc += nota
             if s.index.min() > pd.Timestamp(START_DATE) + pd.Timedelta(days=200):
-                desc += f"; ATENCAO: cobertura comeca em {s.index.min().date()}, " \
-                        f"nao em {START_DATE}"
+                desc += f"; ATENÇÃO: cobertura começa em {s.index.min().date()}, " \
+                        f"não em {START_DATE}"
             log.info("%s -> %s", indice, desc)
             return s, desc
         except Exception as exc:  # noqa: BLE001
             erros.append(f"{nome}: {str(exc)[:160]}")
-            log.warning("%s indisponivel em %s: %s", indice, nome, exc)
+            log.warning("%s indisponível em %s: %s", indice, nome, exc)
     raise SourceUnavailable(f"{indice}: nenhum provedor respondeu. " + " | ".join(erros))

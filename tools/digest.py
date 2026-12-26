@@ -28,6 +28,7 @@ import os
 import pathlib
 import sys
 from datetime import datetime, timezone
+from html import escape
 
 import pandas as pd
 
@@ -401,7 +402,7 @@ def html(d: dict, muds: list[str]) -> str:
                  'padding:12px 16px;margin:0 0 18px">'
                  '<b style="color:#11324A">Mudou desde a execução anterior</b>'
                  '<ul style="margin:8px 0 0;padding-left:20px">'
-                 + "".join(f"<li style='font-size:13.5px;margin:3px 0'>{m}</li>" for m in muds)
+                 + "".join(f"<li style='font-size:13.5px;margin:3px 0'>{escape(m)}</li>" for m in muds)
                  + "</ul></div>")
     else:
         bloco = ('<p style="font-size:13.5px;color:#6E8087;margin:0 0 18px">'
@@ -419,7 +420,7 @@ def html(d: dict, muds: list[str]) -> str:
     if d["avisos"]:
         avisos = ('<p style="font-size:13px;color:#11324A;margin:16px 0 4px"><b>'
                   'Avisos do pipeline</b></p><ul style="margin:0;padding-left:20px">'
-                  + "".join(f"<li style='font-size:12.5px;color:#6E8087;margin:3px 0'>{a}</li>"
+                  + "".join(f"<li style='font-size:12.5px;color:#6E8087;margin:3px 0'>{escape(a)}</li>"
                             for a in d["avisos"]) + "</ul>")
 
     hl = historia_longa_linhas(d)

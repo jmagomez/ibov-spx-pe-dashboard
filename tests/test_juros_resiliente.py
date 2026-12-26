@@ -198,7 +198,7 @@ def test_ust10_caindo_nao_derruba_o_tips10(cache_tmp):
     st = status.estagios[-1]
     assert st["ok"] is True and st["degradado"] is True  # serie faltando = degradado
     assert "ey_menos_real" in out and "ey_menos_nominal" not in out
-    assert "ust10 INDISPONIVEL" in st["detalhe"]
+    assert "ust10 INDISPONÍVEL" in st["detalhe"]
 
 
 def test_cape_yield_existe_mesmo_sem_juro_nenhum(cache_tmp):

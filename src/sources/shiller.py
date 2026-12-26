@@ -88,7 +88,7 @@ def _parse_bruto(raw: bytes) -> pd.DataFrame:
             break
     if primeira_dado is None or primeira_dado == 0:
         raise SourceUnavailable(
-            "nao encontrei a primeira linha de dados da planilha Shiller "
+            "não encontrei a primeira linha de dados da planilha Shiller "
             "(coluna 0 deveria trazer a data no formato AAAA.MM)")
     df.attrs["header_row"] = primeira_dado - 1
     df.attrs["header_inicio"] = 0
@@ -157,8 +157,8 @@ def resolver_no_site(html: bytes) -> str:
     m = _RE_IE_DATA.search(html.decode("utf-8", errors="replace"))
     if not m:
         raise SourceUnavailable(
-            f"nao achei o link da ie_data.xls em {SHILLER_PAGINA} "
-            "(a pagina respondeu, mas sem href para o arquivo)")
+            f"não achei o link da ie_data.xls em {SHILLER_PAGINA} "
+            "(a página respondeu, mas sem href para o arquivo)")
     url = m.group(1).strip()
     if url.startswith("//"):          # protocolo relativo, como a pagina publica
         url = "https:" + url
@@ -176,11 +176,11 @@ def _enderecos() -> list[tuple[str, str]]:
     """
     try:
         url = resolver_no_site(get(SHILLER_PAGINA, timeout=30))
-        log.info("Shiller: link resolvido na pagina -> %s", url[-70:])
+        log.info("Shiller: link resolvido na página -> %s", url[-70:])
         return [(url, "site")] + [(u, "pin") for u in SHILLER_XLS_URLS if u != url]
     except Exception as exc:  # noqa: BLE001
-        log.warning("Shiller: nao foi possivel resolver o link na pagina (%s: %s); "
-                    "caindo para os enderecos fixos",
+        log.warning("Shiller: não foi possível resolver o link na página (%s: %s); "
+                    "caindo para os endereços fixos",
                     type(exc).__name__, str(exc)[:160])
         return [(u, "pin") for u in SHILLER_XLS_URLS]
 
@@ -203,11 +203,11 @@ def _abrir_tabela() -> pd.DataFrame:
             ultima = _ultima_observacao(df)
         except Exception as exc:  # noqa: BLE001
             erros.append(f"{url[-60:]} -> {type(exc).__name__}: {str(exc)[:120]}")
-            log.warning("espelho Shiller indisponivel (%s): %s", url[-60:], str(exc)[:160])
+            log.warning("espelho Shiller indisponível (%s): %s", url[-60:], str(exc)[:160])
             continue
         tabelas[url], idades[url] = df, ultima
         idade = int((hoje - ultima).days)
-        log.info("espelho Shiller %s: ultima observacao %s (%d dias)",
+        log.info("espelho Shiller %s: última observação %s (%d dias)",
                  url[-60:], ultima.date(), idade)
         if idade <= FRESCOR_ACEITAVEL_DIAS:
             break
@@ -222,9 +222,9 @@ def _abrir_tabela() -> pd.DataFrame:
     df.attrs["origem"] = origens.get(escolhido, "pin")
     df.attrs["ultima_observacao"] = idades[escolhido]
     df.attrs["espelhos_recusados"] = [
-        f"{u[-60:]} (ate {d.date()})" for u, d in idades.items() if u != escolhido
+        f"{u[-60:]} (até {d.date()})" for u, d in idades.items() if u != escolhido
     ] + erros
-    log.info("Shiller: espelho escolhido %s (origem: %s), dado ate %s",
+    log.info("Shiller: espelho escolhido %s (origem: %s), dado até %s",
              escolhido[-60:], df.attrs["origem"], idades[escolhido].date())
     return df
 
@@ -289,7 +289,7 @@ def _escolher_cape(df: pd.DataFrame, body: pd.DataFrame, cols: list, h: int):
                          if v.size else f"'{rotulos[c][:40]}' (vazia)")
     if candidatos:
         raise SourceUnavailable(
-            "nenhuma coluna de CAPE da planilha Shiller ficou na faixa plausivel "
+            "nenhuma coluna de CAPE da planilha Shiller ficou na faixa plausível "
             f"[{CAPE_MIN_PLAUSIVEL:g}, {CAPE_MAX_PLAUSIVEL:g}]; recusadas: "
             + ", ".join(recusadas))
     return pd.Series(index=body.index, dtype="float64"), "ausente"
@@ -304,10 +304,10 @@ def fetch_tabela() -> pd.DataFrame:
     out = t.loc[START_DATE:].copy()
     out.attrs.update(t.attrs)
     if out.empty:
-        raise SourceUnavailable("tabela Shiller vazia apos filtro de data")
+        raise SourceUnavailable("tabela Shiller vazia após filtro de data")
     if out["lucro_ttm"].notna().sum() < 12:
         raise SourceUnavailable(
-            "coluna de lucro da planilha Shiller nao parece numerica; layout mudou")
+            "coluna de lucro da planilha Shiller não parece numérica; layout mudou")
     return out
 
 
@@ -348,7 +348,7 @@ def fetch_historico() -> pd.DataFrame:
     except SourceUnavailable as exc:
         cape = pd.Series(index=body.index, dtype="float64")
         cape_rotulo, cape_erro = "recusada", str(exc)
-        log.warning("CAPE indisponivel (%s); o lucro da mesma planilha segue valido", exc)
+        log.warning("CAPE indisponível (%s); o lucro da mesma planilha segue válido", exc)
 
     out = pd.DataFrame({"preco": preco.values, "lucro_ttm": lucro.values,
                         "cape": cape.values}, index=datas)
@@ -357,7 +357,7 @@ def fetch_historico() -> pd.DataFrame:
         raise SourceUnavailable("tabela Shiller vazia")
     if out["lucro_ttm"].notna().sum() < 12:
         raise SourceUnavailable(
-            "coluna de lucro da planilha Shiller nao parece numerica; layout mudou")
+            "coluna de lucro da planilha Shiller não parece numérica; layout mudou")
     out.attrs["cape_rotulo"] = cape_rotulo
     out.attrs["cape_erro"] = cape_erro
     out.attrs["espelho"] = df.attrs.get("espelho", "")
@@ -375,7 +375,7 @@ def fetch_cape() -> pd.Series:
     t = fetch_tabela()
     s = t["cape"].dropna()
     if s.empty:
-        raise SourceUnavailable(t.attrs.get("cape_erro") or "serie CAPE vazia")
+        raise SourceUnavailable(t.attrs.get("cape_erro") or "série CAPE vazia")
     s.attrs["espelho"] = t.attrs.get("espelho", "")
     s.attrs["origem"] = t.attrs.get("origem", "pin")
     return s
@@ -386,7 +386,7 @@ def fetch_eps_ttm() -> pd.Series:
     t = fetch_tabela()
     s = t["lucro_ttm"].dropna()
     if s.empty:
-        raise SourceUnavailable("serie de lucro da Shiller vazia")
+        raise SourceUnavailable("série de lucro da Shiller vazia")
     s.attrs["espelho"] = t.attrs.get("espelho", "")
     s.attrs["origem"] = t.attrs.get("origem", "pin")
     return s

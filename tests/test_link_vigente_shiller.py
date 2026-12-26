@@ -111,7 +111,7 @@ def test_normaliza_as_formas_de_href_que_a_pagina_pode_usar(href, esperado):
 def test_pagina_sem_o_link_levanta_em_vez_de_adivinhar():
     """Se o layout mudar, o certo e cair para a lista fixa COM aviso, e nao
     inventar um endereco plausivel."""
-    with pytest.raises(SourceUnavailable, match="nao achei o link"):
+    with pytest.raises(SourceUnavailable, match="não achei o link"):
         shiller.resolver_no_site(b"<html><body>Shiller Data</body></html>")
 
 
@@ -241,7 +241,7 @@ def test_origem_pin_vira_aviso_no_painel():
     status = build.Status()
     build._avisar_se_veio_do_pin(status, {"origem": "pin"})
     assert len(status.avisos) == 1
-    assert "ENDERECO FIXO" in status.avisos[0]
+    assert "ENDEREÇO FIXO" in status.avisos[0]
     assert "shillerdata.com" in status.avisos[0]
 
 

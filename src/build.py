@@ -31,6 +31,7 @@ from .config import (MAX_STALE_DAYS_CAPE, MAX_STALE_DAYS_EPS_MENSAL,
                      REPORTING_LAG_DAYS_INDEX, REPORTING_LAG_DAYS_PIT,
                      REPORTING_LAG_DAYS_PIT_DEZEMBRO, SHILLER_PAGINA,
                      STAT_WINDOW, ITR_INICIO)
+from .formato import br
 from .sources import ativos, b3, cvm, juros, prices, shiller, spdji
 
 logging.basicConfig(level=logging.INFO,
@@ -193,7 +194,7 @@ def build_spx(status: Status) -> pd.DataFrame:
         st.detalhe = f"fonte: S&P Dow Jones Indices ({col}), trimestral"
     except Exception as exc:  # noqa: BLE001
         erros_eps.append(f"spdji: {str(exc)[:150]}")
-        log.warning("EPS via S&P DJI indisponivel: %s", str(exc)[:200])
+        log.warning("EPS via S&P DJI indisponível: %s", str(exc)[:200])
         try:
             # A coluna E da planilha Shiller JA e LPA acumulado em 12 meses:
             # entra direto, sem soma movel de quatro trimestres.
@@ -218,9 +219,9 @@ def build_spx(status: Status) -> pd.DataFrame:
             st.degradado = True
             espelho = str(eps_m.attrs.get("espelho", ""))[-60:]
             st.detalhe = ("fonte SUBSTITUTA: planilha Shiller (coluna E, LPA 12m mensal, "
-                          "interpolado do trimestral) -- a primaria, S&P DJI, nao respondeu"
+                          "interpolado do trimestral) -- a primária, S&P DJI, não respondeu"
                           + (f"; espelho: ...{espelho}" if espelho else "")
-                          + f"; dado ate {eps_m.index.max().date()}"
+                          + f"; dado até {eps_m.index.max().date()}"
                           + f" | {erros_eps[0]}")
             status.avisos.append(
                 "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA "
@@ -275,11 +276,11 @@ def build_spx(status: Status) -> pd.DataFrame:
 
 
 _AVISO_PIN = (
-    "A planilha Shiller foi lida de ENDERECO FIXO, nao do link publicado na pagina "
-    "({pagina}). Endereco fixo de CDN de construtor de site e imutavel por upload: "
-    "ele continua servindo, com HTTP 200 e arquivo integro, a copia do dia em que "
-    "foi fixado. Foi assim que o painel passou 106 execucoes seguidas, todas \"ok\", "
-    "sobre a copia de 02/09/2026. Se este aviso persistir, o layout da pagina mudou "
+    "A planilha Shiller foi lida de ENDEREÇO FIXO, não do link publicado na página "
+    "({pagina}). Endereço fixo de CDN de construtor de site é imutável por upload: "
+    "ele continua servindo, com HTTP 200 e arquivo íntegro, a cópia do dia em que "
+    "foi fixado. Foi assim que o painel passou 106 execuções seguidas, todas \"ok\", "
+    "sobre a cópia de 02/09/2026. Se este aviso persistir, o layout da página mudou "
     "e o resolvedor precisa de conserto -- o dado abaixo pode estar congelado."
 )
 
@@ -358,9 +359,9 @@ def _juros(status: Status, out: pd.DataFrame) -> None:
             i = infos[nome]
             origem = ("fonte: " + i["fonte"]) if i["origem"] == "fonte" else (
                 f"CACHE de {i['coletado_em_utc']} ({i['fonte']}); fonte agora: {i['erro'][:140]}")
-            partes.append(f"{nome} {s_.iloc[-1]:.2f}% em {s_.index[-1].date()} [{origem}]")
+            partes.append(f"{nome} {br(s_.iloc[-1], 2)}% em {s_.index[-1].date()} [{origem}]")
         else:
-            partes.append(f"{nome} INDISPONIVEL ({erros[nome][:160]})")
+            partes.append(f"{nome} INDISPONÍVEL ({erros[nome][:160]})")
     st.detalhe = " | ".join(partes)[:600]
     # O estagio vale pelo TIPS: e dele que dependem os dois premios reais.
     if "tips10" in series:
@@ -418,11 +419,11 @@ def _historia_longa(status: Status, out: pd.DataFrame) -> None:
         st.inicio, st.fim = str(pe_hist.index.min().date()), str(pe_hist.index.max().date())
         partes = []
         if "pe" in res:
-            partes.append(f"P/E {res['pe']['atual']:.1f} no percentil {res['pe']['percentil']:.0f} "
-                          f"desde {res['pe']['inicio'][:4]} (mediana {res['pe']['mediana']:.1f})")
+            partes.append(f"P/E {br(res['pe']['atual'])} no percentil {res['pe']['percentil']:.0f} "
+                          f"desde {res['pe']['inicio'][:4]} (mediana {br(res['pe']['mediana'])})")
         if "cape" in res:
-            partes.append(f"CAPE {res['cape']['atual']:.1f} no percentil {res['cape']['percentil']:.0f} "
-                          f"desde {res['cape']['inicio'][:4]} (max {res['cape']['maximo']:.1f} "
+            partes.append(f"CAPE {br(res['cape']['atual'])} no percentil {res['cape']['percentil']:.0f} "
+                          f"desde {res['cape']['inicio'][:4]} (max {br(res['cape']['maximo'])} "
                           f"em {res['cape']['data_maximo'][:7]})")
         st.detalhe = "; ".join(partes)
     except Exception as exc:  # noqa: BLE001
@@ -457,14 +458,14 @@ def build_ibov(status: Status):
     try:
         comp = b3.fetch_ibov_composition()
         st.ok, st.obs = True, len(comp)
-        st.detalhe = "carteira VIGENTE (B3 nao publica historico aberto de composicao)"
+        st.detalhe = "carteira VIGENTE (B3 não publica histórico aberto de composição)"
     except Exception as exc:  # noqa: BLE001
         st.detalhe = str(exc)
         log.error("composicao_ibov_b3 falhou: %s", exc)
     status.add(st)
     if comp.empty:
         status.avisos.append(
-            "Sem composicao do Ibovespa: a serie de valuation do IBOV nao foi construida.")
+            "Sem composição do Ibovespa: a série de valuation do IBOV não foi construída.")
         return out, comp
 
     ano = datetime.now(timezone.utc).year
@@ -480,7 +481,7 @@ def build_ibov(status: Status):
             itr = cvm.fetch_range(range(ITR_INICIO, ano + 1), "ITR", acoes_out=lista_acoes)
         except Exception as exc:  # noqa: BLE001
             itr = pd.DataFrame()
-            status.avisos.append(f"ITR indisponivel; serie do IBOV fica so anual. {exc}")
+            status.avisos.append(f"ITR indisponível; série do IBOV fica só anual. {exc}")
         acoes = pd.concat(lista_acoes, ignore_index=True) if lista_acoes else pd.DataFrame()
         cvm.salvar_acoes(acoes)
         lucros = pd.concat([dfp, itr], ignore_index=True) if not itr.empty else dfp
@@ -497,15 +498,15 @@ def build_ibov(status: Status):
         st.detalhe = (f"DFP {dfp['data_fim'].min().date()}..{dfp['data_fim'].max().date()}"
                       + (f" | ITR {itr['data_fim'].min().date()}..{itr['data_fim'].max().date()}"
                          if not itr.empty else " | ITR ausente")
-                      + (f" | DFP nao publicado: {ausentes}" if ausentes else "")
+                      + (f" | DFP não publicado: {ausentes}" if ausentes else "")
                       + (f" | DFP com erro: {len(outras)}" if outras else ""))
         status.dfp_ausentes = ausentes
         if ausentes:
             status.avisos.append(
                 f"Exercicio(s) {', '.join(map(str, ausentes))} sem DFP no portal da CVM "
-                f"(HTTP 404 -- o arquivo nao existe, nao e falha de rede). Enquanto nao "
-                f"for publicado, o trecho correspondente da serie do Ibovespa se apoia "
-                f"no ITR, disponivel desde {ITR_INICIO} em frequencia trimestral.")
+                f"(HTTP 404 -- o arquivo não existe, não é falha de rede). Enquanto não "
+                f"for publicado, o trecho correspondente da série do Ibovespa se apoia "
+                f"no ITR, disponível desde {ITR_INICIO} em frequência trimestral.")
         cvm.salvar_cache(lucros, st.detalhe)
     except Exception as exc:  # noqa: BLE001
         st.detalhe = str(exc)[:600]
@@ -513,10 +514,10 @@ def build_ibov(status: Status):
         # Onde a conexao quebrou, em vez de "Max retries exceeded".
         try:
             diag = cvm.diagnostico_conectividade()
-            st.detalhe += " || diagnostico: " + json.dumps(diag, ensure_ascii=False)
-            log.error("diagnostico CVM: %s", diag)
+            st.detalhe += " || diagnóstico: " + json.dumps(diag, ensure_ascii=False)
+            log.error("diagnóstico CVM: %s", diag)
         except Exception as exc2:  # noqa: BLE001
-            log.warning("diagnostico da CVM falhou: %s", exc2)
+            log.warning("diagnóstico da CVM falhou: %s", exc2)
         # Cache: dado real de uma coleta anterior, com idade declarada.
         cache, meta = cvm.carregar_cache()
         if not cache.empty:
@@ -529,17 +530,17 @@ def build_ibov(status: Status):
             idade = meta.get("idade_dias", "?")
             st.detalhe = (f"CACHE de {meta.get('coletado_em_utc', '?')} ({idade} dias); "
                           f"{meta.get('data_fim_min', '?')}..{meta.get('data_fim_max', '?')}. "
-                          f"CVM indisponivel agora: {st.detalhe[:220]}")
+                          f"CVM indisponível agora: {st.detalhe[:220]}")
             status.avisos.append(
-                f"Lucros da CVM vindos do CACHE local, coletado ha {idade} dias. "
-                f"Sao numeros de uma coleta real anterior, nao estimativas -- mas "
-                f"exercicios divulgados depois dessa data NAO estao aqui.")
+                f"Lucros da CVM vindos do CACHE local, coletado há {idade} dias. "
+                f"São números de uma coleta real anterior, não estimativas -- mas "
+                f"exercícios divulgados depois dessa data NÃO estão aqui.")
             log.warning("usando cache da CVM (%d linhas, %s dias)", len(cache), idade)
     status.add(st)
     if lucros.empty:
         status.avisos.append(
-            "Sem lucros da CVM e sem cache: a serie de valuation do IBOV nao foi "
-            "construida. Ver ESTADO.md para o estado do bloqueio.")
+            "Sem lucros da CVM e sem cache: a série de valuation do IBOV não foi "
+            "construída. Ver ESTADO.md para o estado do bloqueio.")
         return out, comp
 
     # --- Conciliacao composicao B3 <-> companhias CVM -----------------------
@@ -550,7 +551,7 @@ def build_ibov(status: Status):
     try:
         empresas = b3.fetch_empresas_listadas()
         st.ok, st.obs = True, len(empresas)
-        st.detalhe = "ponte codigo de negociacao -> CNPJ"
+        st.detalhe = "ponte código de negociação -> CNPJ"
         b3.salvar_cadastro_cache(empresas)
     except Exception as exc:  # noqa: BLE001
         # A fonte caiu. Antes de cair para razao social -- que casou 31 de 76
@@ -560,19 +561,19 @@ def build_ibov(status: Status):
         if not empresas.empty:
             st.ok, st.obs, st.degradado = True, len(empresas), True
             st.detalhe = (f"CACHE de {meta_cache.get('coletado_em_utc', '?')} "
-                          f"({meta_cache.get('idade_dias', '?')} dias); fonte indisponivel: "
+                          f"({meta_cache.get('idade_dias', '?')} dias); fonte indisponível: "
                           f"{str(exc)[:200]}")
             status.avisos.append(
-                f"Cadastro de listadas da B3 indisponivel: a conciliacao usou a ultima "
-                f"coleta real, de {meta_cache.get('idade_dias', '?')} dia(s) atras. Um "
-                f"ticker que tenha entrado no indice depois disso nao sera reconhecido "
+                f"Cadastro de listadas da B3 indisponível: a conciliação usou a última "
+                f"coleta real, de {meta_cache.get('idade_dias', '?')} dia(s) atrás. Um "
+                f"ticker que tenha entrado no índice depois disso não será reconhecido "
                 f"-- e a cobertura por peso, abaixo, mostra o efeito.")
             log.warning("cadastro_b3 servido de cache: %s", st.detalhe[:200])
         else:
             st.detalhe = str(exc)[:400]
             status.avisos.append(
-                f"Cadastro de listadas da B3 indisponivel e sem cache utilizavel: a "
-                f"conciliacao cai para razao social, que e menos confiavel. "
+                f"Cadastro de listadas da B3 indisponível e sem cache utilizável: a "
+                f"conciliação cai para razão social, que é menos confiável. "
                 f"{str(exc)[:200]}")
             log.error("cadastro_b3 falhou: %s", str(exc)[:300])
     status.add(st)
@@ -590,19 +591,19 @@ def build_ibov(status: Status):
         if not casadas.empty:
             casadas.to_csv(PROCESSED / "ibov_conciliacao.csv", index=False)
         st.ok, st.obs = True, len(casadas)
-        st.detalhe = (f"{rel['ativos']} ativos; cobertura por peso = {cobertura:.1%}; "
-                      f"{rel['por_codigo_cvm']} via codigo CVM, {rel['por_cnpj']} via CNPJ, "
-                      f"{rel['por_nome']} via razao social")
+        st.detalhe = (f"{rel['ativos']} ativos; cobertura por peso = {br(cobertura * 100)}%; "
+                      f"{rel['por_codigo_cvm']} via código CVM, {rel['por_cnpj']} via CNPJ, "
+                      f"{rel['por_nome']} via razão social")
         if rel["trocas_de_cnpj"]:
             status.avisos.append(
-                f"{len(rel['trocas_de_cnpj'])} companhia(s) trocaram de CNPJ no periodo. "
-                f"Os numeros antigos continuam resolvendo para o mesmo codigo CVM, de "
-                f"modo que o lucro anterior a troca NAO se perde. Detalhe em "
+                f"{len(rel['trocas_de_cnpj'])} companhia(s) trocaram de CNPJ no período. "
+                f"Os números antigos continuam resolvendo para o mesmo código CVM, de "
+                f"modo que o lucro anterior à troca NÃO se perde. Detalhe em "
                 f"status.json, campo conciliacao.trocas_de_cnpj.")
         if rel["cnpj_ambiguo"]:
             status.avisos.append(
-                f"{len(rel['cnpj_ambiguo'])} CNPJ(s) apontam para mais de um codigo CVM "
-                f"e foram RECUSADOS em vez de desempatados por criterio arbitrario.")
+                f"{len(rel['cnpj_ambiguo'])} CNPJ(s) apontam para mais de um código CVM "
+                f"e foram RECUSADOS em vez de desempatados por critério arbitrário.")
     except Exception as exc:  # noqa: BLE001
         st.detalhe = str(exc)
         cobertura = 0.0
@@ -612,11 +613,11 @@ def build_ibov(status: Status):
     # --- Portao de cobertura ------------------------------------------------
     if cobertura < COBERTURA_MINIMA_IBOV:
         status.avisos.append(
-            f"SERIE DO IBOV SUPRIMIDA: cobertura de {cobertura:.1%} do peso do indice, "
-            f"abaixo do minimo de {COBERTURA_MINIMA_IBOV:.0%}. Publicar um agregado que "
-            f"deixa de fora parte relevante do indice produziria um numero que nao e o do "
-            f"Ibovespa. Ver LIMITACOES.md, secao 3.")
-        log.warning("Cobertura do IBOV insuficiente (%.1f%%). Serie suprimida.",
+            f"SÉRIE DO IBOV SUPRIMIDA: cobertura de {br(cobertura * 100)}% do peso do índice, "
+            f"abaixo do mínimo de {COBERTURA_MINIMA_IBOV:.0%}. Publicar um agregado que "
+            f"deixa de fora parte relevante do índice produziria um número que não é o do "
+            f"Ibovespa. Ver LIMITACOES.md, seção 3.")
+        log.warning("Cobertura do IBOV insuficiente (%.1f%%). Série suprimida.",
                     cobertura * 100)
         return out, comp
 
@@ -630,8 +631,8 @@ def build_ibov(status: Status):
         sel = lucros[lucros["cd_cvm"].map(reconcile.normalizar_cd_cvm).isin(keys)].copy()
         if sel.empty:
             raise RuntimeError(
-                f"conciliacao casou {len(casadas)} ativos mas nenhuma linha de lucro "
-                f"foi selecionada -- codigos CVM em formatos incompativeis. "
+                f"conciliação casou {len(casadas)} ativos mas nenhuma linha de lucro "
+                f"foi selecionada -- códigos CVM em formatos incompatíveis. "
                 f"exemplos casados={list(keys)[:5]}; "
                 f"exemplos na CVM={list(lucros['cd_cvm'].astype(str).unique()[:5])}")
 
@@ -690,14 +691,14 @@ def build_ibov(status: Status):
         out["valuation_pct"] = metrics.rolling_percentile(razao, STAT_WINDOW)
         st.ok, st.obs = True, int(razao.notna().sum())
         pc = out.loc[out["lucro_agregado"].notna(), "peso_coberto_pct"]
-        st.detalhe = (f"cobertura da carteira {cobertura:.1%}; {len(sel)} linhas de lucro "
+        st.detalhe = (f"cobertura da carteira {br(cobertura * 100)}%; {len(sel)} linhas de lucro "
                       f"de {sel['cd_cvm'].nunique()} companhias; exigido >= "
                       f"{COBERTURA_MINIMA_IBOV:.0%} do PESO em cada data (coberto: min "
-                      f"{pc.min():.1f}%, mediana {pc.median():.1f}%)" if len(pc) else
-                      f"cobertura da carteira {cobertura:.1%}; nenhuma data atingiu o "
-                      f"minimo de peso")
-        st.detalhe += ("; indicador normalizado (base 100), NAO e P/E em nivel -- "
-                       "ver METODOLOGIA.md secao 4")
+                      f"{br(pc.min())}%, mediana {br(pc.median())}%)" if len(pc) else
+                      f"cobertura da carteira {br(cobertura * 100)}%; nenhuma data atingiu o "
+                      f"mínimo de peso")
+        st.detalhe += ("; indicador normalizado (base 100), NÃO é P/E em nível -- "
+                       "ver METODOLOGIA.md seção 4")
     except Exception as exc:  # noqa: BLE001
         st.detalhe = str(exc)
         log.error("pe_ibov falhou: %s", exc)
@@ -713,7 +714,7 @@ def _pl_nivel(status: Status, out: pd.DataFrame, comp: pd.DataFrame,
     st = Stage("pl_ibov_nivel")
     try:
         if acoes is None or acoes.empty:
-            raise RuntimeError("sem numero de acoes da CVM (composicao do capital)")
+            raise RuntimeError("sem número de ações da CVM (composição do capital)")
         cas = casadas.copy()
         cas["cd_cvm"] = cas["cd_cvm"].map(reconcile.normalizar_cd_cvm)
         cas = cas.merge(comp[["codigo", "qtd_teorica"]], on="codigo", how="left")
@@ -777,7 +778,7 @@ def _pl_nivel(status: Status, out: pd.DataFrame, comp: pd.DataFrame,
                         (float(v_yf) / float(res["valor_coberto"]) - 1.0) * 100.0, 2)
         except Exception as exc:  # noqa: BLE001
             res["serie_erro"] = str(exc)[:300]
-            log.error("serie do P/L em nivel falhou: %s", str(exc)[:300])
+            log.error("série do P/L em nível falhou: %s", str(exc)[:300])
 
         excl = carteira[~np.isfinite(carteira["f"])]
         res["excluidas"] = [f"{r.codigos}: {r.motivo_exclusao}" for r in excl.itertuples()]
@@ -787,13 +788,13 @@ def _pl_nivel(status: Status, out: pd.DataFrame, comp: pd.DataFrame,
             raise RuntimeError(f"nenhuma medida de P/L produzida: {res}")
         st.ok = True
         st.obs = int(out["pl_nivel"].notna().sum()) if "pl_nivel" in out.columns else 0
-        st.detalhe = (f"P/L 12m {res.get('pl', float('nan')):.2f}x em {res.get('data', '?')} "
-                      f"(indice x redutor; cobertura {res.get('cobertura_pct', 0):.1f}% do peso)"
-                      + (f"; serie por papel {res['serie_inicio']}..{res['serie_fim']}, ultimo "
-                         f"{res['serie_ultimo']:.2f}x" if res.get("serie_ultimo") else "")
-                      + (f"; numerador por papel x B3: {res['checagem_numerador_pct']:+.2f}%"
+        st.detalhe = (f"P/L 12m {br(res.get('pl', float('nan')), 2)}x em {res.get('data', '?')} "
+                      f"(índice x redutor; cobertura {br(res.get('cobertura_pct', 0))}% do peso)"
+                      + (f"; série por papel {res['serie_inicio']}..{res['serie_fim']}, último "
+                         f"{br(res['serie_ultimo'], 2)}x" if res.get("serie_ultimo") else "")
+                      + (f"; numerador por papel x B3: {br(res['checagem_numerador_pct'], 2, sinal=True)}%"
                          if "checagem_numerador_pct" in res else "")
-                      + (f"; excluidas {len(res['excluidas'])} ({res['peso_excluido_pct']:.1f}% do peso)"
+                      + (f"; excluídas {len(res['excluidas'])} ({br(res['peso_excluido_pct'])}% do peso)"
                          if res["excluidas"] else ""))
     except Exception as exc:  # noqa: BLE001
         st.detalhe = str(exc)[:400]
@@ -827,7 +828,7 @@ def main() -> int:
         json.dumps(asdict(status), ensure_ascii=False, indent=2), encoding="utf-8")
 
     ok = sum(1 for e in status.estagios if e["ok"])
-    log.info("Concluido: %d/%d estagios com sucesso", ok, len(status.estagios))
+    log.info("Concluido: %d/%d estágios com sucesso", ok, len(status.estagios))
     for a in status.avisos:
         log.warning("AVISO: %s", a)
     # Saida 0 mesmo com falhas parciais: o dashboard deve refletir o estado real.

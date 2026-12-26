@@ -54,7 +54,7 @@ def _scan_for_quarterly_eps(df: pd.DataFrame) -> pd.DataFrame:
             date_col = col
             break
     if date_col is None:
-        raise SourceUnavailable("nao foi possivel localizar coluna de datas na planilha S&P DJI")
+        raise SourceUnavailable("não foi possível localizar coluna de datas na planilha S&P DJI")
 
     header_row = None
     for i in range(min(20, len(df))):
@@ -63,13 +63,13 @@ def _scan_for_quarterly_eps(df: pd.DataFrame) -> pd.DataFrame:
             header_row = i
             break
     if header_row is None:
-        raise SourceUnavailable("nao foi possivel localizar cabecalho de EPS na planilha S&P DJI")
+        raise SourceUnavailable("não foi possível localizar cabeçalho de EPS na planilha S&P DJI")
 
     labels = {c: str(df.iloc[header_row][c]).lower() for c in df.columns}
     as_rep = [c for c, t in labels.items() if any(h in t for h in _AS_REPORTED_HINTS)]
     oper = [c for c, t in labels.items() if any(h in t for h in _OPERATING_HINTS)]
     if not as_rep and not oper:
-        raise SourceUnavailable("colunas de EPS nao identificadas na planilha S&P DJI")
+        raise SourceUnavailable("colunas de EPS não identificadas na planilha S&P DJI")
 
     out = pd.DataFrame({"date": pd.to_datetime(df[date_col], errors="coerce")})
     if as_rep:
@@ -79,7 +79,7 @@ def _scan_for_quarterly_eps(df: pd.DataFrame) -> pd.DataFrame:
     out = out.dropna(subset=["date"]).set_index("date").sort_index()
     out = out.dropna(how="all")
     if out.empty:
-        raise SourceUnavailable("planilha S&P DJI lida, mas sem linhas de EPS validas")
+        raise SourceUnavailable("planilha S&P DJI lida, mas sem linhas de EPS válidas")
     return out
 
 
@@ -111,26 +111,26 @@ def _baixar_com_diagnostico(exc_original: SourceUnavailable) -> bytes:
         html = get(SPDJI_PAGINA_INDICE, retries=2).decode("utf-8", "replace")
     except Exception as exc_pagina:  # noqa: BLE001
         raise SourceUnavailable(
-            f"planilha de LPA indisponivel ({exc_original.resumo()}) e a pagina publica do "
-            f"indice tambem falhou ({_resumo(exc_pagina)}): o runner nao enxerga o dominio, "
-            f"causa nao determinada",
+            f"planilha de LPA indisponível ({exc_original.resumo()}) e a página pública do "
+            f"índice também falhou ({_resumo(exc_pagina)}): o runner não enxerga o domínio, "
+            f"causa não determinada",
             causa=exc_original.causa, http_status=exc_original.http_status) from exc_original
     links = planilhas_da_pagina(html)
     de_lpa = [u for u in links if _PISTA_DE_LPA.search(u)]
     outros = [u for u in de_lpa if u != SPDJI_EPS_XLSX]
     if outros:
-        log.warning("S&P DJI: arquivo de LPA no endereco antigo falhou; a pagina publica "
+        log.warning("S&P DJI: arquivo de LPA no endereço antigo falhou; a página pública "
                     "lista %s", outros[0])
         return get(outros[0])
     nomes = ", ".join(u.rsplit("/", 1)[-1] for u in links) or "nenhuma planilha"
     if SPDJI_EPS_XLSX in de_lpa:
         raise SourceUnavailable(
-            f"planilha de LPA listada na pagina do indice mas recusada "
+            f"planilha de LPA listada na página do índice mas recusada "
             f"({exc_original.resumo()}): bloqueio de acesso",
             causa=exc_original.causa, http_status=exc_original.http_status) from exc_original
     raise SourceUnavailable(
-        f"planilha de LPA AUSENTE da pagina publica do indice ({exc_original.resumo()} no "
-        f"arquivo; a pagina lista: {nomes}): provavel retirada, nao bloqueio",
+        f"planilha de LPA AUSENTE da página pública do índice ({exc_original.resumo()} no "
+        f"arquivo; a página lista: {nomes}): provável retirada, não bloqueio",
         causa=exc_original.causa, http_status=exc_original.http_status) from exc_original
 
 
@@ -158,9 +158,9 @@ def fetch_sp500_quarterly_eps() -> pd.DataFrame:
     if not raw[:4] in (b"PK\x03\x04", b"\xd0\xcf\x11\xe0"):
         amostra = raw[:160].decode("utf-8", "replace").replace("\n", " ")
         raise SourceUnavailable(
-            f"a S&P DJI respondeu {len(raw)} bytes que NAO sao planilha "
-            f"(assinatura {raw[:4]!r}); provavel bloqueio de borda devolvendo "
-            f"pagina de erro. Inicio do corpo: {amostra!r}")
+            f"a S&P DJI respondeu {len(raw)} bytes que NÃO são planilha "
+            f"(assinatura {raw[:4]!r}); provável bloqueio de borda devolvendo "
+            f"página de erro. Início do corpo: {amostra!r}")
     xls = pd.ExcelFile(io.BytesIO(raw))
     errors = []
     for sheet in xls.sheet_names:
@@ -170,12 +170,12 @@ def fetch_sp500_quarterly_eps() -> pd.DataFrame:
             today = pd.Timestamp.utcnow().tz_localize(None).normalize()
             parsed = parsed.loc[:today]
             if len(parsed) >= 40:
-                log.info("S&P DJI: aba '%s', %d trimestres ate %s",
+                log.info("S&P DJI: aba '%s', %d trimestres até %s",
                          sheet, len(parsed), parsed.index.max().date())
                 return parsed
         except Exception as exc:  # noqa: BLE001
             errors.append(f"{sheet}: {exc}")
     raise SourceUnavailable(
-        "nenhuma aba da planilha S&P DJI produziu serie trimestral utilizavel. "
+        "nenhuma aba da planilha S&P DJI produziu série trimestral utilizável. "
         + " | ".join(errors[:5])
     )
