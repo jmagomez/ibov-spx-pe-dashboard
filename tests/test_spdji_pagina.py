@@ -48,7 +48,7 @@ def test_pagina_sem_lpa_diz_ausente_e_poe_a_causa_no_inicio(monkeypatch):
     with pytest.raises(SourceUnavailable) as exc:
         spdji.fetch_sp500_quarterly_eps()
     msg = str(exc.value)
-    assert msg.startswith("planilha de LPA AUSENTE da pagina publica")
+    assert msg.startswith("planilha de LPA AUSENTE da página pública")
     assert "sp-500-buyback.xlsx" in msg and "retirada" in msg
     assert "AUSENTE" in msg[:150]  # o build corta o aviso em 150 caracteres
     assert exc.value.http_status == 403
@@ -60,7 +60,7 @@ def test_pagina_que_lista_o_arquivo_recusado_e_bloqueio(monkeypatch):
         SPDJI_EPS_XLSX: _ERRO_403, spdji.SPDJI_PAGINA_INDICE: html}))
     with pytest.raises(SourceUnavailable) as exc:
         spdji.fetch_sp500_quarterly_eps()
-    assert "listada na pagina" in str(exc.value) and "bloqueio" in str(exc.value)
+    assert "listada na página" in str(exc.value) and "bloqueio" in str(exc.value)
 
 
 def test_pagina_que_lista_endereco_novo_e_usada(monkeypatch):
@@ -90,5 +90,5 @@ def test_pagina_tambem_fora_do_ar_nao_afirma_causa(monkeypatch):
     with pytest.raises(SourceUnavailable) as exc:
         spdji.fetch_sp500_quarterly_eps()
     msg = str(exc.value)
-    assert "causa nao determinada" in msg
+    assert "causa não determinada" in msg
     assert "HTTPError 403" in msg  # o status da pagina vai no aviso, nao so a classe
