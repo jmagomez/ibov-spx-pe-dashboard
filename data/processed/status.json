@@ -1,10 +1,10 @@
 {
-  "gerado_em_utc": "2026-12-25T18:17:20+00:00",
+  "gerado_em_utc": "2026-12-26T14:06:35+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 17.0 anos (4271 pregoes); ultima barra do provedor 2026-12-24",
+      "detalhe": "provedor: yfinance; horizonte: 17.0 anos (4271 pregoes); ultima barra do provedor 2026-12-24; SEM barra de 2026-12-25 (feriado na praca ou atraso): FRED vai so ate 2026-12-23, yfinance 5d vai so ate 2026-12-24, ultimo negocio do Yahoo vai so ate 2026-12-24, stooq falhou (SourceUnavailable: layout inesperado do Stooq para ^spx: colunas=['<!DOCTYPE html><html><)",
       "obs": 4271,
       "inicio": "2010-01-04",
       "fim": "2026-12-24",
@@ -49,7 +49,7 @@
     {
       "nome": "precos_ibov",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 17.0 anos (4209 pregoes); ultima barra do provedor 2026-12-23; SEM barra de 2026-12-24 (feriado na praca ou atraso): B3 vai so ate 2026-12-23, yfinance 5d vai so ate 2026-12-23, ultimo negocio do Yahoo vai so ate 2026-12-23, stooq falhou (SourceUnavailable: layout inesperado do Stooq para ^bvp: colunas=['<!DOCTYPE html><html><)",
+      "detalhe": "provedor: yfinance; horizonte: 17.0 anos (4209 pregoes); ultima barra do provedor 2026-12-23; SEM barra de 2026-12-25 (feriado na praca ou atraso): B3 vai so ate 2026-12-23, yfinance 5d vai so ate 2026-12-23, ultimo negocio do Yahoo vai so ate 2026-12-23, stooq falhou (SourceUnavailable: layout inesperado do Stooq para ^bvp: colunas=['<!DOCTYPE html><html><)",
       "obs": 4209,
       "inicio": "2010-01-04",
       "fim": "2026-12-23",
@@ -111,8 +111,9 @@
     }
   ],
   "avisos": [
+    "precos_spx: SEM barra de 2026-12-25 (feriado na praca ou atraso): FRED vai so ate 2026-12-23, yfinance 5d vai so ate 2026-12-24, ultimo negocio do Yahoo vai so ate 2026-12-24, stooq falhou (SourceUnavailable: layout inesperado do Stooq para ^spx: colunas=['<!DOCTYPE html><html><)",
     "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA 12m interpolado do trimestral, dado até 2026-09-01): a fonte primária (S&P Dow Jones Indices) não respondeu -- spdji: planilha de LPA indisponivel (HTTPError 403) e a pagina publica do indice tambem falhou (HTTPError 403): o runner nao enxerga o dominio, causa nao det. O P/E publicado é o P/E desse LPA, não o da administradora do índice.",
-    "precos_ibov: SEM barra de 2026-12-24 (feriado na praca ou atraso): B3 vai so ate 2026-12-23, yfinance 5d vai so ate 2026-12-23, ultimo negocio do Yahoo vai so ate 2026-12-23, stooq falhou (SourceUnavailable: layout inesperado do Stooq para ^bvp: colunas=['<!DOCTYPE html><html><)",
+    "precos_ibov: SEM barra de 2026-12-25 (feriado na praca ou atraso): B3 vai so ate 2026-12-23, yfinance 5d vai so ate 2026-12-23, ultimo negocio do Yahoo vai so ate 2026-12-23, stooq falhou (SourceUnavailable: layout inesperado do Stooq para ^bvp: colunas=['<!DOCTYPE html><html><)",
     "6 CNPJ(s) apontam para mais de um codigo CVM e foram RECUSADOS em vez de desempatados por criterio arbitrario."
   ],
   "vigencias": [
