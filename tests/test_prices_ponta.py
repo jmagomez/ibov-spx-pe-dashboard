@@ -89,7 +89,7 @@ def test_a_fonte_oficial_vem_primeiro(monkeypatch, indice, nome):
 def test_a_nota_diz_por_que_cada_fonte_nao_completou(monkeypatch):
     _fontes(monkeypatch, _s(d18=101, d21=102), _s(d18=101, d21=110, d22=103))
     _, nota = prices.completar_ponta(BASE, "ibov", AGORA)
-    assert "B3 falhou" in nota and "yfinance 5d vai so ate 2026-12-21" in nota
+    assert "B3 falhou" in nota and "yfinance 5d vai só até 2026-12-21" in nota
     assert "stooq diverge" in nota
 
 
@@ -117,7 +117,7 @@ def test_ultimo_negocio_antes_do_stooq(monkeypatch):
     _fontes(monkeypatch, _s(d18=101, d21=102), AssertionError(),
             negocio=_s(d18=101, d21=102, d22=103))
     s, nota = prices.completar_ponta(BASE, "spx", AGORA)
-    assert s.iloc[-1] == 103 and "completado por ultimo negocio do Yahoo" in nota
+    assert s.iloc[-1] == 103 and "completado por último negócio do Yahoo" in nota
 
 
 class _Papel:
