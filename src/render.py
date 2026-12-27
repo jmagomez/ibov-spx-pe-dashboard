@@ -484,8 +484,12 @@ const CSS = getComputedStyle(document.documentElement);
 const c = n => CSS.getPropertyValue(n).trim();
 // Texto de status e de aviso cita o que a fonte respondeu, e a fonte pode
 // responder HTML (Stooq, 26/12/2026). Tudo que nao e nosso passa por aqui.
+// Datas dos textos do Python chegam em ISO (2026-12-24); o leitor ve 24/12/2026.
+// So vale para texto exibido: os dados dos graficos seguem em ISO.
+const dataBR = t => t.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, '$3/$2/$1')
+  .replace(/(\d{2}\/\d{2}\/\d{4})(?: -> |\.\.)(?=\d{2}\/)/g, '$1 a ');
 function esc(t){
-  return String(t === null || t === undefined ? '' : t).replace(/[&<>"']/g, function(ch){
+  return dataBR(String(t === null || t === undefined ? '' : t)).replace(/[&<>"']/g, function(ch){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
   });
 }
@@ -656,7 +660,7 @@ const PL = STATUS.pl_ibov || {};
 if (typeof PL.pl === 'number' && isFinite(PL.pl)){
   document.getElementById('pl-b3').innerHTML =
     'Pelo numerador da própria B3 (índice x redutor da carteira de ' + esc(PL.data_carteira||'?') +
-    '): <b>P/L ' + num(PL.pl, 2) + 'x</b> em ' + PL.data + ', com ' + num(PL.cobertura_pct, 1) +
+    '): <b>P/L ' + num(PL.pl, 2) + 'x</b> em ' + esc(PL.data) + ', com ' + num(PL.cobertura_pct, 1) +
     '% do peso coberto' +
     (typeof PL.checagem_numerador_pct === 'number'
       ? '; soma(quantidade x preço) pelos preços do yfinance difere ' +
