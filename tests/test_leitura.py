@@ -226,3 +226,21 @@ def test_grafico_termina_no_ultimo_pregao():
         pontos = render._serie(pd.DataFrame({"pe": range(n)}, index=idx), "pe")
         assert pontos[-1] == ["2026-12-24", float(n - 1)]
         assert len(pontos) == 4
+
+
+def test_texto_exibido_traz_data_brasileira():
+    """O diagnostico misturava "2010-01-04 -> 2026-12-24" com 24/12/2026 na mesma pagina."""
+    import shutil
+    import subprocess
+
+    from src import render
+    corpo = render.TEMPLATE
+    assert "return dataBR(" in corpo and "' + esc(PL.data) + '" in corpo
+    if not shutil.which("node"):
+        pytest.skip("node ausente")
+    trecho = corpo[corpo.index("const dataBR"):corpo.index("function esc(")]
+    js = trecho + ("for (const t of ['2010-01-04 -> 2026-12-24', 'ITR 2011-03-31..2026-09-30',"
+                   " 'em 2026-12-24 [x]', 'a -> b']) console.log(dataBR(t));")
+    saida = subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout
+    assert saida.splitlines() == ["04/01/2010 a 24/12/2026", "ITR 31/03/2011 a 30/09/2026",
+                                  "em 24/12/2026 [x]", "a -> b"]
