@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-12-26T18:24:50+00:00",
+  "gerado_em_utc": "2026-12-27T13:15:34+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
@@ -68,7 +68,7 @@
       "nome": "lucros_cvm",
       "ok": true,
       "detalhe": "DFP 2010-12-31..2026-06-30 | ITR 2011-03-31..2026-09-30",
-      "obs": 24395,
+      "obs": 24400,
       "inicio": "2010-12-31",
       "fim": "2026-09-30",
       "degradado": false
