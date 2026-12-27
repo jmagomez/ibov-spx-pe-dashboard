@@ -236,6 +236,10 @@ def test_texto_exibido_traz_data_brasileira():
     from src import render
     corpo = render.TEMPLATE
     assert "return dataBR(" in corpo and "' + esc(PL.data) + '" in corpo
+    # 27/12/2026: o periodo de cada estagio e a validade das fontes ficaram de fora da 1a versao.
+    for trecho in ("esc((e.inicio||'?')", "esc(v.ultima_observacao", "esc(v.vigente_ate", "mesBR(h.data_maximo)"):
+        assert trecho in corpo, trecho
+    assert ".slice(0,7)" not in corpo
     if not shutil.which("node"):
         pytest.skip("node ausente")
     trecho = corpo[corpo.index("const dataBR"):corpo.index("function esc(")]

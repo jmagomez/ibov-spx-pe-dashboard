@@ -235,3 +235,14 @@ def test_momento_da_execucao_e_legivel():
     """O e-mail dizia "execução de 2026-12-25T18:17:20+00:00"."""
     assert digest._momento("2026-12-25T18:17:20+00:00") == "25/12/2026 18:17 UTC"
     assert digest._momento("") == "-"
+
+
+def test_aviso_sai_com_data_brasileira_e_plural_certo():
+    from src.formato import contar, datas_br
+    assert datas_br("vai só até 2026-12-24, dado de 2026-09-01") == "vai só até 24/12/2026, dado de 01/09/2026"
+    assert (contar(1, "dia"), contar(10, "dia"), contar(6, "CNPJ aponta", "CNPJs apontam")) == (
+        "1 dia", "10 dias", "6 CNPJs apontam")
+    d = digest.coletar(_serie([24.0, 24.5]), pd.DataFrame(), {"avisos": ["SEM barra de 2026-12-25"]})
+    assert d["avisos"] == ["SEM barra de 25/12/2026"]
+    fonte = (pathlib.Path(digest.__file__).resolve().parents[1] / "src" / "build.py").read_text(encoding="utf-8")
+    assert "(s) " not in fonte

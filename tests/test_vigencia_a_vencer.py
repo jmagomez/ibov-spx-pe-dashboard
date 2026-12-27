@@ -35,7 +35,7 @@ class TestAvisoAntesDeVencer:
         assert len(status.avisos) == 1
         texto = status.avisos[0]
         assert "vence em" in texto
-        assert "10 dia(s)" in texto
+        assert "10 dias" in texto
         assert "VAZIO" in texto
         # Nao pode se confundir com o aviso de ja vencido.
         assert "venceu ha" not in texto
@@ -71,7 +71,7 @@ class TestAvisoAntesDeVencer:
         teto = (ultimo - pd.Timestamp("2026-06-01")).days + AVISO_VENCIMENTO_DIAS
         _registrar_vigencia(status, "eps_spx", serie, 0, teto, _pregoes("2026-12-18"))
         assert len(status.avisos) == 1
-        assert f"{AVISO_VENCIMENTO_DIAS} dia(s)" in status.avisos[0]
+        assert f"{AVISO_VENCIMENTO_DIAS} dias" in status.avisos[0]
 
 
 class TestAntecedenciaRelativaAoTeto:
@@ -99,7 +99,7 @@ class TestAntecedenciaRelativaAoTeto:
         _registrar_vigencia(status, "ust10", serie, 0, 10, _pregoes("2026-12-18"))
         assert len(status.avisos) == 1
         assert "vence em 2026-12-21" in status.avisos[0]
-        assert "3 dia(s)" in status.avisos[0]
+        assert "3 dias" in status.avisos[0]
 
     def test_antecedencia_nunca_passa_de_um_terco_do_teto(self):
         assert _antecedencia_do_aviso(10) == 3
