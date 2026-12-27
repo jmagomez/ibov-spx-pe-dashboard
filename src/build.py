@@ -31,7 +31,7 @@ from .config import (MAX_STALE_DAYS_CAPE, MAX_STALE_DAYS_EPS_MENSAL,
                      REPORTING_LAG_DAYS_INDEX, REPORTING_LAG_DAYS_PIT,
                      REPORTING_LAG_DAYS_PIT_DEZEMBRO, SHILLER_PAGINA,
                      STAT_WINDOW, ITR_INICIO)
-from .formato import br
+from .formato import br, contar
 from .sources import ativos, b3, cvm, juros, prices, shiller, spdji
 
 logging.basicConfig(level=logging.INFO,
@@ -141,7 +141,7 @@ def _registrar_vigencia(status: Status, fonte: str, step: pd.Series, lag: int,
         faltam = int((venc - ultimo_pregao).days)
         status.avisos.append(
             f"{fonte}: a última observação ({pd.Series(step).dropna().index.max().date()}) "
-            f"vence em {pd.Timestamp(venc).date()}, daqui a {faltam} dia(s). Se a fonte não "
+            f"vence em {pd.Timestamp(venc).date()}, daqui a {contar(faltam, 'dia')}. Se a fonte não "
             f"publicar até lá, o trecho final da série fica VAZIO -- e tudo que depende dela "
             f"sai do painel junto.")
 
@@ -503,7 +503,7 @@ def build_ibov(status: Status):
         status.dfp_ausentes = ausentes
         if ausentes:
             status.avisos.append(
-                f"Exercicio(s) {', '.join(map(str, ausentes))} sem DFP no portal da CVM "
+                f"{'Exercício' if len(ausentes) == 1 else 'Exercícios'} {', '.join(map(str, ausentes))} sem DFP no portal da CVM "
                 f"(HTTP 404 -- o arquivo não existe, não é falha de rede). Enquanto não "
                 f"for publicado, o trecho correspondente da série do Ibovespa se apoia "
                 f"no ITR, disponível desde {ITR_INICIO} em frequência trimestral.")
@@ -565,7 +565,7 @@ def build_ibov(status: Status):
                           f"{str(exc)[:200]}")
             status.avisos.append(
                 f"Cadastro de listadas da B3 indisponível: a conciliação usou a última "
-                f"coleta real, de {meta_cache.get('idade_dias', '?')} dia(s) atrás. Um "
+                f"coleta real, de {meta_cache.get('idade_dias', '?')} dias atrás. Um "
                 f"ticker que tenha entrado no índice depois disso não será reconhecido "
                 f"-- e a cobertura por peso, abaixo, mostra o efeito.")
             log.warning("cadastro_b3 servido de cache: %s", st.detalhe[:200])
@@ -596,14 +596,14 @@ def build_ibov(status: Status):
                       f"{rel['por_nome']} via razão social")
         if rel["trocas_de_cnpj"]:
             status.avisos.append(
-                f"{len(rel['trocas_de_cnpj'])} companhia(s) trocaram de CNPJ no período. "
+                f"{contar(len(rel['trocas_de_cnpj']), 'companhia trocou', 'companhias trocaram')} de CNPJ no período. "
                 f"Os números antigos continuam resolvendo para o mesmo código CVM, de "
                 f"modo que o lucro anterior à troca NÃO se perde. Detalhe em "
                 f"status.json, campo conciliacao.trocas_de_cnpj.")
         if rel["cnpj_ambiguo"]:
             status.avisos.append(
-                f"{len(rel['cnpj_ambiguo'])} CNPJ(s) apontam para mais de um código CVM "
-                f"e foram RECUSADOS em vez de desempatados por critério arbitrário.")
+                f"{contar(len(rel['cnpj_ambiguo']), 'CNPJ aponta', 'CNPJs apontam')} para mais de um código CVM. "
+                f"A conciliação os recusou, em vez de desempatar por critério arbitrário.")
     except Exception as exc:  # noqa: BLE001
         st.detalhe = str(exc)
         cobertura = 0.0
