@@ -35,6 +35,7 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from src.formato import datas_br  # noqa: E402
 from src.safra import EM_PONTOS, insumo_do_cartao, safras  # noqa: E402
 
 PROCESSED = ROOT / "data" / "processed"
@@ -154,7 +155,7 @@ def coletar(spx: pd.DataFrame, ibov: pd.DataFrame, status: dict) -> dict:
         "insumos": {k: v for k, v in insumos.items() if v},
         "estagios": estagios,
         "vencidas": vencidas,
-        "avisos": list(status.get("avisos", [])),
+        "avisos": [datas_br(a) for a in status.get("avisos", [])],
         "gerado_em_utc": status.get("gerado_em_utc", ""),
         "historico": dict(status.get("historico_longo", {}) or {}),
     }
@@ -321,7 +322,7 @@ def historia_longa_linhas(d: dict) -> list[str]:
         x = h["cape"]
         L.append(f"CAPE {_num(x['atual'])} no percentil {_num(x['percentil'], 0)} desde "
                  f"{x['inicio'][:4]} (mediana {_num(x['mediana'], 1)}; máximo "
-                 f"{_num(x['maximo'], 1)} em {x['data_maximo'][:7]})")
+                 f"{_num(x['maximo'], 1)} em {x['data_maximo'][5:7]}/{x['data_maximo'][:4]})")
     if not L:
         return []
     return ["HISTÓRIA LONGA (planilha de Shiller)"] + [f"  {x}" for x in L]
