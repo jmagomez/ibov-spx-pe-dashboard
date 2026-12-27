@@ -488,6 +488,7 @@ const c = n => CSS.getPropertyValue(n).trim();
 // So vale para texto exibido: os dados dos graficos seguem em ISO.
 const dataBR = t => t.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, '$3/$2/$1')
   .replace(/(\d{2}\/\d{2}\/\d{4})(?: -> |\.\.)(?=\d{2}\/)/g, '$1 a ');
+const mesBR = t => t.slice(5,7) + '/' + t.slice(0,4);
 function esc(t){
   return dataBR(String(t === null || t === undefined ? '' : t)).replace(/[&<>"']/g, function(ch){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
@@ -693,7 +694,7 @@ const tb = document.querySelector('#t-status tbody');
     '<td><span class="pill '+(!e.ok?'fail':(e.degradado?'warn':'ok'))+'">'+
       (!e.ok?'falhou':(e.degradado?'degradado':'ok'))+'</span></td>' +
     '<td class="num">'+(e.obs||0)+'</td>' +
-    '<td>'+((e.inicio||e.fim) ? (e.inicio||'?')+' -> '+(e.fim||'?') : '-')+'</td>' +
+    '<td>'+((e.inicio||e.fim) ? esc((e.inicio||'?')+' -> '+(e.fim||'?')) : '-')+'</td>' +
     '<td style="font-size:12px;color:var(--gray)">'+esc(e.detalhe)+'</td>';
   tb.appendChild(tr);
 });
@@ -711,8 +712,8 @@ if (linhasHL.length){
       '<td class="num"><b>'+num(h.percentil, 1)+'</b></td>' +
       '<td class="num">'+num(h.mediana, 2)+'</td>' +
       '<td class="num">'+num(h.p10, 1)+' a '+num(h.p90, 1)+'</td>' +
-      '<td class="num">'+num(h.maximo, 2)+' ('+h.data_maximo.slice(0,7)+')</td>' +
-      '<td style="font-size:12px;color:var(--gray)">'+h.inicio.slice(0,7)+' a '+h.fim.slice(0,7)+
+      '<td class="num">'+num(h.maximo, 2)+' ('+mesBR(h.data_maximo)+')</td>' +
+      '<td style="font-size:12px;color:var(--gray)">'+mesBR(h.inicio)+' a '+mesBR(h.fim)+
         ', '+h.n+' obs.; '+h.acima_do_atual+' acima do atual</td>';
     th.appendChild(tr);
   });
@@ -728,8 +729,8 @@ if (vigs.length){
     const tr = document.createElement('tr');
     tr.innerHTML =
       '<td><code>'+v.fonte+'</code></td>' +
-      '<td>'+(v.ultima_observacao||'-')+'</td>' +
-      '<td>'+(v.vigente_ate||'-')+'</td>' +
+      '<td>'+esc(v.ultima_observacao||'-')+'</td>' +
+      '<td>'+esc(v.vigente_ate||'-')+'</td>' +
       '<td class="num">'+(v.defasagem_dias!=null ? v.defasagem_dias : '-')+'</td>' +
       '<td><span class="pill '+(v.vencida?'fail':'ok')+'">' +
         (v.vencida?'vencida':'vigente')+'</span></td>';
