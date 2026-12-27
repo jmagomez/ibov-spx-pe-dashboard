@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-12-27T13:15:34+00:00",
+  "gerado_em_utc": "2026-12-27T16:10:01+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
@@ -114,7 +114,7 @@
     "precos_spx: SEM barra de 2026-12-25 (feriado na praça ou atraso): FRED vai só até 2026-12-23, yfinance 5d vai só até 2026-12-24, último negócio do Yahoo vai só até 2026-12-24, stooq falhou (SourceUnavailable: Stooq respondeu página HTML, não CSV)",
     "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA 12m interpolado do trimestral, dado até 2026-09-01): a fonte primária (S&P Dow Jones Indices) não respondeu -- spdji: planilha de LPA indisponível (HTTPError 403) e a página pública do índice também falhou (HTTPError 403): o runner não enxerga o domínio, causa não det. O P/E publicado é o P/E desse LPA, não o da administradora do índice.",
     "precos_ibov: SEM barra de 2026-12-25 (feriado na praça ou atraso): B3 vai só até 2026-12-23, yfinance 5d vai só até 2026-12-23, último negócio do Yahoo vai só até 2026-12-23, stooq falhou (SourceUnavailable: Stooq respondeu página HTML, não CSV)",
-    "6 CNPJ(s) apontam para mais de um código CVM e foram RECUSADOS em vez de desempatados por critério arbitrário."
+    "6 CNPJs apontam para mais de um código CVM. A conciliação os recusou, em vez de desempatar por critério arbitrário."
   ],
   "vigencias": [
     {
