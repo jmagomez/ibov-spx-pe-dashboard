@@ -1,10 +1,10 @@
 {
-  "gerado_em_utc": "2026-12-27T16:10:01+00:00",
+  "gerado_em_utc": "2026-12-28T15:01:24+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 17,0 anos (4271 pregões); última barra do provedor 2026-12-24; SEM barra de 2026-12-25 (feriado na praça ou atraso): FRED vai só até 2026-12-23, yfinance 5d vai só até 2026-12-24, último negócio do Yahoo vai só até 2026-12-24, stooq falhou (SourceUnavailable: Stooq respondeu página HTML, não CSV)",
+      "detalhe": "provedor: yfinance; horizonte: 17,0 anos (4271 pregões); última barra do provedor 2026-12-28 (descartada por não consolidada); SEM barra de 2026-12-25 (feriado na praça ou atraso): FRED vai só até 2026-12-23, yfinance 5d vai só até 2026-12-24, último negócio do Yahoo vai só até 2026-12-24, stooq falhou (SourceUnavailable: Stooq respondeu página HTML, não CSV)",
       "obs": 4271,
       "inicio": "2010-01-04",
       "fim": "2026-12-24",
@@ -49,7 +49,7 @@
     {
       "nome": "precos_ibov",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 17,0 anos (4209 pregões); última barra do provedor 2026-12-23; SEM barra de 2026-12-25 (feriado na praça ou atraso): B3 vai só até 2026-12-23, yfinance 5d vai só até 2026-12-23, último negócio do Yahoo vai só até 2026-12-23, stooq falhou (SourceUnavailable: Stooq respondeu página HTML, não CSV)",
+      "detalhe": "provedor: yfinance; horizonte: 17,0 anos (4209 pregões); última barra do provedor 2026-12-28 (descartada por não consolidada); SEM barra de 2026-12-25 (feriado na praça ou atraso): B3 vai só até 2026-12-23, yfinance 5d vai só até 2026-12-23, último negócio do Yahoo vai só até 2026-12-23, stooq falhou (SourceUnavailable: Stooq respondeu página HTML, não CSV)",
       "obs": 4209,
       "inicio": "2010-01-04",
       "fim": "2026-12-23",
@@ -103,7 +103,7 @@
     {
       "nome": "pl_ibov_nivel",
       "ok": true,
-      "detalhe": "P/L 12m 9,47x em 2026-12-23 (índice x redutor; cobertura 98,5% do peso); série por papel 2011-04-04..2026-12-23, último 9,47x; numerador por papel x B3: -0,00%",
+      "detalhe": "P/L 12m 9,47x em 2026-12-23 (índice x redutor; cobertura 98,5% do peso); série por papel 2011-04-04..2026-12-23, último 9,47x; numerador por papel x B3: 0,00%",
       "obs": 3723,
       "inicio": "",
       "fim": "",
