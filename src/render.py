@@ -496,7 +496,10 @@ function esc(t){
 }
 // Pagina em portugues: 24,76 e nao 24.76. toFixed() ignora a localidade.
 const num = (v, casas) => Number(v).toLocaleString('pt-BR',
-  {minimumFractionDigits: casas, maximumFractionDigits: casas});
+  {minimumFractionDigits: casas, maximumFractionDigits: casas})
+  // O que arredonda a zero sai sem sinal: "-0,00%" anuncia uma queda e a desmente.
+  .replace(/^-(?=[0.,]+$)/, '');
+const comSinal = (v, casas) => (v > 0 && /[1-9]/.test(num(v, casas)) ? '+' : '') + num(v, casas);
 
 function pts(arr){ return arr.map(([d,v]) => ({x:d, y:v})); }
 
@@ -590,12 +593,12 @@ function insumoHtml(v){
 }
 function deltaHtml(v){
   if (v.delta === null || v.delta === undefined) return '';
-  const cls = v.delta > 0 ? 'up' : (v.delta < 0 ? 'down' : 'flat');
-  const sinal = v.delta > 0 ? '+' : '';
+  const mudou = /[1-9]/.test(num(v.delta, 2));
+  const cls = !mudou ? 'flat' : (v.delta > 0 ? 'up' : 'down');
   // Taxa, spread e percentil variam em pontos; ver EM_PONTOS em src/safra.py.
   const pct = v.em_pontos ? ' pp' : (v.delta_pct === null || v.delta_pct === undefined)
-      ? '' : ' ('+sinal+num(v.delta_pct, 2)+'%)';
-  return '<span class="delta '+cls+'">'+sinal+num(v.delta, 2)+pct+'</span>';
+      ? '' : ' ('+comSinal(v.delta_pct, 2)+'%)';
+  return '<span class="delta '+cls+'">'+comSinal(v.delta, 2)+pct+'</span>';
 }
 
 document.getElementById('cards').innerHTML = defs.map(function(d){

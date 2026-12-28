@@ -9,8 +9,13 @@ import re
 
 
 def br(valor: float, casas: int = 1, sinal: bool = False) -> str:
-    """1234.5 -> "1.234,5". `sinal=True` escreve o "+" dos positivos."""
+    """1234.5 -> "1.234,5". `sinal=True` escreve o "+" dos positivos.
+
+    O que arredonda a zero sai sem sinal: "-0,00%" anuncia uma queda e a desmente.
+    """
     txt = f"{valor:{'+' if sinal else ''},.{casas}f}"
+    if not re.search(r"[1-9a-z]", txt):
+        txt = txt.lstrip("+-")
     return txt.translate(str.maketrans(",.", ".,"))
 
 
