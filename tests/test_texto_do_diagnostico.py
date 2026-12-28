@@ -52,10 +52,23 @@ def test_aviso_no_email_sai_escapado():
 
 @pytest.mark.parametrize("valor, casas, sinal, esperado", [
     (85.7, 1, False, "85,7"), (1234.5, 1, False, "1.234,5"),
-    (-0.004, 2, True, "-0,00"), (0.31, 2, True, "+0,31"),
+    (-0.004, 2, True, "0,00"), (0.004, 2, True, "0,00"), (-0.04, 1, False, "0,0"),
+    (-0.006, 2, True, "-0,01"), (0.31, 2, True, "+0,31"), (-1.2, 1, True, "-1,2"),
 ])
 def test_br(valor, casas, sinal, esperado):
     assert br(valor, casas, sinal) == esperado
+
+
+@pytest.mark.parametrize("delta, pct, esperado", [
+    (-0.001, -0.002, "0,00 (0,00%)"), (0.001, 0.02, "0,00 (+0,02%)"), (-0.35, -1.4, "-0,35 (-1,40%)"),
+])
+def test_delta_do_email_que_arredonda_a_zero_sai_sem_sinal(delta, pct, esperado):
+    assert digest._linha_delta({"delta": delta, "delta_pct": pct}) == esperado
+
+
+def test_pagina_tambem_tira_o_sinal_do_zero():
+    assert "replace(/^-(?=[0.,]+$)/, '')" in render.TEMPLATE
+    assert "comSinal(v.delta, 2)" in render.TEMPLATE
 
 
 SEM_ACENTO = re.compile(

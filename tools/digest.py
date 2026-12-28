@@ -35,7 +35,7 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.formato import datas_br  # noqa: E402
+from src.formato import br, datas_br  # noqa: E402
 from src.safra import EM_PONTOS, insumo_do_cartao, safras  # noqa: E402
 
 PROCESSED = ROOT / "data" / "processed"
@@ -278,12 +278,12 @@ def _num(v: float, casas: int = 2) -> str:
 def _linha_delta(m: dict) -> str:
     if m["delta"] is None:
         return "-"
-    sinal = "+" if m["delta"] > 0 else ""
+    delta = br(m["delta"], 2, sinal=True)
     if m.get("em_pontos"):
-        return f"{sinal}{_num(m['delta'])} pp"
+        return f"{delta} pp"
     if m["delta_pct"] is None:
-        return f"{sinal}{_num(m['delta'])}"
-    return f"{sinal}{_num(m['delta'])} ({sinal}{_num(m['delta_pct'])}%)"
+        return delta
+    return f"{delta} ({br(m['delta_pct'], 2, sinal=True)}%)"
 
 
 def assunto(d: dict, muds: list[str]) -> str:
