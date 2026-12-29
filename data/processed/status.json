@@ -1,20 +1,20 @@
 {
-  "gerado_em_utc": "2026-12-28T15:01:24+00:00",
+  "gerado_em_utc": "2026-12-29T12:59:32+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 17,0 anos (4271 pregões); última barra do provedor 2026-12-28 (descartada por não consolidada); SEM barra de 2026-12-25 (feriado na praça ou atraso): FRED vai só até 2026-12-23, yfinance 5d vai só até 2026-12-24, último negócio do Yahoo vai só até 2026-12-24, stooq falhou (SourceUnavailable: Stooq respondeu página HTML, não CSV)",
-      "obs": 4271,
+      "detalhe": "provedor: yfinance; horizonte: 17,0 anos (4272 pregões); última barra do provedor 2026-12-28",
+      "obs": 4272,
       "inicio": "2010-01-04",
-      "fim": "2026-12-24",
+      "fim": "2026-12-28",
       "degradado": false
     },
     {
       "nome": "eps_spx",
       "ok": true,
       "detalhe": "fonte SUBSTITUTA: planilha Shiller (coluna E, LPA 12m mensal, interpolado do trimestral) -- a primária, S&P DJI, não respondeu; espelho: ...e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls?ver=1796408277969; dado até 2026-09-01 | spdji: planilha de LPA indisponível (HTTPError 403) e a página pública do índice também falhou (HTTPError 403): o runner não enxerga o domínio, causa não det",
-      "obs": 4271,
+      "obs": 4272,
       "inicio": "",
       "fim": "",
       "degradado": true
@@ -31,10 +31,10 @@
     {
       "nome": "juros_fred",
       "ok": true,
-      "detalhe": "ust10 5,04% em 2026-12-24 [fonte: Tesouro dos EUA (home.treasury.gov)] | tips10 2,87% em 2026-12-24 [fonte: Tesouro dos EUA (home.treasury.gov)]",
-      "obs": 4247,
+      "detalhe": "ust10 5,04% em 2026-12-28 [fonte: Tesouro dos EUA (home.treasury.gov)] | tips10 2,87% em 2026-12-28 [fonte: Tesouro dos EUA (home.treasury.gov)]",
+      "obs": 4248,
       "inicio": "2010-01-04",
-      "fim": "2026-12-24",
+      "fim": "2026-12-28",
       "degradado": false
     },
     {
@@ -49,10 +49,10 @@
     {
       "nome": "precos_ibov",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 17,0 anos (4209 pregões); última barra do provedor 2026-12-28 (descartada por não consolidada); SEM barra de 2026-12-25 (feriado na praça ou atraso): B3 vai só até 2026-12-23, yfinance 5d vai só até 2026-12-23, último negócio do Yahoo vai só até 2026-12-23, stooq falhou (SourceUnavailable: Stooq respondeu página HTML, não CSV)",
-      "obs": 4209,
+      "detalhe": "provedor: yfinance; horizonte: 17,0 anos (4210 pregões); última barra do provedor 2026-12-28",
+      "obs": 4210,
       "inicio": "2010-01-04",
-      "fim": "2026-12-23",
+      "fim": "2026-12-28",
       "degradado": false
     },
     {
@@ -77,7 +77,7 @@
       "nome": "cadastro_b3",
       "ok": true,
       "detalhe": "ponte código de negociação -> CNPJ",
-      "obs": 3586,
+      "obs": 3587,
       "inicio": "",
       "fim": "",
       "degradado": false
@@ -95,7 +95,7 @@
       "nome": "pe_ibov",
       "ok": true,
       "detalhe": "cobertura da carteira 100,0%; 4072 linhas de lucro de 74 companhias; exigido >= 80% do PESO em cada data (coberto: min 85,7%, mediana 96,0%); indicador normalizado (base 100), NÃO é P/E em nível -- ver METODOLOGIA.md seção 4",
-      "obs": 3900,
+      "obs": 3901,
       "inicio": "",
       "fim": "",
       "degradado": false
@@ -103,17 +103,15 @@
     {
       "nome": "pl_ibov_nivel",
       "ok": true,
-      "detalhe": "P/L 12m 9,47x em 2026-12-23 (índice x redutor; cobertura 98,5% do peso); série por papel 2011-04-04..2026-12-23, último 9,47x; numerador por papel x B3: 0,00%",
-      "obs": 3723,
+      "detalhe": "P/L 12m 9,46x em 2026-12-28 (índice x redutor; cobertura 98,5% do peso); série por papel 2011-04-04..2026-12-28, último 9,47x; numerador por papel x B3: +0,13%",
+      "obs": 3724,
       "inicio": "",
       "fim": "",
       "degradado": false
     }
   ],
   "avisos": [
-    "precos_spx: SEM barra de 2026-12-25 (feriado na praça ou atraso): FRED vai só até 2026-12-23, yfinance 5d vai só até 2026-12-24, último negócio do Yahoo vai só até 2026-12-24, stooq falhou (SourceUnavailable: Stooq respondeu página HTML, não CSV)",
     "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA 12m interpolado do trimestral, dado até 2026-09-01): a fonte primária (S&P Dow Jones Indices) não respondeu -- spdji: planilha de LPA indisponível (HTTPError 403) e a página pública do índice também falhou (HTTPError 403): o runner não enxerga o domínio, causa não det. O P/E publicado é o P/E desse LPA, não o da administradora do índice.",
-    "precos_ibov: SEM barra de 2026-12-25 (feriado na praça ou atraso): B3 vai só até 2026-12-23, yfinance 5d vai só até 2026-12-23, último negócio do Yahoo vai só até 2026-12-23, stooq falhou (SourceUnavailable: Stooq respondeu página HTML, não CSV)",
     "6 CNPJs apontam para mais de um código CVM. A conciliação os recusou, em vez de desempatar por critério arbitrário."
   ],
   "vigencias": [
@@ -121,27 +119,27 @@
       "fonte": "eps_spx",
       "ultima_observacao": "2026-09-01",
       "vigente_ate": "2027-03-30",
-      "defasagem_dias": 114,
+      "defasagem_dias": 118,
       "vencida": false
     },
     {
       "fonte": "cape_shiller",
       "ultima_observacao": "2026-12-01",
       "vigente_ate": "2027-03-31",
-      "defasagem_dias": 23,
+      "defasagem_dias": 27,
       "vencida": false
     },
     {
       "fonte": "ust10",
-      "ultima_observacao": "2026-12-24",
-      "vigente_ate": "2027-01-03",
+      "ultima_observacao": "2026-12-28",
+      "vigente_ate": "2027-01-07",
       "defasagem_dias": 0,
       "vencida": false
     },
     {
       "fonte": "tips10",
-      "ultima_observacao": "2026-12-24",
-      "vigente_ate": "2027-01-03",
+      "ultima_observacao": "2026-12-28",
+      "vigente_ate": "2027-01-07",
       "defasagem_dias": 0,
       "vencida": false
     }
@@ -202,7 +200,7 @@
   "dfp_ausentes": [],
   "historico_longo": {
     "pe": {
-      "atual": 25.15,
+      "atual": 25.1,
       "percentil": 92.2,
       "mediana": 15.08,
       "media": 16.24,
@@ -214,7 +212,7 @@
       "fim": "2026-09-01",
       "n": 1869,
       "acima_do_atual": 145,
-      "data_atual": "2026-12-24"
+      "data_atual": "2026-12-28"
     },
     "cape": {
       "atual": 38.33,
@@ -229,7 +227,7 @@
       "fim": "2026-12-01",
       "n": 1752,
       "acima_do_atual": 38,
-      "data_atual": "2026-12-24"
+      "data_atual": "2026-12-28"
     },
     "premio_cape": {
       "atual": -0.26,
@@ -241,27 +239,27 @@
       "maximo": 5.64,
       "data_maximo": "2012-11-08",
       "inicio": "2010-01-04",
-      "fim": "2026-12-24",
-      "n": 4271,
+      "fim": "2026-12-28",
+      "n": 4272,
       "acima_do_atual": 4238,
-      "data_atual": "2026-12-24"
+      "data_atual": "2026-12-28"
     }
   },
   "pl_ibov": {
-    "pl": 9.4687,
-    "valor_carteira": 2312041406521.935,
-    "valor_coberto": 2277568869150.693,
+    "pl": 9.4568,
+    "valor_carteira": 2309186991031.113,
+    "valor_coberto": 2274710829255.018,
     "lucro_coberto": 240535882340.8816,
-    "cobertura_pct": 98.509,
-    "data": "2026-12-23",
-    "data_carteira": "2026-12-28",
-    "indice": 166987.0,
-    "redutor": 13845637.12457817,
+    "cobertura_pct": 98.507,
+    "data": "2026-12-28",
+    "data_carteira": "2026-12-29",
+    "indice": 166997.0,
+    "redutor": 13827715.41423566,
     "serie_inicio": "2011-04-04",
-    "serie_fim": "2026-12-23",
+    "serie_fim": "2026-12-28",
     "serie_ultimo": 9.469,
     "papeis_sem_preco": [],
-    "checagem_numerador_pct": -0.0,
+    "checagem_numerador_pct": 0.13,
     "excluidas": [],
     "peso_excluido_pct": 0.0
   },
