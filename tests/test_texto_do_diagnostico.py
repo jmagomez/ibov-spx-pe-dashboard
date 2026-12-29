@@ -15,7 +15,7 @@ import re
 import pytest
 
 from src import render
-from src.formato import br
+from src.formato import aviso_br, br, encurtar
 from src.sources import prices
 from src.sources.http import SourceUnavailable
 from tools import digest
@@ -76,6 +76,25 @@ def test_pagina_usa_travessao_e_nao_dois_hifens():
     visivel = corpo[corpo.index('<div class="wrap">'):corpo.index("const CARTOES")]
     assert not re.search(r"\s--[\s,]", visivel)
     assert "replace(/(\\s)--(?=[\\s,])/g, '$1—')" in corpo, "o texto do status tambem"
+
+
+def test_separador_e_travessao_e_subtracao_e_sinal_de_menos():
+    """"S&P 500 - CAPE" separava e "1/CAPE - juro real" subtraia, com o mesmo sinal."""
+    corpo = render.TEMPLATE
+    visivel = corpo[corpo.index("<h1>"):corpo.index("const CARTOES")]
+    assert " - " not in visivel
+    assert "1/CAPE − juro real" in corpo and "1/CAPE - " not in corpo
+    assert "S&P 500 — CAPE" in corpo and "S&P 500 - " not in corpo
+
+
+def test_corte_de_mensagem_respeita_a_palavra():
+    msg = "o runner não enxerga o domínio, causa não determinada"
+    assert encurtar(msg, 200) == msg
+    assert encurtar(msg, 45) == "o runner não enxerga o domínio, causa não…"
+
+
+def test_aviso_do_email_sem_dois_hifens_nem_data_iso():
+    assert aviso_br("não respondeu -- spdji, dado até 2026-09-01") == "não respondeu — spdji, dado até 01/09/2026"
 
 
 SEM_ACENTO = re.compile(

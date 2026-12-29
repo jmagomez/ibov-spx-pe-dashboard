@@ -35,7 +35,7 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.formato import br, datas_br  # noqa: E402
+from src.formato import aviso_br, br  # noqa: E402
 from src.safra import EM_PONTOS, insumo_do_cartao, safras  # noqa: E402
 
 PROCESSED = ROOT / "data" / "processed"
@@ -122,21 +122,21 @@ def _normalizar_estado(v) -> str:
 def coletar(spx: pd.DataFrame, ibov: pd.DataFrame, status: dict) -> dict:
     referencia = max([d.index.max() for d in (spx, ibov) if not d.empty], default=None)
     metricas = {
-        "spx_pe": ("S&P 500 - P/E trailing 12m", "", ultimo(spx, "pe", referencia)),
-        "spx_cape": ("S&P 500 - CAPE", "", ultimo(spx, "cape", referencia)),
-        "spx_ey": ("S&P 500 - earnings yield", "%", ultimo(spx, "earnings_yield", referencia)),
-        "spx_pct": ("S&P 500 - percentil do P/E (10a)", "", ultimo(spx, "pe_pct", referencia)),
-        "ibov_pl": ("Ibovespa - P/L 12m da carteira atual", "x",
+        "spx_pe": ("S&P 500 — P/E trailing 12m", "", ultimo(spx, "pe", referencia)),
+        "spx_cape": ("S&P 500 — CAPE", "", ultimo(spx, "cape", referencia)),
+        "spx_ey": ("S&P 500 — earnings yield", "%", ultimo(spx, "earnings_yield", referencia)),
+        "spx_pct": ("S&P 500 — percentil do P/E (10a)", "", ultimo(spx, "pe_pct", referencia)),
+        "ibov_pl": ("Ibovespa — P/L 12m da carteira atual", "x",
                     ultimo(ibov, "pl_nivel", referencia)),
-        "ibov_pl_pct": ("Ibovespa - percentil do P/L (10a)", "",
+        "ibov_pl_pct": ("Ibovespa — percentil do P/L (10a)", "",
                         ultimo(ibov, "pl_nivel_pct", referencia)),
-        "ibov_val": ("Ibovespa - índice de valuation (base 100, série anterior)", "",
+        "ibov_val": ("Ibovespa — índice de valuation (base 100, série anterior)", "",
                      ultimo(ibov, "valuation_idx", referencia)),
-        "spx_eps_yoy": ("S&P 500 - LPA 12m, variação a/a", "%",
+        "spx_eps_yoy": ("S&P 500 — LPA 12m, variação a/a", "%",
                         ultimo(spx, "eps_yoy_pct", referencia)),
-        "spx_ey_real": ("S&P 500 - earnings yield menos juro real 10a", " pp",
+        "spx_ey_real": ("S&P 500 — earnings yield menos juro real 10a", " pp",
                         ultimo(spx, "ey_menos_real", referencia)),
-        "spx_cape_real": ("S&P 500 - 1/CAPE menos juro real 10a", " pp",
+        "spx_cape_real": ("S&P 500 — 1/CAPE menos juro real 10a", " pp",
                           ultimo(spx, "cape_yield_menos_real", referencia)),
     }
     for chave, (_, _, m) in metricas.items():
@@ -155,7 +155,7 @@ def coletar(spx: pd.DataFrame, ibov: pd.DataFrame, status: dict) -> dict:
         "insumos": {k: v for k, v in insumos.items() if v},
         "estagios": estagios,
         "vencidas": vencidas,
-        "avisos": [datas_br(a) for a in status.get("avisos", [])],
+        "avisos": [aviso_br(a) for a in status.get("avisos", [])],
         "gerado_em_utc": status.get("gerado_em_utc", ""),
         "historico": dict(status.get("historico_longo", {}) or {}),
     }
