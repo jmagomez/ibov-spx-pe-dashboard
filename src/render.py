@@ -288,8 +288,8 @@ code{background:var(--tint);padding:1px 5px;border-radius:3px;font-size:12.5px}
 <div class="alert">
   <b>Leia antes de usar.</b> As duas séries não são diretamente comparáveis em nível.
   O S&amp;P 500 tem P/E em nível verdadeiro, calculado com o LPA contábil (GAAP, "as reported") do
-  índice: o da S&amp;P Dow Jones Indices quando ela responde, e o da planilha de Shiller -- mesma
-  linhagem -- quando não; o painel de diagnóstico diz qual foi usado. O Ibovespa não tem série
+  índice: o da S&amp;P Dow Jones Indices quando ela responde, e o da planilha de Shiller — mesma
+  linhagem — quando não; o painel de diagnóstico diz qual foi usado. O Ibovespa não tem série
   pública de LPA do índice: o P/L dele é calculado aqui, com a <i>carteira vigente</i> da B3
   (quantidade teórica de cada papel) e o lucro de 12 meses de cada companhia na CVM. O valor de hoje é
   o P/L da carteira de hoje; o histórico é o P/L que <i>esta</i> carteira teria tido, e não o do índice
@@ -299,10 +299,10 @@ code{background:var(--tint);padding:1px 5px;border-radius:3px;font-size:12.5px}
 </div>
 
 <h2>Situação atual</h2>
-<p class="sub">A data em cinza, sob cada número, é a do último ponto da série -- na prática, a do
+<p class="sub">A data em cinza, sob cada número, é a do último ponto da série — na prática, a do
   <i>preço</i>. A linha de baixo diz de quando é o <i>insumo</i> que está no denominador: o LPA de
   12 meses, o lucro médio de 10 anos do CAPE ou o lucro da CVM. As duas datas raramente coincidem,
-  e essa distância não é defeito -- lucro é trimestral e chega com atraso regulatório. O que seria
+  e essa distância não é defeito — lucro é trimestral e chega com atraso regulatório. O que seria
   defeito é não dizer. Quando o insumo passa do teto de validade da fonte, o cartão é marcado; até
   lá, a leitura é de quem lê.</p>
 <div class="cards" id="cards"></div>
@@ -315,8 +315,8 @@ code{background:var(--tint);padding:1px 5px;border-radius:3px;font-size:12.5px}
      era efetivamente conhecido - a diferença entre as duas é o quanto a convenção de índice antecipa informação.
      <b>Não é o P/E que a imprensa cita.</b> O número de manchete costuma ser o P/E <i>projetado</i>
      (preço sobre o lucro esperado para os próximos 12 meses), mais baixo sempre que se espera
-     crescimento de lucro. E o LPA GAAP inclui itens não recorrentes: quando eles são ganhos -- como a
-     marcação a mercado de participações em empresas de IA em 2025-26 --, o P/E daqui fica
+     crescimento de lucro. E o LPA GAAP inclui itens não recorrentes: quando eles são ganhos — como a
+     marcação a mercado de participações em empresas de IA em 2025-26 —, o P/E daqui fica
      <i>abaixo</i> do que seria sobre lucro recorrente. Ver <code>LIMITACOES.md</code>, seção 9.</p>
   <div id="w-spxpe"><canvas id="c-spxpe"></canvas></div>
 </div>
@@ -351,7 +351,7 @@ code{background:var(--tint);padding:1px 5px;border-radius:3px;font-size:12.5px}
      título do Tesouro. Fonte dos juros: o CSV diário do Tesouro dos EUA (a fonte primária) ou,
      se ele não responder, o FRED (DGS10 e DFII10, que republicam a mesma curva). Se nenhum dos dois responder, o painel usa as
      observações da última coleta (cache) por no máximo 10 dias corridos e marca o estágio
-     como <i>degradado</i> -- o diagnóstico diz qual foi usado.</p>
+     como <i>degradado</i> — o diagnóstico diz qual foi usado.</p>
   <div id="w-juros"><canvas id="c-juros"></canvas></div>
 </div>
 <div class="chartbox">
@@ -485,9 +485,11 @@ const c = n => CSS.getPropertyValue(n).trim();
 // Texto de status e de aviso cita o que a fonte respondeu, e a fonte pode
 // responder HTML (Stooq, 26/12/2026). Tudo que nao e nosso passa por aqui.
 // Datas dos textos do Python chegam em ISO (2026-12-24); o leitor ve 24/12/2026.
+// O "--" das mensagens do Python (ASCII de log) vira travessao.
 // So vale para texto exibido: os dados dos graficos seguem em ISO.
 const dataBR = t => t.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, '$3/$2/$1')
-  .replace(/(\d{2}\/\d{2}\/\d{4})(?: -> |\.\.)(?=\d{2}\/)/g, '$1 a ');
+  .replace(/(\d{2}\/\d{2}\/\d{4})(?: -> |\.\.)(?=\d{2}\/)/g, '$1 a ')
+  .replace(/(\s)--(?=[\s,])/g, '$1—');
 const mesBR = t => t.slice(5,7) + '/' + t.slice(0,4);
 function esc(t){
   return dataBR(String(t === null || t === undefined ? '' : t)).replace(/[&<>"']/g, function(ch){

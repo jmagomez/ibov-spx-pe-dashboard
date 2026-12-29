@@ -71,6 +71,13 @@ def test_pagina_tambem_tira_o_sinal_do_zero():
     assert "comSinal(v.delta, 2)" in render.TEMPLATE
 
 
+def test_pagina_usa_travessao_e_nao_dois_hifens():
+    corpo = render.TEMPLATE
+    visivel = corpo[corpo.index('<div class="wrap">'):corpo.index("const CARTOES")]
+    assert not re.search(r"\s--[\s,]", visivel)
+    assert "replace(/(\\s)--(?=[\\s,])/g, '$1—')" in corpo, "o texto do status tambem"
+
+
 SEM_ACENTO = re.compile(
     r"\b(nao|sao|ate|ultim[oa]|indice|pregoes|indisponivel|primaria|pagina|serie|minimo|"
     r"codigo|numero|[a-z]{3,}(cao|coes))\b", re.IGNORECASE)
