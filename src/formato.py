@@ -27,3 +27,18 @@ def contar(n: int, singular: str, plural: str | None = None) -> str:
 def datas_br(texto: str) -> str:
     """2026-12-24 -> 24/12/2026 dentro de um texto. Mesma regra de `dataBR`, na pagina."""
     return re.sub(r"\b(\d{4})-(\d{2})-(\d{2})\b", r"\3/\2/\1", texto)
+
+
+def aviso_br(texto: str) -> str:
+    """Aviso do pipeline para o e-mail: datas em portugues e "--" como travessao."""
+    return re.sub(r"(?<=\s)--(?=[\s,])", "—", datas_br(texto))
+
+
+def encurtar(texto: str, limite: int) -> str:
+    """Corta em espaco e marca o corte com reticencias.
+
+    `texto[:150]` publicou "causa não det" no lugar de "causa não determinada".
+    """
+    if len(texto) <= limite:
+        return texto
+    return texto[:limite].rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"

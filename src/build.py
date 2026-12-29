@@ -31,7 +31,7 @@ from .config import (MAX_STALE_DAYS_CAPE, MAX_STALE_DAYS_EPS_MENSAL,
                      REPORTING_LAG_DAYS_INDEX, REPORTING_LAG_DAYS_PIT,
                      REPORTING_LAG_DAYS_PIT_DEZEMBRO, SHILLER_PAGINA,
                      STAT_WINDOW, ITR_INICIO)
-from .formato import br, contar
+from .formato import br, contar, encurtar
 from .sources import ativos, b3, cvm, juros, prices, shiller, spdji
 
 logging.basicConfig(level=logging.INFO,
@@ -193,7 +193,7 @@ def build_spx(status: Status) -> pd.DataFrame:
         st.ok, st.obs = True, int(out["eps_ttm"].notna().sum())
         st.detalhe = f"fonte: S&P Dow Jones Indices ({col}), trimestral"
     except Exception as exc:  # noqa: BLE001
-        erros_eps.append(f"spdji: {str(exc)[:150]}")
+        erros_eps.append(f"spdji: {encurtar(str(exc), 300)}")
         log.warning("EPS via S&P DJI indisponível: %s", str(exc)[:200])
         try:
             # A coluna E da planilha Shiller JA e LPA acumulado em 12 meses:
@@ -230,7 +230,7 @@ def build_spx(status: Status) -> pd.DataFrame:
                 "O P/E publicado é o P/E desse LPA, não o da administradora do índice.")
             _avisar_se_veio_do_pin(status, eps_m.attrs)
         except Exception as exc2:  # noqa: BLE001
-            erros_eps.append(f"shiller: {str(exc2)[:150]}")
+            erros_eps.append(f"shiller: {encurtar(str(exc2), 300)}")
             st.detalhe = " | ".join(erros_eps)
             log.error("nenhuma fonte de EPS respondeu: %s", erros_eps)
     status.add(st)
@@ -358,11 +358,11 @@ def _juros(status: Status, out: pd.DataFrame) -> None:
             s_ = series[nome]
             i = infos[nome]
             origem = ("fonte: " + i["fonte"]) if i["origem"] == "fonte" else (
-                f"CACHE de {i['coletado_em_utc']} ({i['fonte']}); fonte agora: {i['erro'][:140]}")
+                f"CACHE de {i['coletado_em_utc']} ({i['fonte']}); fonte agora: {encurtar(i['erro'], 140)}")
             partes.append(f"{nome} {br(s_.iloc[-1], 2)}% em {s_.index[-1].date()} [{origem}]")
         else:
-            partes.append(f"{nome} INDISPONÍVEL ({erros[nome][:160]})")
-    st.detalhe = " | ".join(partes)[:600]
+            partes.append(f"{nome} INDISPONÍVEL ({encurtar(erros[nome], 160)})")
+    st.detalhe = encurtar(" | ".join(partes), 600)
     # O estagio vale pelo TIPS: e dele que dependem os dois premios reais.
     if "tips10" in series:
         s10 = series["tips10"]
@@ -374,7 +374,7 @@ def _juros(status: Status, out: pd.DataFrame) -> None:
             status.avisos.append(
                 f"Juros: {nome} vindo do CACHE local (última observação "
                 f"{series[nome].index.max().date()}, coletada em {i['coletado_em_utc']} de "
-                f"{i['fonte']}). A fonte não respondeu nesta execução: {i['erro'][:160]}. "
+                f"{i['fonte']}). A fonte não respondeu nesta execução: {encurtar(i['erro'], 160)}. "
                 f"São números de coleta real anterior; o teto de validade de "
                 f"{MAX_STALE_DAYS_JUROS} dias continua valendo.")
     if not st.ok:
@@ -427,7 +427,7 @@ def _historia_longa(status: Status, out: pd.DataFrame) -> None:
                           f"em {res['cape']['data_maximo'][:7]})")
         st.detalhe = "; ".join(partes)
     except Exception as exc:  # noqa: BLE001
-        st.detalhe = str(exc)[:400]
+        st.detalhe = encurtar(str(exc), 400)
         log.error("historia_longa_shiller falhou: %s", str(exc)[:300])
     status.add(st)
 
@@ -509,7 +509,7 @@ def build_ibov(status: Status):
                 f"no ITR, disponível desde {ITR_INICIO} em frequência trimestral.")
         cvm.salvar_cache(lucros, st.detalhe)
     except Exception as exc:  # noqa: BLE001
-        st.detalhe = str(exc)[:600]
+        st.detalhe = encurtar(str(exc), 600)
         log.error("lucros_cvm falhou: %s", str(exc)[:400])
         # Onde a conexao quebrou, em vez de "Max retries exceeded".
         try:
@@ -530,7 +530,7 @@ def build_ibov(status: Status):
             idade = meta.get("idade_dias", "?")
             st.detalhe = (f"CACHE de {meta.get('coletado_em_utc', '?')} ({idade} dias); "
                           f"{meta.get('data_fim_min', '?')}..{meta.get('data_fim_max', '?')}. "
-                          f"CVM indisponível agora: {st.detalhe[:220]}")
+                          f"CVM indisponível agora: {encurtar(st.detalhe, 220)}")
             status.avisos.append(
                 f"Lucros da CVM vindos do CACHE local, coletado há {idade} dias. "
                 f"São números de uma coleta real anterior, não estimativas -- mas "
@@ -562,7 +562,7 @@ def build_ibov(status: Status):
             st.ok, st.obs, st.degradado = True, len(empresas), True
             st.detalhe = (f"CACHE de {meta_cache.get('coletado_em_utc', '?')} "
                           f"({meta_cache.get('idade_dias', '?')} dias); fonte indisponível: "
-                          f"{str(exc)[:200]}")
+                          f"{encurtar(str(exc), 200)}")
             status.avisos.append(
                 f"Cadastro de listadas da B3 indisponível: a conciliação usou a última "
                 f"coleta real, de {meta_cache.get('idade_dias', '?')} dias atrás. Um "
@@ -570,11 +570,11 @@ def build_ibov(status: Status):
                 f"-- e a cobertura por peso, abaixo, mostra o efeito.")
             log.warning("cadastro_b3 servido de cache: %s", st.detalhe[:200])
         else:
-            st.detalhe = str(exc)[:400]
+            st.detalhe = encurtar(str(exc), 400)
             status.avisos.append(
                 f"Cadastro de listadas da B3 indisponível e sem cache utilizável: a "
                 f"conciliação cai para razão social, que é menos confiável. "
-                f"{str(exc)[:200]}")
+                f"{encurtar(str(exc), 200)}")
             log.error("cadastro_b3 falhou: %s", str(exc)[:300])
     status.add(st)
 
@@ -797,7 +797,7 @@ def _pl_nivel(status: Status, out: pd.DataFrame, comp: pd.DataFrame,
                       + (f"; excluídas {len(res['excluidas'])} ({br(res['peso_excluido_pct'])}% do peso)"
                          if res["excluidas"] else ""))
     except Exception as exc:  # noqa: BLE001
-        st.detalhe = str(exc)[:400]
+        st.detalhe = encurtar(str(exc), 400)
         log.error("pl_ibov_nivel falhou: %s", str(exc)[:300])
     status.add(st)
 

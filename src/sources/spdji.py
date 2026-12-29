@@ -105,7 +105,7 @@ def _baixar_com_diagnostico(exc_original: SourceUnavailable) -> bytes:
     Se a pagina lista OUTRO arquivo de LPA, ele e usado (a S&P pode ter movido o
     arquivo). Se nao lista nenhum, o erro passa a dizer isso -- causa diferente
     de "bloqueio de borda", e que pede reacao diferente. A causa vai no INICIO
-    da mensagem: o build corta o aviso em 150 caracteres.
+    da mensagem: o build corta o aviso em 300 caracteres.
     """
     try:
         html = get(SPDJI_PAGINA_INDICE, retries=2).decode("utf-8", "replace")
