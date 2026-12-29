@@ -2,13 +2,13 @@
   "ust10": {
     "origem": "fonte",
     "fonte": "Tesouro dos EUA (home.treasury.gov)",
-    "coletado_em_utc": "2026-12-29T12:59:45+00:00",
-    "incremental_desde": "2026-11-09"
+    "coletado_em_utc": "2026-12-29T13:42:15+00:00",
+    "incremental_desde": "2026-11-13"
   },
   "tips10": {
     "origem": "fonte",
     "fonte": "Tesouro dos EUA (home.treasury.gov)",
-    "coletado_em_utc": "2026-12-29T12:59:45+00:00",
-    "incremental_desde": "2026-11-09"
+    "coletado_em_utc": "2026-12-29T13:42:15+00:00",
+    "incremental_desde": "2026-11-13"
   }
 }

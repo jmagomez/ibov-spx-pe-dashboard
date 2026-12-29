@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-12-29T12:59:32+00:00",
+  "gerado_em_utc": "2026-12-29T13:42:01+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
@@ -13,7 +13,7 @@
     {
       "nome": "eps_spx",
       "ok": true,
-      "detalhe": "fonte SUBSTITUTA: planilha Shiller (coluna E, LPA 12m mensal, interpolado do trimestral) -- a primária, S&P DJI, não respondeu; espelho: ...e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls?ver=1796408277969; dado até 2026-09-01 | spdji: planilha de LPA indisponível (HTTPError 403) e a página pública do índice também falhou (HTTPError 403): o runner não enxerga o domínio, causa não det",
+      "detalhe": "fonte SUBSTITUTA: planilha Shiller (coluna E, LPA 12m mensal, interpolado do trimestral) -- a primária, S&P DJI, não respondeu; espelho: ...e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls?ver=1796408277969; dado até 2026-09-01 | spdji: planilha de LPA indisponível (HTTPError 403) e a página pública do índice também falhou (HTTPError 403): o runner não enxerga o domínio, causa não determinada",
       "obs": 4272,
       "inicio": "",
       "fim": "",
@@ -49,7 +49,7 @@
     {
       "nome": "precos_ibov",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 17,0 anos (4210 pregões); última barra do provedor 2026-12-28",
+      "detalhe": "provedor: yfinance; horizonte: 17,0 anos (4210 pregões); última barra do provedor 2026-12-29 (descartada por não consolidada)",
       "obs": 4210,
       "inicio": "2010-01-04",
       "fim": "2026-12-28",
@@ -111,7 +111,7 @@
     }
   ],
   "avisos": [
-    "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA 12m interpolado do trimestral, dado até 2026-09-01): a fonte primária (S&P Dow Jones Indices) não respondeu -- spdji: planilha de LPA indisponível (HTTPError 403) e a página pública do índice também falhou (HTTPError 403): o runner não enxerga o domínio, causa não det. O P/E publicado é o P/E desse LPA, não o da administradora do índice.",
+    "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA 12m interpolado do trimestral, dado até 2026-09-01): a fonte primária (S&P Dow Jones Indices) não respondeu -- spdji: planilha de LPA indisponível (HTTPError 403) e a página pública do índice também falhou (HTTPError 403): o runner não enxerga o domínio, causa não determinada. O P/E publicado é o P/E desse LPA, não o da administradora do índice.",
     "6 CNPJs apontam para mais de um código CVM. A conciliação os recusou, em vez de desempatar por critério arbitrário."
   ],
   "vigencias": [
