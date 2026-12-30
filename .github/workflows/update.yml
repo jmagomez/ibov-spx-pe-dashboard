@@ -188,7 +188,11 @@ jobs:
             echo "existe=nao" >> "$GITHUB_OUTPUT"
           fi
 
+      # O estado do digest ja foi gravado: se o envio falhar, amanha ninguem reenvia
+      # este resumo. Por isso ha uma segunda tentativa e, se ela tambem falhar, o
+      # job fica vermelho - ate 29/12/2026 a falha passava em silencio.
       - name: Enviar resumo por e-mail
+        id: email
         if: >-
           always()
           && steps.resumo.outputs.existe == 'sim'
@@ -211,6 +215,42 @@ jobs:
           body: file://data/processed/digest.txt
           convert_markdown: false
         continue-on-error: true
+
+      - name: Esperar antes da 2a tentativa de e-mail
+        if: always() && steps.email.outcome == 'failure'
+        run: sleep 60
+
+      - name: Enviar resumo por e-mail (2a tentativa)
+        id: email_2
+        if: always() && steps.email.outcome == 'failure'
+        uses: dawidd6/action-send-mail@v25
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.MAIL_USERNAME }}
+          # Senha de app do Gmail, nao a senha da conta. Mesmo par de secrets
+          # usado no repositorio resumo-focus.
+          password: ${{ secrets.MAIL_PASSWORD }}
+          subject: ${{ steps.resumo.outputs.assunto }}
+          to: ${{ secrets.MAIL_TO || secrets.MAIL_USERNAME }}
+          from: Painel P/E Ibovespa x S&P 500 <${{ secrets.MAIL_USERNAME }}>
+          html_body: file://data/processed/digest.html
+          # Cliente que nao renderiza HTML ainda recebe o conteudo inteiro.
+          body: file://data/processed/digest.txt
+          convert_markdown: false
+        continue-on-error: true
+
+      - name: Conferir a entrega do e-mail
+        if: always() && steps.email.outcome == 'failure'
+        run: |
+          if [ "${{ steps.email_2.outcome }}" = "success" ]; then
+            echo "::warning::O envio falhou na 1a tentativa e passou na 2a."
+            exit 0
+          fi
+          echo "::error::As duas tentativas de envio falharam. Os dados do dia foram" \
+               "gerados; o que faltou foi o e-mail. Veja o log dos passos de envio."
+          exit 1
 
       - name: Portao final
         if: always()
