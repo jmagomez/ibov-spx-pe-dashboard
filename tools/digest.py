@@ -35,7 +35,7 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.formato import aviso_br, br  # noqa: E402
+from src.formato import aviso_br, br, momento_br  # noqa: E402
 from src.safra import EM_PONTOS, insumo_do_cartao, safras  # noqa: E402
 
 PROCESSED = ROOT / "data" / "processed"
@@ -266,9 +266,9 @@ def mudancas(atual: dict, anterior: dict | None) -> list[str]:
 # ---------------------------------------------------------------------------
 
 def _momento(iso: str) -> str:
-    """"2026-12-25T18:17:20+00:00" vira "25/12/2026 18:17 UTC"."""
+    """"2026-12-25T18:17:20+00:00" vira "25/12/2026 às 15:17 (Brasília)"."""
     t = pd.to_datetime(iso or None, utc=True, errors="coerce")
-    return "-" if pd.isna(t) else t.strftime("%d/%m/%Y %H:%M UTC")
+    return "-" if pd.isna(t) else momento_br(t)
 
 
 def _num(v: float, casas: int = 2) -> str:

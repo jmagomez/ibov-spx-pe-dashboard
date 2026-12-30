@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from .config import DOCS, PROCESSED, RAW_BASE
+from .formato import momento_br
 from .safra import EM_PONTOS, insumo_do_cartao, motivo_da_ausencia, safras
 
 log = logging.getLogger("render")
@@ -197,7 +198,7 @@ def main() -> int:
     html = html.replace("__COMPOSICAO__", _js(comp_rows))
     html = html.replace("__PLEMP__", _js(pl_emp))
     html = html.replace("__GERADO__",
-                        datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M UTC"))
+                        momento_br(datetime.now(timezone.utc)))
     html = html.replace("__RAW__", RAW_BASE)
     # "Gerado em" e a hora do job; "dados ate" e a ultima data com numero. Sao
     # coisas diferentes e confundi-las e o jeito mais facil de olhar um painel

@@ -6,6 +6,7 @@ prontos do Python e traziam "85.7%" ao lado de "85,7%".
 from __future__ import annotations
 
 import re
+from datetime import datetime, timedelta, timezone
 
 
 def br(valor: float, casas: int = 1, sinal: bool = False) -> str:
@@ -47,3 +48,11 @@ def encurtar(texto: str, limite: int) -> str:
     if len(texto) <= limite:
         return texto
     return texto[:limite].rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"
+
+
+BRASILIA = timezone(timedelta(hours=-3))   # sem horario de verao desde 2019 (Decreto 9.772)
+
+
+def momento_br(quando: datetime) -> str:
+    """Instante com fuso -> "30/12/2026 às 16:00 (Brasília)", o relogio de quem le."""
+    return quando.astimezone(BRASILIA).strftime("%d/%m/%Y às %H:%M (Brasília)")
