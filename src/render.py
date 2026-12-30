@@ -468,8 +468,8 @@ code{background:var(--tint);padding:1px 5px;border-radius:3px;font-size:12.5px}
 </p>
 
 <footer>
-  Execução de __GERADO__ — dados até __DADOS_ATE__ — atualização automática em dias úteis,
-  às 9h (BRT) — Este material é informativo e não constitui recomendação de investimento.
+  Execução de __GERADO__ — dados até __DADOS_ATE__ — atualização automática de terça a
+  sábado, programada para as 9h (Brasília); o GitHub costuma atrasá-la em algumas horas — Este material é informativo e não constitui recomendação de investimento.
 </footer>
 </div>
 
@@ -736,7 +736,7 @@ if (vigs.length){
       '<td><code>'+v.fonte+'</code></td>' +
       '<td>'+esc(v.ultima_observacao||'-')+'</td>' +
       '<td>'+esc(v.vigente_ate||'-')+'</td>' +
-      '<td class="num">'+(v.defasagem_dias!=null ? v.defasagem_dias : '-')+'</td>' +
+      '<td class="num">'+(v.defasagem_dias!=null ? Math.max(0, v.defasagem_dias) : '-')+'</td>' +
       '<td><span class="pill '+(v.vencida?'fail':'ok')+'">' +
         (v.vencida?'vencida':'vigente')+'</span></td>';
     tv.appendChild(tr);

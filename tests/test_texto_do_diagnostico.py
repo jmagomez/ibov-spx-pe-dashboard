@@ -15,7 +15,7 @@ import re
 import pytest
 
 from src import render
-from src.formato import aviso_br, br, encurtar
+from src.formato import aviso_br, br, encurtar, mes_br
 from src.sources import prices
 from src.sources.http import SourceUnavailable
 from tools import digest
@@ -116,3 +116,15 @@ def test_mensagens_tem_acento(arquivo):
                and id(n) not in doc and " " in n.value
                for m in SEM_ACENTO.finditer(ARQUIVO_OU_CAMPO.sub("", n.value))]
     assert not achados, achados
+
+
+def test_mes_sai_em_portugues():
+    """O diagnostico dizia "max 44,2 em 1999-12"."""
+    assert mes_br("1999-12-01") == mes_br("1999-12") == "12/1999"
+
+
+def test_rodape_diz_quando_a_rotina_roda():
+    """Dizia "em dias uteis, as 9h"; ela roda de terca a sabado e atrasa horas."""
+    pagina = (RAIZ / "src" / "render.py").read_text(encoding="utf-8")
+    assert "dias úteis,\n  às 9h" not in pagina
+    assert "programada para as 9h (Brasília)" in pagina

@@ -31,7 +31,7 @@ from .config import (MAX_STALE_DAYS_CAPE, MAX_STALE_DAYS_EPS_MENSAL,
                      REPORTING_LAG_DAYS_INDEX, REPORTING_LAG_DAYS_PIT,
                      REPORTING_LAG_DAYS_PIT_DEZEMBRO, SHILLER_PAGINA,
                      STAT_WINDOW, ITR_INICIO)
-from .formato import br, contar, encurtar
+from .formato import br, contar, encurtar, mes_br
 from .sources import ativos, b3, cvm, juros, prices, shiller, spdji
 
 logging.basicConfig(level=logging.INFO,
@@ -423,8 +423,8 @@ def _historia_longa(status: Status, out: pd.DataFrame) -> None:
                           f"desde {res['pe']['inicio'][:4]} (mediana {br(res['pe']['mediana'])})")
         if "cape" in res:
             partes.append(f"CAPE {br(res['cape']['atual'])} no percentil {res['cape']['percentil']:.0f} "
-                          f"desde {res['cape']['inicio'][:4]} (max {br(res['cape']['maximo'])} "
-                          f"em {res['cape']['data_maximo'][:7]})")
+                          f"desde {res['cape']['inicio'][:4]} (máx. {br(res['cape']['maximo'])} "
+                          f"em {mes_br(res['cape']['data_maximo'])})")
         st.detalhe = "; ".join(partes)
     except Exception as exc:  # noqa: BLE001
         st.detalhe = encurtar(str(exc), 400)

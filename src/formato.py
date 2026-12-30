@@ -29,6 +29,11 @@ def datas_br(texto: str) -> str:
     return re.sub(r"\b(\d{4})-(\d{2})-(\d{2})\b", r"\3/\2/\1", texto)
 
 
+def mes_br(data: str) -> str:
+    """"1999-12-01" ou "1999-12" -> "12/1999"."""
+    return re.sub(r"^(\d{4})-(\d{2}).*$", r"\2/\1", data)
+
+
 def aviso_br(texto: str) -> str:
     """Aviso do pipeline para o e-mail: datas em portugues e "--" como travessao."""
     return re.sub(r"(?<=\s)--(?=[\s,])", "—", datas_br(texto))
