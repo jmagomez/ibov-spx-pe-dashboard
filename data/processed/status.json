@@ -1,10 +1,10 @@
 {
-  "gerado_em_utc": "2026-12-30T14:12:10+00:00",
+  "gerado_em_utc": "2026-12-30T18:59:50+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 17,0 anos (4273 pregões); última barra do provedor 2026-12-29",
+      "detalhe": "provedor: yfinance; horizonte: 17,0 anos (4273 pregões); última barra do provedor 2026-12-30 (descartada por não consolidada)",
       "obs": 4273,
       "inicio": "2010-01-04",
       "fim": "2026-12-29",
