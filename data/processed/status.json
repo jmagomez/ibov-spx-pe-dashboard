@@ -1,5 +1,5 @@
 {
-  "gerado_em_utc": "2026-12-29T19:35:37+00:00",
+  "gerado_em_utc": "2026-12-30T00:22:31+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
@@ -31,10 +31,10 @@
     {
       "nome": "juros_fred",
       "ok": true,
-      "detalhe": "ust10 5,04% em 2026-12-28 [fonte: Tesouro dos EUA (home.treasury.gov)] | tips10 2,87% em 2026-12-28 [fonte: Tesouro dos EUA (home.treasury.gov)]",
-      "obs": 4248,
+      "detalhe": "ust10 5,07% em 2026-12-29 [fonte: Tesouro dos EUA (home.treasury.gov)] | tips10 2,89% em 2026-12-29 [fonte: Tesouro dos EUA (home.treasury.gov)]",
+      "obs": 4249,
       "inicio": "2010-01-04",
-      "fim": "2026-12-28",
+      "fim": "2026-12-29",
       "degradado": false
     },
     {
@@ -131,16 +131,16 @@
     },
     {
       "fonte": "ust10",
-      "ultima_observacao": "2026-12-28",
-      "vigente_ate": "2027-01-07",
-      "defasagem_dias": 0,
+      "ultima_observacao": "2026-12-29",
+      "vigente_ate": "2027-01-08",
+      "defasagem_dias": -1,
       "vencida": false
     },
     {
       "fonte": "tips10",
-      "ultima_observacao": "2026-12-28",
-      "vigente_ate": "2027-01-07",
-      "defasagem_dias": 0,
+      "ultima_observacao": "2026-12-29",
+      "vigente_ate": "2027-01-08",
+      "defasagem_dias": -1,
       "vencida": false
     }
   ],
