@@ -513,6 +513,40 @@ function pts(arr){ return arr.map(([d,v]) => ({x:d, y:v})); }
 // sem grafico ainda e util; o painel em branco nao e.
 const TEM_CHART = (typeof Chart !== 'undefined');
 
+// O canvas é invisível para leitor de tela. Cada gráfico ganha nome (o título que o
+// antecede) e o último valor de cada série, refeitos sempre que os dados mudam.
+function descreveGrafico(chart){
+  const alvo = chart.canvas;
+  const antes = [...document.querySelectorAll('h1,h2,h3')]
+    .filter(h => h.compareDocumentPosition(alvo) & Node.DOCUMENT_POSITION_FOLLOWING).pop();
+  const h = antes ? antes.cloneNode(true) : null;
+  if (h) h.querySelectorAll('button,.tip,[aria-hidden=true]').forEach(e => e.remove());
+  const titulo = alvo.dataset.titulo || (h ? h.textContent.replace(/ⓘ/g, '').replace(/\s+/g, ' ').trim().replace(/\.$/, '') : 'Gráfico');
+  const n = v => v.toLocaleString('pt-BR', {maximumFractionDigits: 2});
+  const data = t => { const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(String(t)); return m ? [m[3], m[2], m[1]].filter(Boolean).join('/') : String(t); };
+  const valor = p => typeof p === 'number' ? p : (p && !Array.isArray(p) && typeof p.y === 'number' ? p.y : null);
+  const rotulos = chart.data.labels || [];
+  const partes = [];
+  const pizza = ['pie', 'doughnut'].includes(chart.config.type);
+  if (pizza){
+    const s = (chart.data.datasets[0] || {}).data || [];
+    s.forEach((v, i) => { if (typeof v === 'number' && i < 6) partes.push(rotulos[i] + ': ' + n(v)); });
+  } else {
+    chart.data.datasets.forEach((s, k) => {
+      if (partes.length === 6 || !s.label || !chart.isDatasetVisible(k)) return;
+      for (let i = (s.data || []).length - 1; i >= 0; i--){
+        const v = valor(s.data[i]);
+        if (v === null || !isFinite(v)) continue;
+        partes.push(s.label + ' em ' + data(s.data[i].x ?? rotulos[i]) + ': ' + n(v));
+        break;
+      }
+    });
+  }
+  alvo.setAttribute('role', 'img');
+  alvo.setAttribute('aria-label', 'Gráfico: ' + titulo + (partes.length ? (pizza ? '. Maiores fatias: ' : '. Último valor: ') + partes.join('; ') : ''));
+}
+if (TEM_CHART) Chart.register({ id: 'descricao', afterUpdate(chart){ try { descreveGrafico(chart); } catch (e) { /* nunca derruba o gráfico */ } } });
+
 function aviso(wrapId, texto){
   const el = document.getElementById(wrapId);
   if (el) el.innerHTML = '<div class="empty">' + texto + '</div>';
