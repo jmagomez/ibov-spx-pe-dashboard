@@ -118,6 +118,11 @@ O `workflow_dispatch` aceita três entradas: `motivo`, `diagnostico` (roda
 `tools/diagnostico.py`) e `enviar_email`, que é opt-in — testar o pipeline às
 15h não deve disparar e-mail de fechamento.
 
+O e-mail tem duas tentativas, com 60 s entre elas. Se as duas falham, a execução
+fica vermelha **depois** de publicar os dados. Até 29/12/2026 a falha era
+silenciosa, e o resumo se perdia: o estado já estava gravado, então a execução
+seguinte não o reenviava.
+
 O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
 `data/processed` e `docs`, e nenhum dos dois está na lista.
 
