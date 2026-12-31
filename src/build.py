@@ -437,8 +437,47 @@ def _historia_longa(status: Status, out: pd.DataFrame) -> None:
 # ---------------------------------------------------------------------------
 
 def build_ibov(status: Status):
+    """Encadeia os estagios do Ibovespa; para no primeiro que deixa a serie sem lastro."""
     out, comp = pd.DataFrame(), pd.DataFrame()
 
+    _precos_ibov(status, out)
+    if out.empty:
+        return out, comp
+
+    comp = _composicao_ibov(status)
+    if comp.empty:
+        status.avisos.append(
+            "Sem composição do Ibovespa: a série de valuation do IBOV não foi construída.")
+        return out, comp
+
+    lucros, acoes = _lucros_cvm(status)
+    if lucros.empty:
+        status.avisos.append(
+            "Sem lucros da CVM e sem cache: a série de valuation do IBOV não foi "
+            "construída. Ver ESTADO.md para o estado do bloqueio.")
+        return out, comp
+
+    empresas = _cadastro_b3(status)
+    casadas, cobertura = _conciliacao_ibov(status, comp, empresas, lucros)
+
+    # --- Portao de cobertura ------------------------------------------------
+    if cobertura < COBERTURA_MINIMA_IBOV:
+        status.avisos.append(
+            f"SÉRIE DO IBOV SUPRIMIDA: cobertura de {br(cobertura * 100)}% do peso do índice, "
+            f"abaixo do mínimo de {COBERTURA_MINIMA_IBOV:.0%}. Publicar um agregado que "
+            f"deixa de fora parte relevante do índice produziria um número que não é o do "
+            f"Ibovespa. Ver LIMITACOES.md, seção 3.")
+        log.warning("Cobertura do IBOV insuficiente (%.1f%%). Série suprimida.",
+                    cobertura * 100)
+        return out, comp
+
+    _pe_ibov(status, out, comp, casadas, lucros, cobertura)
+    _pl_nivel(status, out, comp, casadas, lucros, acoes)
+    return out, comp
+
+
+def _precos_ibov(status: Status, out: pd.DataFrame) -> None:
+    """Fechamento do indice, em out["preco"]. Sem fonte, `out` continua vazio."""
     st = Stage("precos_ibov")
     try:
         px, provedor = prices.fetch_index_close("ibov")
@@ -451,9 +490,10 @@ def build_ibov(status: Status):
         st.detalhe = str(exc)
         log.error("precos_ibov falhou: %s", exc)
     status.add(st)
-    if out.empty:
-        return out, comp
 
+
+def _composicao_ibov(status: Status) -> pd.DataFrame:
+    comp = pd.DataFrame()
     st = Stage("composicao_ibov_b3")
     try:
         comp = b3.fetch_ibov_composition()
@@ -463,11 +503,11 @@ def build_ibov(status: Status):
         st.detalhe = str(exc)
         log.error("composicao_ibov_b3 falhou: %s", exc)
     status.add(st)
-    if comp.empty:
-        status.avisos.append(
-            "Sem composição do Ibovespa: a série de valuation do IBOV não foi construída.")
-        return out, comp
+    return comp
 
+
+def _lucros_cvm(status: Status) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """(lucros, acoes) da CVM; com a fonte fora, os da ultima coleta real."""
     ano = datetime.now(timezone.utc).year
     st = Stage("lucros_cvm")
     lucros = pd.DataFrame()
@@ -518,31 +558,35 @@ def build_ibov(status: Status):
             log.error("diagnóstico CVM: %s", diag)
         except Exception as exc2:  # noqa: BLE001
             log.warning("diagnóstico da CVM falhou: %s", exc2)
-        # Cache: dado real de uma coleta anterior, com idade declarada.
-        cache, meta = cvm.carregar_cache()
-        if not cache.empty:
-            lucros = cache
-            acoes = cvm.carregar_acoes()
-            st.ok, st.obs = True, len(cache)
-            st.degradado = True
-            st.inicio = str(meta.get("data_fim_min", "") or "")
-            st.fim = str(meta.get("data_fim_max", "") or "")
-            idade = meta.get("idade_dias", "?")
-            st.detalhe = (f"CACHE de {meta.get('coletado_em_utc', '?')} ({idade} dias); "
-                          f"{meta.get('data_fim_min', '?')}..{meta.get('data_fim_max', '?')}. "
-                          f"CVM indisponível agora: {encurtar(st.detalhe, 220)}")
-            status.avisos.append(
-                f"Lucros da CVM vindos do CACHE local, coletado há {idade} dias. "
-                f"São números de uma coleta real anterior, não estimativas -- mas "
-                f"exercícios divulgados depois dessa data NÃO estão aqui.")
-            log.warning("usando cache da CVM (%d linhas, %s dias)", len(cache), idade)
+        cache = _lucros_do_cache(status, st)
+        if cache is not None:
+            lucros, acoes = cache
     status.add(st)
-    if lucros.empty:
-        status.avisos.append(
-            "Sem lucros da CVM e sem cache: a série de valuation do IBOV não foi "
-            "construída. Ver ESTADO.md para o estado do bloqueio.")
-        return out, comp
+    return lucros, acoes
 
+
+def _lucros_do_cache(status: Status, st: Stage) -> tuple[pd.DataFrame, pd.DataFrame] | None:
+    """Lucros e acoes de uma coleta real anterior, com idade declarada; None sem cache."""
+    cache, meta = cvm.carregar_cache()
+    if cache.empty:
+        return None
+    st.ok, st.obs = True, len(cache)
+    st.degradado = True
+    st.inicio = str(meta.get("data_fim_min", "") or "")
+    st.fim = str(meta.get("data_fim_max", "") or "")
+    idade = meta.get("idade_dias", "?")
+    st.detalhe = (f"CACHE de {meta.get('coletado_em_utc', '?')} ({idade} dias); "
+                  f"{meta.get('data_fim_min', '?')}..{meta.get('data_fim_max', '?')}. "
+                  f"CVM indisponível agora: {encurtar(st.detalhe, 220)}")
+    status.avisos.append(
+        f"Lucros da CVM vindos do CACHE local, coletado há {idade} dias. "
+        f"São números de uma coleta real anterior, não estimativas -- mas "
+        f"exercícios divulgados depois dessa data NÃO estão aqui.")
+    log.warning("usando cache da CVM (%d linhas, %s dias)", len(cache), idade)
+    return cache, cvm.carregar_acoes()
+
+
+def _cadastro_b3(status: Status) -> pd.DataFrame:
     # --- Conciliacao composicao B3 <-> companhias CVM -----------------------
     # Por identificador, com CD_CVM como chave estavel. Ver src/reconcile.py
     # para o motivo -- em resumo: nome nao e chave, e CNPJ muda.
@@ -577,7 +621,12 @@ def build_ibov(status: Status):
                 f"{encurtar(str(exc), 200)}")
             log.error("cadastro_b3 falhou: %s", str(exc)[:300])
     status.add(st)
+    return empresas
 
+
+def _conciliacao_ibov(status: Status, comp: pd.DataFrame, empresas: pd.DataFrame,
+                      lucros: pd.DataFrame) -> tuple[pd.DataFrame, float]:
+    """(ativos casados com a CVM, fracao do peso do indice coberta)."""
     st = Stage("conciliacao_ibov")
     casadas = pd.DataFrame()
     cobertura = 0.0
@@ -609,19 +658,12 @@ def build_ibov(status: Status):
         cobertura = 0.0
         log.error("conciliacao_ibov falhou: %s", exc)
     status.add(st)
+    return casadas, cobertura
 
-    # --- Portao de cobertura ------------------------------------------------
-    if cobertura < COBERTURA_MINIMA_IBOV:
-        status.avisos.append(
-            f"SÉRIE DO IBOV SUPRIMIDA: cobertura de {br(cobertura * 100)}% do peso do índice, "
-            f"abaixo do mínimo de {COBERTURA_MINIMA_IBOV:.0%}. Publicar um agregado que "
-            f"deixa de fora parte relevante do índice produziria um número que não é o do "
-            f"Ibovespa. Ver LIMITACOES.md, seção 3.")
-        log.warning("Cobertura do IBOV insuficiente (%.1f%%). Série suprimida.",
-                    cobertura * 100)
-        return out, comp
 
-    # --- Agregacao ----------------------------------------------------------
+def _pe_ibov(status: Status, out: pd.DataFrame, comp: pd.DataFrame, casadas: pd.DataFrame,
+             lucros: pd.DataFrame, cobertura: float) -> None:
+    """Lucro agregado e indicador de valuation, gravados em `out`."""
     st = Stage("pe_ibov")
     try:
         # Os dois lados passam pela MESMA normalizacao. Sem isso a conciliacao
@@ -703,9 +745,6 @@ def build_ibov(status: Status):
         st.detalhe = str(exc)
         log.error("pe_ibov falhou: %s", exc)
     status.add(st)
-
-    _pl_nivel(status, out, comp, casadas, lucros, acoes)
-    return out, comp
 
 
 def _pl_nivel(status: Status, out: pd.DataFrame, comp: pd.DataFrame,
