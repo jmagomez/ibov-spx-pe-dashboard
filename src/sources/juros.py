@@ -89,9 +89,21 @@ def resumir_erros(erros: dict) -> str:
     return "; ".join(partes)
 
 
-def _via_treasury(nome: str, desde: Optional[pd.Timestamp] = None) -> pd.Series:
+def _ano_novo_sem_curva(ultima: pd.Timestamp, hoje: datetime) -> bool:
+    """Primeiros dias de janeiro, antes da primeira curva do ano.
+
+    A curva sai no fim do dia util em Nova York. Ate la o CSV do ano novo pode nao
+    existir, e o fim de dezembro E o dado mais recente: nao ha atraso de fonte.
+    """
+    return (hoje.month == 1 and hoje.day <= 5
+            and ultima >= pd.Timestamp(year=hoje.year - 1, month=12, day=28))
+
+
+def _via_treasury(nome: str, desde: Optional[pd.Timestamp] = None,
+                  hoje: Optional[datetime] = None) -> pd.Series:
     """CSV anual do Tesouro. Com `desde`, so os anos a partir dele (coleta incremental)."""
-    ano_fim = datetime.now(timezone.utc).year
+    hoje = hoje or datetime.now(timezone.utc)
+    ano_fim = hoje.year
     ano_ini = int(START_DATE[:4]) if desde is None else int(desde.year)
     partes, erros = [], {}
     for ano in range(ano_ini, ano_fim + 1):
@@ -103,6 +115,8 @@ def _via_treasury(nome: str, desde: Optional[pd.Timestamp] = None) -> pd.Series:
                 partes.append(parte)
         except Exception as exc:  # noqa: BLE001
             erros[ano] = exc
+    if partes and ano_fim in erros and _ano_novo_sem_curva(partes[-1].index.max(), hoje):
+        del erros[ano_fim]
     # O ano corrente precisa ter vindo. `partes[-1]` nao basta: e o ultimo ano
     # que DEU CERTO, que pode ser um ano velho.
     if not partes or partes[-1].index.max().year < ano_fim and ano_fim in erros:

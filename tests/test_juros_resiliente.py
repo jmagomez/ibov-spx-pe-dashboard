@@ -9,6 +9,7 @@ endereco do Tesouro voltou a responder. Nenhum teste toca a rede.
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 from unittest import mock
 
 import numpy as np
@@ -70,6 +71,28 @@ def test_tesouro_sem_o_ano_corrente_falha_mesmo_com_anos_velhos_ok():
     with mock.patch.object(juros, "get", side_effect=falso_get):
         with pytest.raises(SourceUnavailable, match="sem o ano corrente"):
             juros._via_treasury("tips10", pd.Timestamp(f"{ano - 1}-11-01"))
+
+
+@pytest.mark.parametrize(("dia", "ultima", "aceita"), [
+    (2, "12/31/2026", True),    # ainda nao houve curva em 2027
+    (2, "12/15/2026", False),   # dezembro incompleto: e atraso
+    (8, "12/31/2026", False),   # 2027 ja teve pregao
+])
+def test_primeiros_dias_de_janeiro_sem_o_csv_do_ano_novo(dia, ultima, aceita):
+    def falso_get(url, **kw):
+        if "/2027/" in url:
+            raise SourceUnavailable("x", causa="HTTPError", http_status=404)
+        return f'Date,"10 YR"\n{ultima},2.90\n'.encode()
+
+    hoje = datetime(2027, 1, dia, 12, tzinfo=timezone.utc)
+    with mock.patch.object(juros, "get", side_effect=falso_get):
+        if aceita:
+            s = juros._via_treasury("tips10", pd.Timestamp("2026-11-16"), hoje)
+            assert s.index.max() == pd.Timestamp("2026-12-31")
+            assert "anos_faltando" not in s.attrs
+        else:
+            with pytest.raises(SourceUnavailable, match="sem o ano corrente"):
+                juros._via_treasury("tips10", pd.Timestamp("2026-11-16"), hoje)
 
 
 def test_tesouro_incremental_pede_so_os_anos_da_janela():
