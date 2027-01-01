@@ -215,6 +215,19 @@ CADASTRO_B3_CACHE = PROCESSED / "cadastro_b3_cache.csv"
 CADASTRO_B3_CACHE_META = PROCESSED / "cadastro_b3_cache_meta.json"
 MAX_STALE_DAYS_CADASTRO = 90
 
+# --- Cache da carteira do Ibovespa ------------------------------------------
+# Em 01/01/2027 o endpoint da carteira respondeu HTTP 403 nas tres tentativas.
+# Era a unica fonte do lado brasileiro sem cache, e o painel perdeu o P/L e o
+# indice de valuation inteiros por causa dela, com lucro e cadastro em maos.
+#
+# A carteira so troca de composicao na primeira segunda-feira de janeiro, maio e
+# setembro. O cache vale dentro da mesma vigencia (composicao_cache.inicio_da_vigencia) e por
+# no maximo MAX_STALE_DAYS_COMPOSICAO dias, porque evento corporativo muda a
+# quantidade teorica e o redutor no meio do caminho.
+COMPOSICAO_CACHE = PROCESSED / "ibov_composicao.csv"
+COMPOSICAO_CACHE_META = PROCESSED / "ibov_composicao_meta.json"
+MAX_STALE_DAYS_COMPOSICAO = 30
+
 # --- Faixa de plausibilidade do CAPE ---------------------------------------
 # O CAPE do S&P 500 oscilou entre ~5 (1920, 1982) e ~44 (2000) em toda a serie
 # de Shiller. Uma leitura fora de [3, 100] nao e um CAPE: e coluna errada.
