@@ -151,8 +151,21 @@ def _registrar_vigencia(status: Status, fonte: str, step: pd.Series, lag: int,
 # ---------------------------------------------------------------------------
 
 def build_spx(status: Status) -> pd.DataFrame:
+    """Encadeia os estagios do S&P 500; sem preco, nao ha o que construir."""
     out = pd.DataFrame()
+    _precos_spx(status, out)
+    if out.empty:
+        return out
+    fonte_eps, teto_eps = _eps_spx(status, out)
+    _valuation_spx(out, fonte_eps, teto_eps)
+    _cape_spx(status, out)
+    _juros(status, out)
+    _historia_longa(status, out)
+    return out
 
+
+def _precos_spx(status: Status, out: pd.DataFrame) -> None:
+    """Fechamento do indice, em out["preco"]. Sem fonte, `out` continua vazio."""
     st = Stage("precos_spx")
     try:
         px, provedor = prices.fetch_index_close("spx")
@@ -165,76 +178,91 @@ def build_spx(status: Status) -> pd.DataFrame:
         st.detalhe = str(exc)
         log.error("precos_spx falhou: %s", exc)
     status.add(st)
-    if out.empty:
-        return out
 
-    # LPA do indice: fonte primaria e a S&P DJI; a planilha Shiller e a
-    # alternativa. Nao e "fallback com valor default" -- e outra fonte, com
-    # linhagem declarada, e o painel de diagnostico diz qual foi usada.
+
+def _eps_spx(status: Status, out: pd.DataFrame) -> tuple[pd.Series | None, int | None]:
+    """LPA de 12 meses em `out`; devolve a serie-fonte e o teto de validade dela.
+
+    A fonte primaria e a S&P DJI; a planilha Shiller e a alternativa. Nao e
+    "fallback com valor default" -- e outra fonte, com linhagem declarada, e o
+    painel de diagnostico diz qual foi usada.
+    """
     st = Stage("eps_spx")
-    erros_eps = []
-    fonte_eps, teto_eps = None, None
+    fonte, teto = None, None
     try:
-        q = spdji.fetch_sp500_quarterly_eps()
-        col = "eps_as_reported" if "eps_as_reported" in q.columns else "eps_operating"
-        ttm = metrics.ttm_from_quarterly(q[col])
-        fonte_eps, teto_eps = ttm, MAX_STALE_DAYS_EPS_TRIMESTRAL
-        out["eps_ttm"] = metrics.step_to_daily(
-            ttm, out.index, REPORTING_LAG_DAYS_INDEX, MAX_STALE_DAYS_EPS_TRIMESTRAL)
-        out["eps_ttm_pit"] = metrics.step_to_daily(
-            ttm, out.index, REPORTING_LAG_DAYS_PIT, MAX_STALE_DAYS_EPS_TRIMESTRAL)
-        _registrar_vigencia(status, "eps_spx", ttm, REPORTING_LAG_DAYS_INDEX,
-                            MAX_STALE_DAYS_EPS_TRIMESTRAL, out.index)
-        if "eps_operating" in q.columns and col != "eps_operating":
-            ttm_op = metrics.ttm_from_quarterly(q["eps_operating"])
-            out["eps_ttm_operating"] = metrics.step_to_daily(
-                ttm_op, out.index, REPORTING_LAG_DAYS_INDEX,
-                MAX_STALE_DAYS_EPS_TRIMESTRAL)
-        st.ok, st.obs = True, int(out["eps_ttm"].notna().sum())
-        st.detalhe = f"fonte: S&P Dow Jones Indices ({col}), trimestral"
+        fonte = _eps_spdji(status, out, st)
+        teto = MAX_STALE_DAYS_EPS_TRIMESTRAL
     except Exception as exc:  # noqa: BLE001
-        erros_eps.append(f"spdji: {encurtar(str(exc), 300)}")
+        erro = f"spdji: {encurtar(str(exc), 300)}"
         log.warning("EPS via S&P DJI indisponível: %s", str(exc)[:200])
         try:
-            # A coluna E da planilha Shiller JA e LPA acumulado em 12 meses:
-            # entra direto, sem soma movel de quatro trimestres.
-            eps_m = shiller.fetch_eps_ttm()
-            fonte_eps, teto_eps = eps_m, MAX_STALE_DAYS_EPS_MENSAL
-            out["eps_ttm"] = metrics.step_to_daily(
-                eps_m, out.index, 0, MAX_STALE_DAYS_EPS_MENSAL)
-            out["eps_ttm_pit"] = metrics.step_to_daily(
-                eps_m, out.index, REPORTING_LAG_DAYS_PIT, MAX_STALE_DAYS_EPS_MENSAL)
-            _registrar_vigencia(status, "eps_spx", eps_m, 0,
-                                MAX_STALE_DAYS_EPS_MENSAL, out.index)
-            st.ok, st.obs = True, int(out["eps_ttm"].notna().sum())
-            # Fonte SUBSTITUTA, nao fonte equivalente: a coluna E da planilha
-            # Shiller e LPA de 12 meses interpolado a partir do trimestral, com
-            # defasagem maior que a da propria administradora do indice. O
-            # estagio sai "ok" porque ha numero, mas nao sai limpo -- senao o
-            # painel afirma, sem ressalva, um P/E construido sobre o substituto.
-            # E o erro da fonte primaria sobrevive: ele era so log.warning, e
-            # quem lia o diagnostico via "S&P DJI indisponivel" sem saber por
-            # que -- timeout, 404 e mudanca de layout da planilha sao problemas
-            # com vidas uteis muito diferentes.
-            st.degradado = True
-            espelho = str(eps_m.attrs.get("espelho", ""))[-60:]
-            st.detalhe = ("fonte SUBSTITUTA: planilha Shiller (coluna E, LPA 12m mensal, "
-                          "interpolado do trimestral) -- a primária, S&P DJI, não respondeu"
-                          + (f"; espelho: ...{espelho}" if espelho else "")
-                          + f"; dado até {eps_m.index.max().date()}"
-                          + f" | {erros_eps[0]}")
-            status.avisos.append(
-                "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA "
-                f"12m interpolado do trimestral, dado até {eps_m.index.max().date()}): a "
-                f"fonte primária (S&P Dow Jones Indices) não respondeu -- {erros_eps[0]}. "
-                "O P/E publicado é o P/E desse LPA, não o da administradora do índice.")
-            _avisar_se_veio_do_pin(status, eps_m.attrs)
+            fonte = _eps_shiller(status, out, st, erro)
+            teto = MAX_STALE_DAYS_EPS_MENSAL
         except Exception as exc2:  # noqa: BLE001
-            erros_eps.append(f"shiller: {encurtar(str(exc2), 300)}")
-            st.detalhe = " | ".join(erros_eps)
-            log.error("nenhuma fonte de EPS respondeu: %s", erros_eps)
+            st.detalhe = f"{erro} | shiller: {encurtar(str(exc2), 300)}"
+            log.error("nenhuma fonte de EPS respondeu: %s", st.detalhe)
     status.add(st)
+    return fonte, teto
 
+
+def _eps_spdji(status: Status, out: pd.DataFrame, st: Stage) -> pd.Series:
+    q = spdji.fetch_sp500_quarterly_eps()
+    col = "eps_as_reported" if "eps_as_reported" in q.columns else "eps_operating"
+    ttm = metrics.ttm_from_quarterly(q[col])
+    out["eps_ttm"] = metrics.step_to_daily(
+        ttm, out.index, REPORTING_LAG_DAYS_INDEX, MAX_STALE_DAYS_EPS_TRIMESTRAL)
+    out["eps_ttm_pit"] = metrics.step_to_daily(
+        ttm, out.index, REPORTING_LAG_DAYS_PIT, MAX_STALE_DAYS_EPS_TRIMESTRAL)
+    _registrar_vigencia(status, "eps_spx", ttm, REPORTING_LAG_DAYS_INDEX,
+                        MAX_STALE_DAYS_EPS_TRIMESTRAL, out.index)
+    if "eps_operating" in q.columns and col != "eps_operating":
+        ttm_op = metrics.ttm_from_quarterly(q["eps_operating"])
+        out["eps_ttm_operating"] = metrics.step_to_daily(
+            ttm_op, out.index, REPORTING_LAG_DAYS_INDEX,
+            MAX_STALE_DAYS_EPS_TRIMESTRAL)
+    st.ok, st.obs = True, int(out["eps_ttm"].notna().sum())
+    st.detalhe = f"fonte: S&P Dow Jones Indices ({col}), trimestral"
+    return ttm
+
+
+def _eps_shiller(status: Status, out: pd.DataFrame, st: Stage, erro_primaria: str) -> pd.Series:
+    # A coluna E da planilha Shiller JA e LPA acumulado em 12 meses:
+    # entra direto, sem soma movel de quatro trimestres.
+    eps_m = shiller.fetch_eps_ttm()
+    out["eps_ttm"] = metrics.step_to_daily(
+        eps_m, out.index, 0, MAX_STALE_DAYS_EPS_MENSAL)
+    out["eps_ttm_pit"] = metrics.step_to_daily(
+        eps_m, out.index, REPORTING_LAG_DAYS_PIT, MAX_STALE_DAYS_EPS_MENSAL)
+    _registrar_vigencia(status, "eps_spx", eps_m, 0,
+                        MAX_STALE_DAYS_EPS_MENSAL, out.index)
+    st.ok, st.obs = True, int(out["eps_ttm"].notna().sum())
+    # Fonte SUBSTITUTA, nao fonte equivalente: a coluna E da planilha
+    # Shiller e LPA de 12 meses interpolado a partir do trimestral, com
+    # defasagem maior que a da propria administradora do indice. O
+    # estagio sai "ok" porque ha numero, mas nao sai limpo -- senao o
+    # painel afirma, sem ressalva, um P/E construido sobre o substituto.
+    # E o erro da fonte primaria sobrevive: ele era so log.warning, e
+    # quem lia o diagnostico via "S&P DJI indisponivel" sem saber por
+    # que -- timeout, 404 e mudanca de layout da planilha sao problemas
+    # com vidas uteis muito diferentes.
+    st.degradado = True
+    espelho = str(eps_m.attrs.get("espelho", ""))[-60:]
+    st.detalhe = ("fonte SUBSTITUTA: planilha Shiller (coluna E, LPA 12m mensal, "
+                  "interpolado do trimestral) -- a primária, S&P DJI, não respondeu"
+                  + (f"; espelho: ...{espelho}" if espelho else "")
+                  + f"; dado até {eps_m.index.max().date()}"
+                  + f" | {erro_primaria}")
+    status.avisos.append(
+        "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA "
+        f"12m interpolado do trimestral, dado até {eps_m.index.max().date()}): a "
+        f"fonte primária (S&P Dow Jones Indices) não respondeu -- {erro_primaria}. "
+        "O P/E publicado é o P/E desse LPA, não o da administradora do índice.")
+    _avisar_se_veio_do_pin(status, eps_m.attrs)
+    return eps_m
+
+
+def _valuation_spx(out: pd.DataFrame, fonte_eps: pd.Series | None, teto_eps: int | None) -> None:
+    """P/E, earnings yield, posicao na janela e variacao anual do LPA."""
     if "eps_ttm" in out.columns:
         out["pe"] = metrics.pe_ratio(out["preco"], out["eps_ttm"])
         out["pe_pit"] = metrics.pe_ratio(out["preco"], out["eps_ttm_pit"])
@@ -253,6 +281,8 @@ def build_spx(status: Status) -> pd.DataFrame:
         yoy = metrics.variacao_anual(fonte_eps)
         out["eps_yoy_pct"] = metrics.step_to_daily(yoy, out.index, 0, teto_eps)
 
+
+def _cape_spx(status: Status, out: pd.DataFrame) -> None:
     st = Stage("cape_shiller")
     try:
         cape = shiller.fetch_cape()
@@ -269,10 +299,6 @@ def build_spx(status: Status) -> pd.DataFrame:
         st.detalhe = str(exc)
         log.error("cape_shiller falhou: %s", exc)
     status.add(st)
-
-    _juros(status, out)
-    _historia_longa(status, out)
-    return out
 
 
 _AVISO_PIN = (
@@ -513,8 +539,8 @@ def _lucros_cvm(status: Status) -> tuple[pd.DataFrame, pd.DataFrame]:
     lucros = pd.DataFrame()
     acoes = pd.DataFrame()
     try:
-        # ate ano+1: o exercicio corrente pode ja ter arquivo no portal, e
-        # exclui-lo por convencao descartaria dado que existe.
+        # Inclui o exercicio corrente: quem fecha fora de dezembro ja pode ter
+        # arquivo no portal, e exclui-lo descartaria dado que existe.
         lista_acoes: list = []
         dfp = cvm.fetch_range(range(2010, ano + 1), "DFP", acoes_out=lista_acoes)
         try:
@@ -533,7 +559,10 @@ def _lucros_cvm(status: Status) -> tuple[pd.DataFrame, pd.DataFrame]:
         # silencio no dia em que a frase muda.
         st.inicio = str(lucros["data_fim"].min().date())
         st.fim = str(lucros["data_fim"].max().date())
-        ausentes = list(dfp.attrs.get("anos_ausentes", []))
+        # O exercicio corrente ainda nao fechou: nao ha DFP dele para faltar. Sem
+        # este filtro, o painel abria o ano avisando que "o exercicio 2027" nao
+        # estava no portal.
+        ausentes = [a for a in dfp.attrs.get("anos_ausentes", []) if a < ano]
         outras = list(dfp.attrs.get("anos_falhos", []))
         st.detalhe = (f"DFP {dfp['data_fim'].min().date()}..{dfp['data_fim'].max().date()}"
                       + (f" | ITR {itr['data_fim'].min().date()}..{itr['data_fim'].max().date()}"
