@@ -1,5 +1,5 @@
 {
-  "referencia_iso": "2026-12-30",
+  "referencia_iso": "2026-12-31",
   "estagios": {
     "precos_spx": "ok",
     "eps_spx": "degradado",
@@ -7,9 +7,9 @@
     "juros_fred": "ok",
     "historia_longa_shiller": "ok",
     "precos_ibov": "ok",
-    "composicao_ibov_b3": "ok",
+    "composicao_ibov_b3": "degradado",
     "lucros_cvm": "ok",
-    "cadastro_b3": "ok",
+    "cadastro_b3": "degradado",
     "conciliacao_ibov": "ok",
     "pe_ibov": "ok",
     "pl_ibov_nivel": "ok"
@@ -19,5 +19,5 @@
   "faixa_ibov": "intermediaria",
   "sinal_premio_cape": "negativo",
   "series_vazias": [],
-  "escrito_em_utc": "2026-12-31T19:30:12+00:00"
+  "escrito_em_utc": "2027-01-01T19:26:30+00:00"
 }
