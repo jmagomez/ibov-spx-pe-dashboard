@@ -525,9 +525,20 @@ def _composicao_ibov(status: Status) -> pd.DataFrame:
         comp = b3.fetch_ibov_composition()
         st.ok, st.obs = True, len(comp)
         st.detalhe = "carteira VIGENTE (B3 não publica histórico aberto de composição)"
+        b3.salvar_composicao_cache(comp)
     except Exception as exc:  # noqa: BLE001
-        st.detalhe = str(exc)
+        st.detalhe = encurtar(str(exc), 400)
         log.error("composicao_ibov_b3 falhou: %s", exc)
+        comp, meta = b3.carregar_composicao_cache()
+        if not comp.empty:
+            st.ok, st.obs, st.degradado = True, len(comp), True
+            st.detalhe = (f"CACHE de {meta['coletado_em_utc']} ({meta['idade_dias']} dias), "
+                          f"carteira de {meta['data_carteira']}; fonte indisponível: "
+                          f"{encurtar(str(exc), 200)}")
+            status.avisos.append(
+                f"Carteira do Ibovespa indisponível na B3: o P/L usa a última coleta real, de "
+                f"{meta['coletado_em_utc'][:10]} (carteira de {meta['data_carteira']}, na mesma "
+                f"vigência). {encurtar(str(exc), 160)}")
     status.add(st)
     return comp
 
@@ -877,15 +888,12 @@ def main() -> int:
     status = Status(gerado_em_utc=datetime.now(timezone.utc).isoformat(timespec="seconds"))
 
     spx = build_spx(status)
-    ibov, comp = build_ibov(status)
+    ibov, _ = build_ibov(status)
 
     if not spx.empty:
         spx.round(6).to_csv(PROCESSED / "spx.csv", index_label="data")
     if not ibov.empty:
         ibov.round(6).to_csv(PROCESSED / "ibov.csv", index_label="data")
-    if not comp.empty:
-        comp.drop(columns=[c for c in ("_key",) if c in comp.columns]) \
-            .to_csv(PROCESSED / "ibov_composicao.csv", index=False)
 
     if "pe" in spx.columns and "valuation_idx" in ibov.columns:
         comb = pd.DataFrame({"spx_pe": spx["pe"], "ibov_valuation_idx": ibov["valuation_idx"]})
