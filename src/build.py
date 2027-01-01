@@ -32,7 +32,7 @@ from .config import (MAX_STALE_DAYS_CAPE, MAX_STALE_DAYS_EPS_MENSAL,
                      REPORTING_LAG_DAYS_PIT_DEZEMBRO, SHILLER_PAGINA,
                      STAT_WINDOW, ITR_INICIO)
 from .formato import br, contar, encurtar, mes_br
-from .sources import ativos, b3, cvm, juros, prices, shiller, spdji
+from .sources import ativos, b3, composicao_cache, cvm, juros, prices, shiller, spdji
 
 logging.basicConfig(level=logging.INFO,
                     format="%(asctime)s %(levelname)-7s %(name)s :: %(message)s")
@@ -525,11 +525,11 @@ def _composicao_ibov(status: Status) -> pd.DataFrame:
         comp = b3.fetch_ibov_composition()
         st.ok, st.obs = True, len(comp)
         st.detalhe = "carteira VIGENTE (B3 não publica histórico aberto de composição)"
-        b3.salvar_composicao_cache(comp)
+        composicao_cache.salvar(comp)
     except Exception as exc:  # noqa: BLE001
         st.detalhe = encurtar(str(exc), 400)
         log.error("composicao_ibov_b3 falhou: %s", exc)
-        comp, meta = b3.carregar_composicao_cache()
+        comp, meta = composicao_cache.carregar()
         if not comp.empty:
             st.ok, st.obs, st.degradado = True, len(comp), True
             st.detalhe = (f"CACHE de {meta['coletado_em_utc']} ({meta['idade_dias']} dias), "
