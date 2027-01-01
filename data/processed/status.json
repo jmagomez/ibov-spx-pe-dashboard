@@ -1,20 +1,20 @@
 {
-  "gerado_em_utc": "2026-12-31T20:04:24+00:00",
+  "gerado_em_utc": "2027-01-01T17:33:00+00:00",
   "estagios": [
     {
       "nome": "precos_spx",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 17,0 anos (4274 pregões); última barra do provedor 2026-12-31 (descartada por não consolidada)",
-      "obs": 4274,
+      "detalhe": "provedor: yfinance; horizonte: 17,0 anos (4275 pregões); última barra do provedor 2026-12-31",
+      "obs": 4275,
       "inicio": "2010-01-04",
-      "fim": "2026-12-30",
+      "fim": "2026-12-31",
       "degradado": false
     },
     {
       "nome": "eps_spx",
       "ok": true,
       "detalhe": "fonte SUBSTITUTA: planilha Shiller (coluna E, LPA 12m mensal, interpolado do trimestral) -- a primária, S&P DJI, não respondeu; espelho: ...e6-7cac-4f90-aca1-314aab25f4ae/ie_data.xls?ver=1796408277969; dado até 2026-09-01 | spdji: planilha de LPA indisponível (HTTPError 403) e a página pública do índice também falhou (HTTPError 403): o runner não enxerga o domínio, causa não determinada",
-      "obs": 4274,
+      "obs": 4275,
       "inicio": "",
       "fim": "",
       "degradado": true
@@ -40,7 +40,7 @@
     {
       "nome": "historia_longa_shiller",
       "ok": true,
-      "detalhe": "P/E 24,8 no percentil 92 desde 1871 (mediana 15,1); CAPE 38,3 no percentil 98 desde 1881 (máx. 44,2 em 12/1999)",
+      "detalhe": "P/E 24,6 no percentil 92 desde 1871 (mediana 15,1); CAPE 38,3 no percentil 98 desde 1881 (máx. 44,2 em 12/1999)",
       "obs": 1869,
       "inicio": "1871-01-01",
       "fim": "2026-09-01",
@@ -49,7 +49,7 @@
     {
       "nome": "precos_ibov",
       "ok": true,
-      "detalhe": "provedor: yfinance; horizonte: 17,0 anos (4212 pregões); última barra do provedor 2026-12-30",
+      "detalhe": "provedor: yfinance; horizonte: 17,0 anos (4212 pregões); última barra do provedor 2026-12-30; SEM barra de 2026-12-31 (feriado na praça ou atraso): B3 falhou (SourceUnavailable: B3 sem fechamento do índice), yfinance 5d vai só até 2026-12-30, último negócio do Yahoo vai só até 2026-12-30, stooq falhou (SourceUnavailable: https://stooq.com/q/d/l/?s=^bvp&i=d indisponível após 3 tentativas: Co)",
       "obs": 4212,
       "inicio": "2010-01-04",
       "fim": "2026-12-30",
@@ -57,54 +57,9 @@
     },
     {
       "nome": "composicao_ibov_b3",
-      "ok": true,
-      "detalhe": "carteira VIGENTE (B3 não publica histórico aberto de composição)",
-      "obs": 76,
-      "inicio": "",
-      "fim": "",
-      "degradado": false
-    },
-    {
-      "nome": "lucros_cvm",
-      "ok": true,
-      "detalhe": "DFP 2010-12-31..2026-06-30 | ITR 2011-03-31..2026-09-30",
-      "obs": 24400,
-      "inicio": "2010-12-31",
-      "fim": "2026-09-30",
-      "degradado": false
-    },
-    {
-      "nome": "cadastro_b3",
-      "ok": true,
-      "detalhe": "ponte código de negociação -> CNPJ",
-      "obs": 3584,
-      "inicio": "",
-      "fim": "",
-      "degradado": false
-    },
-    {
-      "nome": "conciliacao_ibov",
-      "ok": true,
-      "detalhe": "76/76 ativos; cobertura por peso = 100,0%; 76 via código CVM, 0 via CNPJ, 0 via razão social",
-      "obs": 76,
-      "inicio": "",
-      "fim": "",
-      "degradado": false
-    },
-    {
-      "nome": "pe_ibov",
-      "ok": true,
-      "detalhe": "cobertura da carteira 100,0%; 4072 linhas de lucro de 74 companhias; exigido >= 80% do PESO em cada data (coberto: min 85,6%, mediana 96,0%); indicador normalizado (base 100), NÃO é P/E em nível -- ver METODOLOGIA.md seção 4",
-      "obs": 3903,
-      "inicio": "",
-      "fim": "",
-      "degradado": false
-    },
-    {
-      "nome": "pl_ibov_nivel",
-      "ok": true,
-      "detalhe": "P/L 12m 9,50x em 2026-12-30 (índice x redutor; cobertura 98,5% do peso); série por papel 2011-04-04..2026-12-30, último 9,52x; numerador por papel x B3: +0,16%",
-      "obs": 3726,
+      "ok": false,
+      "detalhe": "https://sistemaswebb3-listados.b3.com.br/indexProxy/indexCall/GetPortfolioDay/eyJsYW5ndWFnZSI6ICJwdC1iciIsICJwYWdlTnVtYmVyIjogMSwgInBhZ2VTaXplIjogMjAwLCAiaW5kZXgiOiAiSUJPViIsICJzZWdtZW50IjogIjEifQ== indisponível após 3 tentativas: HTTPError: 403 Client Error: Forbidden for url: https://sistemaswebb3-listados.b3.com.br/indexProxy/indexCall/GetPortfolioDay/eyJsYW5ndWFnZSI6ICJwdC1iciIsICJwYWdlTnVtYmVyIjogMSwgInBhZ2VTaXplIjogMjAwLCAiaW5kZXgiOiAiSUJPViIsICJzZWdtZW50IjogIjEifQ==",
+      "obs": 0,
       "inicio": "",
       "fim": "",
       "degradado": false
@@ -112,96 +67,45 @@
   ],
   "avisos": [
     "LPA do S&P 500 veio da fonte SUBSTITUTA (planilha Shiller, coluna E, LPA 12m interpolado do trimestral, dado até 2026-09-01): a fonte primária (S&P Dow Jones Indices) não respondeu -- spdji: planilha de LPA indisponível (HTTPError 403) e a página pública do índice também falhou (HTTPError 403): o runner não enxerga o domínio, causa não determinada. O P/E publicado é o P/E desse LPA, não o da administradora do índice.",
-    "6 CNPJs apontam para mais de um código CVM. A conciliação os recusou, em vez de desempatar por critério arbitrário."
+    "precos_ibov: SEM barra de 2026-12-31 (feriado na praça ou atraso): B3 falhou (SourceUnavailable: B3 sem fechamento do índice), yfinance 5d vai só até 2026-12-30, último negócio do Yahoo vai só até 2026-12-30, stooq falhou (SourceUnavailable: https://stooq.com/q/d/l/?s=^bvp&i=d indisponível após 3 tentativas: Co)",
+    "Sem composição do Ibovespa: a série de valuation do IBOV não foi construída."
   ],
   "vigencias": [
     {
       "fonte": "eps_spx",
       "ultima_observacao": "2026-09-01",
       "vigente_ate": "2027-03-30",
-      "defasagem_dias": 120,
+      "defasagem_dias": 121,
       "vencida": false
     },
     {
       "fonte": "cape_shiller",
       "ultima_observacao": "2026-12-01",
       "vigente_ate": "2027-03-31",
-      "defasagem_dias": 29,
+      "defasagem_dias": 30,
       "vencida": false
     },
     {
       "fonte": "ust10",
       "ultima_observacao": "2026-12-31",
       "vigente_ate": "2027-01-10",
-      "defasagem_dias": -1,
+      "defasagem_dias": 0,
       "vencida": false
     },
     {
       "fonte": "tips10",
       "ultima_observacao": "2026-12-31",
       "vigente_ate": "2027-01-10",
-      "defasagem_dias": -1,
+      "defasagem_dias": 0,
       "vencida": false
     }
   ],
-  "conciliacao": {
-    "por_codigo_cvm": 76,
-    "por_cnpj": 0,
-    "por_nome": 0,
-    "sem_correspondencia": [],
-    "trocas_de_cnpj": [],
-    "cnpj_ambiguo": [
-      {
-        "cnpj": "05707616000110",
-        "cd_cvm": [
-          "80160",
-          "80241"
-        ]
-      },
-      {
-        "cnpj": "08926302000105",
-        "cd_cvm": [
-          "23493",
-          "27740"
-        ]
-      },
-      {
-        "cnpj": "09149503000106",
-        "cd_cvm": [
-          "22110",
-          "23426"
-        ]
-      },
-      {
-        "cnpj": "42737954000121",
-        "cd_cvm": [
-          "57886",
-          "80217"
-        ]
-      },
-      {
-        "cnpj": "59717553000102",
-        "cd_cvm": [
-          "26034",
-          "902123"
-        ]
-      },
-      {
-        "cnpj": "62258884000136",
-        "cd_cvm": [
-          "19631",
-          "25992"
-        ]
-      }
-    ],
-    "cobertura_por_peso": 1.0,
-    "ativos": "76/76"
-  },
+  "conciliacao": {},
   "dfp_ausentes": [],
   "historico_longo": {
     "pe": {
-      "atual": 24.81,
-      "percentil": 92.0,
+      "atual": 24.59,
+      "percentil": 91.8,
       "mediana": 15.08,
       "media": 16.24,
       "p10": 9.21,
@@ -211,8 +115,8 @@
       "inicio": "1871-01-01",
       "fim": "2026-09-01",
       "n": 1869,
-      "acima_do_atual": 150,
-      "data_atual": "2026-12-30"
+      "acima_do_atual": 154,
+      "data_atual": "2026-12-31"
     },
     "cape": {
       "atual": 38.33,
@@ -227,42 +131,25 @@
       "fim": "2026-12-01",
       "n": 1752,
       "acima_do_atual": 38,
-      "data_atual": "2026-12-30"
+      "data_atual": "2026-12-31"
     },
     "premio_cape": {
-      "atual": -0.29,
-      "percentil": 0.5,
+      "atual": -0.4,
+      "percentil": 0.2,
       "mediana": 3.29,
       "media": 2.94,
-      "p10": 0.77,
+      "p10": 0.76,
       "p90": 4.68,
       "maximo": 5.64,
       "data_maximo": "2012-11-08",
       "inicio": "2010-01-04",
-      "fim": "2026-12-30",
-      "n": 4274,
-      "acima_do_atual": 4251,
-      "data_atual": "2026-12-30"
+      "fim": "2026-12-31",
+      "n": 4275,
+      "acima_do_atual": 4265,
+      "data_atual": "2026-12-31"
     }
   },
-  "pl_ibov": {
-    "pl": 9.5024,
-    "valor_carteira": 2320898507908.501,
-    "valor_coberto": 2285667268558.45,
-    "lucro_coberto": 240535882340.8816,
-    "cobertura_pct": 98.482,
-    "data": "2026-12-30",
-    "data_carteira": "2027-01-04",
-    "indice": 168104.0,
-    "redutor": 13806325.29808036,
-    "serie_inicio": "2011-04-04",
-    "serie_fim": "2026-12-30",
-    "serie_ultimo": 9.517,
-    "papeis_sem_preco": [],
-    "checagem_numerador_pct": 0.16,
-    "excluidas": [],
-    "peso_excluido_pct": 0.0
-  },
+  "pl_ibov": {},
   "reparo_validade": {
     "eps_ttm": {
       "ultima_mudanca": "2026-09-01",
