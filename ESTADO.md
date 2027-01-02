@@ -232,7 +232,7 @@ da ultima observacao dentro do arquivo.
 
 | Componente | Evidencia |
 |---|---|
-| Testes de calculo | 159 testes passam (`pytest tests -q`), inclusive com o pandas 2.2.3 do runner |
+| Testes de calculo | `pytest tests -q`, a cada PR e antes de cada coleta |
 | Orquestracao e diagnostico | `status.json` gerado, com estagio, situacao e detalhe por fonte |
 | Renderizacao do dashboard | `docs/index.html` produzido mesmo com todas as fontes falhando |
 | Degradacao explicita | Graficos vazios com a causa escrita; nenhum numero inventado; estagio servido de cache marcado como *degradado* |

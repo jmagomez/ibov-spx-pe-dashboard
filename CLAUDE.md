@@ -157,8 +157,10 @@ O filtro de caminhos do gatilho `push` é o que evita laço: o job commita em
   `b3-derivatives-dashboard` leu o FRED do mesmo tipo de runner, com o cabeçalho
   padrão do `requests`. Aqui a chamada se apresentava como Chrome. **Causa medida**
   no run #150 (23/12/2026), mesma máquina e mesma URL: HTTP 200 em 3,2 s com
-  `FRED_HEADERS` e ReadTimeout em 30 s com o cabeçalho de navegador. Não volte a
-  mandar `_BROWSER_HEADERS` ao FRED (`tests/test_fred_identificacao.py`). O FRED sai
+  a identificação da biblioteca e ReadTimeout em 30 s com o cabeçalho de navegador. Desde
+  02/01/2027 **toda** fonte recebe `http.UA`, com o nome e o endereço do projeto, e
+  `tests/test_identificacao.py` proíbe imitar navegador. Exceção fora do nosso código: o
+  `yfinance` se conecta ao Yahoo com a identificação de navegador da própria biblioteca. O FRED sai
   um dia depois do Tesouro, mais um motivo para continuar como reserva. O estágio aparecia "ok" porque o Tesouro respondia, e cada execução
   queimava ~2 minutos esperando o FRED. Hoje o **Tesouro vem primeiro** (é a
   fonte primária; o FRED republica a mesma curva) e o FRED tem disjuntor por

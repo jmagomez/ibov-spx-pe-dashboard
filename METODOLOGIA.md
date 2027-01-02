@@ -196,8 +196,8 @@ comparabilidade descrita em `LIMITACOES.md`, seções 6 e 9.
 
 **Juros.** Treasury e TIPS de 10 anos, diários: o CSV diário do Tesouro dos EUA, que é a fonte
 primária, e o FRED (DGS10 e DFII10, que republicam a mesma curva) de reserva. Até 12/2026 a ordem
-era a inversa; o FRED não responde ao runner desde 11/2026 (ReadTimeout com qualquer tamanho de
-pedido) e cada execução gastava ~2 minutos esperando por ele. Os valores das duas fontes conferem
+era a inversa. De 11/2026 a 23/12/2026 o FRED não respondeu ao runner, porque a coleta imitava um
+navegador; com a identificação do projeto, voltou a responder. Os valores das duas fontes conferem
 (DFII10 = 2,78 / 2,88 / 2,91 em 30/11, 01/12 e 02/12/2026). O painel publica
 `earnings_yield − TIPS` e `1/CAPE − TIPS`, em pontos percentuais. O comparável ao rendimento do
 lucro é o juro **real**, porque o lucro de uma empresa cresce com a inflação. `1/CAPE − TIPS` é a
