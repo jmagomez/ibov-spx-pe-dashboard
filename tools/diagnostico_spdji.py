@@ -72,31 +72,12 @@ def _cabecalho(titulo: str) -> None:
     print("=" * 72 + f"\n{titulo}\n" + "=" * 72)
 
 
-# Dois conjuntos de cabecalhos, para separar bloqueio POR IP de bloqueio POR
-# PEDIDO. O segundo nao tem nada de clandestino: e o Referer da propria pagina
-# publica que hospeda o link e o Accept que um navegador manda ao baixar xlsx --
-# o mesmo que o coletor da B3 ja faz. Se os dois levarem 403, a conclusao e que
-# o host recusa a faixa de IP do runner, e isso e informacao: o plano B passa a
-# ser a fonte substituta declarada, nao um ajuste de cabecalho.
-CABECALHOS = {
-    "padrao da coleta": {"User-Agent": UA, "Accept": "*/*"},
-    "navegador": {
-        "User-Agent": UA,
-        "Accept": ("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,"
-                   "application/vnd.ms-excel,*/*;q=0.8"),
-        "Accept-Language": "en-US,en;q=0.9",
-        "Referer": "https://www.spglobal.com/spdji/en/indices/equity/sp-500/",
-    },
-}
-
-
-def medir_endereco(url: str, rotulo: str = "padrao da coleta") -> None:
+def medir_endereco(url: str) -> None:
     """Conexao por etapa e, se o host responder, o que exatamente ele mandou."""
-    print(f"  [{rotulo}] {diagnosticar(url)}")
+    print(f"  {diagnosticar(url)}")
     t0 = time.monotonic()
     try:
-        r = requests.get(url, headers=CABECALHOS[rotulo],
-                         timeout=(12, 60), allow_redirects=True)
+        r = requests.get(url, headers={"User-Agent": UA}, timeout=(12, 60), allow_redirects=True)
     except Exception as exc:  # noqa: BLE001
         print(f"    GET: FALHA {type(exc).__name__}: {str(exc)[:200]} "
               f"({time.monotonic() - t0:.1f}s)")
@@ -184,8 +165,7 @@ def medir_substituta() -> None:
 def main() -> int:
     _cabecalho("S&P DJI -- enderecos, etapa por etapa")
     for url in CANDIDATOS:
-        for rotulo in CABECALHOS:
-            medir_endereco(url, rotulo)
+        medir_endereco(url)
     _cabecalho("S&P DJI -- coleta com os timeouts de producao")
     medir_leitura()
     _cabecalho("S&P DJI -- abas da planilha (so se ela chegar)")

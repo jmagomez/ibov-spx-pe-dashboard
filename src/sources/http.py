@@ -16,10 +16,9 @@ import requests
 
 log = logging.getLogger(__name__)
 
-UA = (
-    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/124.0 Safari/537.36"
-)
+# Quem coleta diz quem e, a todas as fontes. Ate 02/01/2027 isto imitava um Chrome, e
+# foi o que fez o FRED parar de responder por um mes (11 a 12/2026).
+UA = "ibov-spx-pe-dashboard/1.0 (+https://github.com/jmagomez/ibov-spx-pe-dashboard)"
 
 # --- IPv4 forcado -----------------------------------------------------------
 # Na execucao #4 (08/08/2026) todas as chamadas a dados.cvm.gov.br a partir de um

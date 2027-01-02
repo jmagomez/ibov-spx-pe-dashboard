@@ -10,8 +10,8 @@ Fontes consultadas e utilizadas. Última verificação dos endpoints: **26/09/20
 | 2 | Robert J. Shiller (Yale) — planilha `ie_data` | CAPE mensal, LPA 12m mensal (hoje a fonte do LPA do S&P) e história longa desde 1871 | https://shillerdata.com/ |
 | 3 | Yahoo Finance, via `yfinance` | Fechamento diário do S&P 500, do Ibovespa e de cada papel da carteira do Ibovespa | https://finance.yahoo.com/ |
 | 4 | Stooq | Reserva para o fechamento dos índices | https://stooq.com/ |
-| 5 | FRED (St. Louis Fed) — DGS10 e DFII10 | Treasury e TIPS de 10 anos | https://fred.stlouisfed.org/series/DFII10 |
-| 6 | Tesouro dos EUA — curvas diárias nominal e real | Reserva do FRED para os juros de 10 anos | https://home.treasury.gov/resource-center/data-chart-center/interest-rates |
+| 5 | FRED (St. Louis Fed) — DGS10 e DFII10 | Reserva do Tesouro para os juros de 10 anos | https://fred.stlouisfed.org/series/DFII10 |
+| 6 | Tesouro dos EUA — curvas diárias nominal e real | Treasury e TIPS de 10 anos (fonte primária) | https://home.treasury.gov/resource-center/data-chart-center/interest-rates |
 | 7 | B3 — carteira do dia do Ibovespa | Composição vigente, quantidade teórica, participação e redutor | https://sistemaswebb3-listados.b3.com.br/indexPage/day/IBOV?language=pt-br |
 | 8 | B3 — cadastro de companhias listadas | Ponte entre código de negociação e código CVM/CNPJ | https://sistemaswebb3-listados.b3.com.br/listedCompaniesPage/ |
 | 9 | CVM — Portal de Dados Abertos, DFP | Lucro consolidado e da controladora anual, número de ações; 2010– | https://dados.cvm.gov.br/dataset/cia_aberta-doc-dfp |
