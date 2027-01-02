@@ -68,20 +68,6 @@ SYMBOLS = {
 # ("cada execucao fecha o pregao anterior").
 FUSO_DA_PRACA = {"spx": "America/New_York", "ibov": "America/Sao_Paulo"}
 
-_BROWSER_HEADERS = {
-    "User-Agent": UA,
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9",
-    "Connection": "keep-alive",
-}
-
-# O FRED recebe a identificacao da propria biblioteca, e nao a de navegador. De
-# 11/2026 a 23/12/2026 ele deu ReadTimeout em toda execucao, e o registro dizia que
-# bloqueava a faixa de IP dos runners. Em 23/12, do mesmo tipo de runner, o
-# b3-derivatives-dashboard leu SP500 e NASDAQCOM com o cabecalho padrao do requests.
-# tools/diagnostico_juros.py mede as duas formas.
-FRED_HEADERS = {"User-Agent": requests.utils.default_user_agent(), "Accept": "*/*"}
-
 
 # ---------------------------------------------------------------------------
 # Parsers (puros, testaveis offline)
@@ -149,7 +135,7 @@ def _via_yahoo_crumb(indice: str) -> pd.Series:
     """Fluxo cookie -> crumb -> chart, feito a mao com sessao propria."""
     simbolo = SYMBOLS[indice]["yahoo"]
     ses = requests.Session()
-    ses.headers.update(_BROWSER_HEADERS)
+    ses.headers["User-Agent"] = UA
     try:
         ses.get(YAHOO_COOKIE_URL, timeout=20)  # 404 e esperado; o que importa e o cookie
     except Exception as exc:  # noqa: BLE001
@@ -182,7 +168,7 @@ def _via_yahoo_crumb(indice: str) -> pd.Series:
 
 def _via_stooq(indice: str) -> pd.Series:
     simbolo = SYMBOLS[indice]["stooq"]
-    raw = get(STOOQ_TEMPLATE.format(symbol=simbolo), headers=_BROWSER_HEADERS)
+    raw = get(STOOQ_TEMPLATE.format(symbol=simbolo))
     # O Stooq passou a responder uma pagina HTML com HTTP 200. Lida como CSV, ela
     # virava "colunas=['<!DOCTYPE html>..." -- e essa marcacao ia parar no painel.
     if raw.lstrip()[:1] == b"<":
@@ -201,7 +187,7 @@ def _via_fred(indice: str) -> pd.Series:
     series_id = SYMBOLS[indice].get("fred")
     if not series_id:
         raise SourceUnavailable(f"FRED não publica série diária para {indice}")
-    raw = get(FRED_CSV.format(series=series_id), headers=FRED_HEADERS)
+    raw = get(FRED_CSV.format(series=series_id))
     return _parse_fred_csv(raw.decode("utf-8", errors="replace"), series_id)
 
 
@@ -256,8 +242,7 @@ def _via_fred_curto(indice: str) -> pd.Series:
     series_id = SYMBOLS[indice].get("fred")
     if not series_id:
         raise SourceUnavailable("o FRED não tem este índice")
-    raw = get(FRED_CSV.format(series=series_id), headers=FRED_HEADERS,
-              timeout=20, retries=1)
+    raw = get(FRED_CSV.format(series=series_id), timeout=20, retries=1)
     return _parse_fred_csv(raw.decode("utf-8", errors="replace"), series_id)
 
 
